@@ -199,4 +199,11 @@ export class AudioKit {
     this.tone({ freq: 660, end: 1320, dur: 0.5, type: 'triangle', gain: 0.06, delay: 0.1 });
     this.tone({ freq: 990, end: 1980, dur: 0.6, type: 'sine', gain: 0.04, delay: 0.2 });
   }
+
+  thunder(delay = 0.4) {
+    this.noise({ dur: 0.14, gain: 0.16, filter: 5200, type: 'highpass', delay });
+    this.noise({ dur: 2.2, gain: 0.26, filter: 260, type: 'lowpass', delay: delay + 0.08 });
+    this.noise({ dur: 1.5, gain: 0.12, filter: 90, type: 'lowpass', delay: delay + 0.3 });
+    this.tone({ freq: 58, end: 26, dur: 1.5, type: 'sine', gain: 0.11, delay: delay + 0.08 });
+  }
 }

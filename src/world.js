@@ -46,15 +46,15 @@ function canvasTexture(size, draw) {
   return texture;
 }
 
-function makeAsphaltTexture() {
+function makeAsphaltTexture(base = '#3c3f49', shades = [92, 54, 34]) {
   return canvasTexture(512, (ctx, size) => {
-    ctx.fillStyle = '#3c3f49';
+    ctx.fillStyle = base;
     ctx.fillRect(0, 0, size, size);
     for (let i = 0; i < 16000; i += 1) {
       const x = Math.random() * size;
       const y = Math.random() * size;
       const v = Math.random();
-      const shade = v > 0.7 ? 92 : v > 0.4 ? 54 : 34;
+      const shade = v > 0.7 ? shades[0] : v > 0.4 ? shades[1] : shades[2];
       ctx.fillStyle = `rgba(${shade},${shade + 2},${shade + 6},${0.16 + Math.random() * 0.3})`;
       const r = Math.random() * 1.7 + 0.3;
       ctx.fillRect(x, y, r, r);
@@ -185,6 +185,7 @@ export class World {
     this.renderer = renderer;
     this.time = 0;
     this.stage = 'ASPHALT';
+    this.stageType = 'ASPHALT';
     this.tiles = [];
     this.recycleSeed = 1;
     this.gate = null;
@@ -199,8 +200,12 @@ export class World {
     const rim = new THREE.DirectionalLight(0xff6a3a, 0.34);
     rim.position.set(60, 30, -80);
     scene.add(rim);
+    this.hemi = hemi;
+    this.sunLight = moonLight;
+    this.rimLight = rim;
 
     this.asphaltTexture = makeAsphaltTexture();
+    this.asphaltTextureLight = makeAsphaltTexture('#4f5661', [100, 72, 50]);
     this.dirtTexture = makeDirtTexture();
     this.glowTexture = makeGlowTexture();
     this.moonTexture = makeMoonTexture();
@@ -254,6 +259,9 @@ export class World {
         horizonColor: { value: new THREE.Color(0x1a2a4d) },
         lowColor: { value: new THREE.Color(0x05060b) },
         glowColor: { value: new THREE.Color(0xff5b32) },
+        glowStrength: { value: 0.16 },
+        bandStrength: { value: 0.7 },
+        flash: { value: 0 },
       },
       vertexShader: `
         varying vec3 vPos;
@@ -267,6 +275,9 @@ export class World {
         uniform vec3 horizonColor;
         uniform vec3 lowColor;
         uniform vec3 glowColor;
+        uniform float glowStrength;
+        uniform float bandStrength;
+        uniform float flash;
         varying vec3 vPos;
         void main() {
           vec3 n = normalize(vPos);
@@ -275,13 +286,15 @@ export class World {
           col = mix(lowColor, col, smoothstep(-0.26, -0.01, h));
           float band = pow(max(0.0, 1.0 - abs(h) * 5.2), 2.2);
           float az = pow(max(0.0, dot(normalize(vec3(n.x, 0.0, n.z)), normalize(vec3(-0.25, 0.0, -1.0)))), 3.0);
-          col += glowColor * band * 0.16;
-          col += vec3(0.16, 0.05, 0.03) * band * az * 0.7;
+          col += glowColor * band * glowStrength;
+          col += vec3(0.16, 0.05, 0.03) * band * az * bandStrength;
+          col += vec3(0.58, 0.7, 1.0) * flash * band;
           gl_FragColor = vec4(col, 1.0);
         }
       `,
     });
     this.skyMesh = new THREE.Mesh(skyGeo, skyMat);
+    this.skyUniforms = skyMat.uniforms;
     this.skyGroup.add(this.skyMesh);
 
     const starCount = 1200;
@@ -344,6 +357,8 @@ export class World {
     haze.position.set(-40, 26, -610);
     haze.scale.set(560, 210, 1);
     this.skyGroup.add(haze);
+    this.haze = haze;
+    this.hazeMat = hazeMat;
   }
 
   buildBackdrop() {
@@ -351,6 +366,8 @@ export class World {
     this.scene.add(this.backdrop);
     const mat = new THREE.MeshBasicMaterial({ color: 0x0a1020, fog: true });
     const matFar = new THREE.MeshBasicMaterial({ color: 0x0c1428, fog: true });
+    const groundMat = new THREE.MeshBasicMaterial({ color: 0x070a12, fog: true });
+    this.backdropMats = { near: mat, far: matFar, ground: groundMat };
     const rng = mulberry32(1337);
     for (let i = 0; i < 22; i += 1) {
       const angle = (i / 22) * Math.PI * 2 + rng() * 0.2;
@@ -366,7 +383,7 @@ export class World {
     }
     const ground = new THREE.Mesh(
       new THREE.CircleGeometry(620, 40),
-      new THREE.MeshBasicMaterial({ color: 0x070a12, fog: true })
+      groundMat
     );
     ground.rotation.x = -Math.PI / 2;
     ground.position.y = -7;
@@ -506,8 +523,9 @@ export class World {
     const quad = (x1, x2, zNear, zFar, color, yOff = 0.045) => {
       const sNear = -zNear;
       const sFar = -zFar;
-      const y1 = heightAt(sNear) + yOff;
-      const y2 = heightAt(sFar) + yOff;
+      const crown = 0.075 * (1 - (((x1 + x2) / 2) / ROAD_HALF) ** 2);
+      const y1 = heightAt(sNear) + crown + yOff;
+      const y2 = heightAt(sFar) + crown + yOff;
       const positions = [
         x1, y1, zNear,
         x2, y1, zNear,
@@ -516,7 +534,7 @@ export class World {
       ];
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-      g.setIndex([0, 2, 1, 1, 2, 3]);
+      g.setIndex([0, 1, 2, 1, 3, 2]);
       g.computeVertexNormals();
       const coloredG = addColor(g, color);
       coloredG.deleteAttribute('uv');
@@ -617,10 +635,11 @@ export class World {
 
   setStage(stage) {
     this.stage = stage;
-    this.roadMat = stage === 'DIRT' ? this.dirtRoadMat : this.asphaltMat;
-    this.markMat = stage === 'DIRT' ? this.paintDirtMat : this.paintMat;
-    this.sideMat.color.setHex(stage === 'DIRT' ? 0x6e4e36 : 0x4d4238);
-    this.scene.fog.color.setHex(stage === 'DIRT' ? 0x0a0912 : 0x070b16);
+    const dirt = stage.includes('DIRT');
+    this.stageType = dirt ? 'DIRT' : 'ASPHALT';
+    this.roadMat = dirt ? this.dirtRoadMat : this.asphaltMat;
+    this.markMat = dirt ? this.paintDirtMat : this.paintMat;
+    this.sideMat.color.setHex(dirt ? 0x6e4e36 : 0x4d4238);
     for (const tile of this.tiles) {
       if (tile.road) tile.road.material = this.roadMat;
       if (tile.marks) tile.marks.material = this.markMat;

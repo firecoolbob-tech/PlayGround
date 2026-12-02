@@ -14,6 +14,7 @@ import {
   nodeTypeLabel,
   derived,
 } from './state.js';
+import { WEATHER, weatherForLeg } from './weather.js';
 
 const MAP_POINTS = [
   [118, 372],
@@ -163,6 +164,7 @@ export class UI {
     this.$('#loop-count').textContent = `LOOP ${String((this.game.save.loops || 0) + 1).padStart(2, '0')}`;
     this.$('#leg-no').textContent = `LEG ${String(run.leg).padStart(2, '0')}`;
     this.$('#stage-name').textContent = dest?.stage || 'ASPHALT';
+    this.setWeather(this.game.weather?.key || weatherForLeg(run.leg));
     if (dest) {
       this.$('#dest-name').textContent = dest.name;
       this.$('#dest-type').textContent = nodeTypeLabel(dest.type);
@@ -184,6 +186,18 @@ export class UI {
     const el = this.$('#air-hud');
     el.classList.toggle('hidden', !active);
     if (active) this.$('#air-time').textContent = `${time.toFixed(1)}s`;
+  }
+
+  setWeather(key) {
+    if (this.weatherKey === key) return;
+    const preset = WEATHER[key] || WEATHER.night;
+    this.weatherKey = key;
+    const el = this.$('#weather-tag');
+    if (el) {
+      el.textContent = preset.label;
+      el.style.color = preset.accent;
+      el.title = preset.hint;
+    }
   }
 
   setBoss(boss) {
@@ -331,6 +345,7 @@ export class UI {
             <div class="leg-huge">LEG ${String(legNo).padStart(2, '0')}</div>
             <h3>${esc(to.name)}</h3>
             <div class="route-stage"><span class="swatch" style="color:${to.accent}"></span>${esc(to.stage)} · ${esc(nodeTypeLabel(to.type))}</div>
+            <div class="route-weather"><span>WEATHER</span><b style="color:${WEATHER[weatherForLeg(legNo)].accent}">${esc(WEATHER[weatherForLeg(legNo)].label)}</b><em>${esc(WEATHER[weatherForLeg(legNo)].hint)}</em></div>
             <p class="route-desc">${esc(to.blurb)}</p>
             <div class="route-progress">
               <div class="route-status"><span id="route-status">ROLLING OUT</span><b id="route-dist">0.0 KM</b></div>

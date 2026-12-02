@@ -126,6 +126,17 @@ button:focus-visible {
   opacity: 1;
 }
 
+#weather-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(228, 240, 255, 0.95), rgba(150, 188, 255, 0.42) 46%, rgba(80, 120, 200, 0.08) 78%, transparent 100%);
+  mix-blend-mode: screen;
+}
+
 /* ---------- HUD ---------- */
 
 #hud {
@@ -242,15 +253,33 @@ button:focus-visible {
 .leg-kicker {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
+  align-items: baseline;
+  gap: 8px;
   font-family: var(--display);
   font-size: 11px;
   letter-spacing: 0.17em;
   color: var(--amber);
 }
 
-.leg-kicker span:last-child {
+.leg-kicker #stage-name {
   color: var(--muted);
+}
+
+.leg-kicker .weather-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--cyan);
+  white-space: nowrap;
+}
+
+.leg-kicker .weather-tag::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
 }
 
 .dest-line {
@@ -1286,6 +1315,30 @@ button:focus-visible {
   width: 18px;
   height: 5px;
   background: currentColor;
+}
+
+.route-weather {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-top: 8px;
+  font-family: var(--display);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--dim);
+}
+
+.route-weather b {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.route-weather em {
+  font-style: normal;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 0.1em;
 }
 
 .route-desc {

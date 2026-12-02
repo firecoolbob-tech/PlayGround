@@ -4,6 +4,7 @@ import { createPlayerCar, setPlayerWrap, createRival, createBoss, RIVAL_TYPES } 
 import { Effects } from './effects.js';
 import { AudioKit } from './audio.js';
 import { UI } from './ui.js';
+import { WeatherSystem, WEATHER, weatherForLeg } from './weather.js';
 import * as S from './state.js';
 
 const GRAVITY = 25;
@@ -45,6 +46,7 @@ export class Game {
 
     this.world = new World(this.scene, this.renderer);
     this.effects = new Effects(this.scene);
+    this.weather = new WeatherSystem(this.scene, this.world, this.audio);
 
     this.player = createPlayerCar(S.wrapDef(this.save));
     this.player.group.position.set(LANE_X[2], heightAt(0), 0);
@@ -251,6 +253,8 @@ export class Game {
     this.removeBoss();
     this.world.clearGate();
     this.world.resetAround(0);
+    this.weather.setStage('ASPHALT');
+    this.weather.set('night', true);
     this.player.group.visible = true;
     this.player.group.position.set(LANE_X[2], heightAt(0), 0);
     this.player.group.rotation.set(0, 0, 0);
@@ -304,6 +308,14 @@ export class Game {
     this.run.legLength = this.getLegLengthFor(this.run.nodeIndex, this.run.destIndex);
     this.run.speed = Math.max(this.run.speed, this.stats.cruise * 0.7);
     this.world.setStage(dest.stage);
+    this.weather.setStage(dest.stage);
+    const weatherKey = weatherForLeg(this.run.leg);
+    const prevWeather = this.weather.key;
+    this.weather.set(weatherKey);
+    if (!first && weatherKey !== prevWeather) {
+      const wx = WEATHER[weatherKey];
+      this.ui.toast(`WEATHER SHIFT // ${wx.label}`, weatherKey === 'storm' ? 'danger' : weatherKey === 'snow' ? 'air' : 'info');
+    }
     const gateZ = this.player.group.position.z - this.run.legLength;
     this.world.showGate(gateZ, dest);
 
@@ -380,6 +392,7 @@ export class Game {
   startBoss(dest, tier) {
     this.state = 'boss';
     this.bossActive = true;
+    this.weather.set('storm');
     this.world.clearGate();
     this.clearHazards();
     this.clearRamps();
@@ -499,6 +512,8 @@ export class Game {
     this.world.clearGate();
     this.world.setStage('ASPHALT');
     this.world.resetAround(0);
+    this.weather.setStage('ASPHALT');
+    this.weather.set('night', true);
     this.player.group.visible = true;
     this.player.group.position.set(LANE_X[2], heightAt(0), 0);
     this.player.group.rotation.set(0, 0, 0);
@@ -825,6 +840,7 @@ export class Game {
     this.effects.update(dt);
     this.world.update(this.camera, this.player.group.position.z, dt);
     this.updateCamera(dt);
+    this.weather.update(dt, this.camera, this.player);
     this.audio.updateEngine(this.run ? this.run.speed : 0, this.state === 'driving' || this.state === 'boss');
     this.renderer.render(this.scene, this.camera);
 
