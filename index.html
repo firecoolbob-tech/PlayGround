@@ -254,11 +254,13 @@
     font-size: 8px; font-weight: 950; letter-spacing: 1.3px; text-transform: uppercase;
     padding: 3px 7px; border-radius: 4px; display: inline-flex; align-items: center;
   }
-  .rarity.COMMON { color: #cbd5e1; background: rgba(148,163,184,.14); border: 1px solid rgba(148,163,184,.2); }
+  .rarity.COMMON { color: #f8fafc; background: linear-gradient(100deg, rgba(103,232,249,.2), rgba(168,85,247,.18)); border: 1px solid rgba(103,232,249,.5); box-shadow: 0 0 12px rgba(103,232,249,.16); }
   .rarity.UNCOMMON { color: #86efac; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.24); }
   .rarity.RARE { color: #7dd3fc; background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.26); }
-  .rarity.EPIC { color: #d8b4fe; background: rgba(168,85,247,.14); border: 1px solid rgba(168,85,247,.28); }
-  .rarity.LEGENDARY { color: #fcd34d; background: rgba(245,158,11,.14); border: 1px solid rgba(245,158,11,.3); }
+  .rarity.PRO { color: #93c5fd; background: rgba(59,130,246,.14); border: 1px solid rgba(59,130,246,.3); }
+  .rarity.ELITE { color: #d8b4fe; background: rgba(168,85,247,.14); border: 1px solid rgba(168,85,247,.28); }
+  .rarity.APEX { color: #fcd34d; background: rgba(245,158,11,.14); border: 1px solid rgba(245,158,11,.3); }
+  .rarity.ACE { color: #fca5a5; background: rgba(239,68,68,.14); border: 1px solid rgba(239,68,68,.3); }
   .bar-track {
     height: 7px; background: #0a0f17; border-radius: 99px; overflow: hidden;
     border: 1px solid rgba(255,255,255,.04);
@@ -918,6 +920,168 @@
     .race-card { min-height: 43px; }
     .race-top { min-height: 41px; padding-top: 5px; }
   }
+
+  /* ============================================================
+     v2 UI — blueprint ladder, packs, boss bay, events, race HUD
+     ============================================================ */
+  .pill.token { color: #e9d5ff; }
+  .pill.token .icon { color: #c084fc; }
+  @media (max-width: 360px) {
+    header { padding-left: 10px; padding-right: 10px; }
+    .brand-title { font-size: 13px; }
+    .brand-kicker { font-size: 7px; letter-spacing: 1.4px; }
+    .currencies { gap: 3px; }
+    .pill { padding: 4px 6px 4px 5px; font-size: 10px; gap: 3px; }
+    .pill .icon { width: 12px; height: 12px; }
+  }
+
+  /* Stat segments */
+  .stat-line { margin-top: 8px; }
+  .stat-line-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .stat-line-top span { font-size: 8px; font-weight: 900; letter-spacing: 1.1px; color: var(--muted); text-transform: uppercase; }
+  .stat-line-top b { font-family: var(--display); font-size: 13px; }
+  .stat-line-top small { font-size: 7px; color: var(--dim); font-family: var(--body, inherit); }
+  .segments { display: flex; gap: 2px; height: 8px; }
+  .segments i { flex: 1; border-radius: 2px; background: #1b2534; border-top: 1px solid rgba(255,255,255,.04); }
+  .segments i.on { background: var(--seg, #f59e0b); box-shadow: 0 0 6px color-mix(in srgb, var(--seg, #f59e0b) 45%, transparent); }
+  .weapon-line { display: flex; align-items: center; gap: 8px; margin-top: 11px; padding-top: 9px; border-top: 1px solid var(--border-soft); }
+  .weapon-line .stat-label { font-size: 8px; font-weight: 900; letter-spacing: 1.1px; color: var(--muted); text-transform: uppercase; }
+  .weapon-line b { font-family: var(--display); font-size: 12px; margin-left: auto; }
+  .weapon-pips { display: flex; gap: 3px; }
+  .weapon-pips i { width: 15px; height: 7px; border-radius: 2px; background: #1b2534; }
+  .weapon-pips i.on { background: linear-gradient(90deg, #f59e0b, #fde68a); box-shadow: 0 0 7px rgba(245,158,11,.4); }
+  .tune-level { margin-top: 9px; }
+  .tune-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 9px; }
+
+  /* Ladder */
+  .ladder { display: flex; gap: 4px; margin-top: 9px; flex-wrap: nowrap; }
+  .ladder-node {
+    flex: 1; min-width: 0; border-radius: 7px; border: 1px solid var(--border);
+    background: #0c131d; padding: 5px 2px 4px; text-align: center;
+  }
+  .ladder-node b { display: block; font-family: var(--display); font-size: 11px; line-height: 1.1; color: var(--dim); }
+  .ladder-node span { display: block; font-size: 5px; font-weight: 900; letter-spacing: .5px; color: var(--dim); margin-top: 1px; }
+  .ladder-node.done { border-color: rgba(34,197,94,.3); background: rgba(34,197,94,.08); }
+  .ladder-node.done b, .ladder-node.done span { color: #86efac; }
+  .ladder-node.current { border-color: rgba(245,158,11,.5); background: rgba(245,158,11,.1); box-shadow: 0 0 12px rgba(245,158,11,.12); }
+  .ladder-node.current b, .ladder-node.current span { color: var(--accent); }
+  .ladder-node.boss { border-color: rgba(168,85,247,.25); }
+  .ladder-node.boss.current { border-color: rgba(168,85,247,.55); background: rgba(168,85,247,.12); }
+  .ladder-node.boss.current b, .ladder-node.boss.current span { color: #e9d5ff; }
+  .ladder-node .icon { width: 10px; height: 10px; }
+
+  /* Quick battle */
+  .quick-panel { margin-bottom: 0; }
+  .quick-pr { text-align: right; }
+  .quick-pr b { display: block; font-family: var(--display); font-size: 24px; line-height: 1; color: var(--accent); }
+  .quick-pr span { font-size: 6px; font-weight: 900; letter-spacing: 1px; color: var(--dim); }
+  .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 11px; }
+  .quick-stat { border-radius: 9px; border: 1px solid var(--border); background: #0c131d; padding: 8px 5px; text-align: center; }
+  .quick-stat b { display: block; font-family: var(--display); font-size: 17px; line-height: 1; }
+  .quick-stat span { display: block; font-size: 6px; font-weight: 900; letter-spacing: .8px; color: var(--dim); margin-top: 3px; }
+
+  /* Blueprint packs */
+  .pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .pack-card {
+    position: relative; overflow: hidden; border-radius: 13px; padding: 8px;
+    border: 1px solid var(--border);
+    background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--pack-color, #38bdf8) 14%, transparent), transparent 62%), linear-gradient(160deg, #18212f, #0b1119);
+  }
+  .pack-card::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+    background: var(--pack-color, #38bdf8); opacity: .8;
+  }
+  .pack-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .pack-cover { height: 92px; display: flex; align-items: center; justify-content: center; }
+  .pack-cover svg { width: 38px; height: 69px; filter: drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
+  .pack-name { font-family: var(--display); font-size: 12px; text-transform: uppercase; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bp-track { height: 5px; border-radius: 99px; background: #0a0f17; border: 1px solid var(--border); overflow: hidden; margin: 6px 0 4px; }
+  .bp-fill { height: 100%; background: linear-gradient(90deg, var(--pack-color, #38bdf8), #f8fafc); border-radius: inherit; }
+  .pack-meta { display: flex; justify-content: space-between; align-items: center; font-size: 7px; font-weight: 900; color: var(--muted); margin-bottom: 6px; }
+  .pack-meta .icon { width: 10px; height: 10px; color: #fde68a; }
+
+  /* Boss bay */
+  .bossbay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+  .bossbay-card {
+    position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--border);
+    background: linear-gradient(160deg, #161f2c, #0a1018); padding: 7px;
+  }
+  .bossbay-card::before {
+    content: ""; position: absolute; right: -20px; top: -20px; width: 70px; height: 70px; border-radius: 50%;
+    background: var(--boss-color, #a855f7); opacity: .12; filter: blur(14px);
+  }
+  .bossbay-card.restored { border-color: rgba(34,197,94,.28); }
+  .bossbay-card.wrecked { border-color: rgba(245,158,11,.28); }
+  .bossbay-top { display: flex; justify-content: space-between; align-items: center; gap: 3px; position: relative; z-index: 1; }
+  .bossbay-car { height: 74px; display: flex; align-items: center; justify-content: center; }
+  .bossbay-car svg { width: 31px; height: 56px; }
+  .bossbay-name { font-family: var(--display); font-size: 11px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bossbay-stats { display: flex; gap: 4px; margin: 4px 0 6px; }
+  .bossbay-stats span { font-size: 6px; font-weight: 900; color: var(--muted); background: #0a1018; border: 1px solid var(--border); border-radius: 4px; padding: 2px 3px; flex: 1; text-align: center; }
+  .bossbay-intel { font-size: 6px; font-weight: 900; letter-spacing: .4px; color: #86efac; text-transform: uppercase; padding: 3px 0; }
+
+  /* Event cards */
+  .event-grid { display: flex; flex-direction: column; gap: 8px; }
+  .event-card {
+    position: relative; overflow: hidden; border-radius: 14px; padding: 11px;
+    border: 1px solid var(--border);
+    background: radial-gradient(circle at 92% 0%, color-mix(in srgb, var(--event-color, #f59e0b) 15%, transparent), transparent 42%), linear-gradient(150deg, #18212f, #0b1119);
+  }
+  .event-card::before {
+    content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 2px;
+    border-radius: 2px; background: var(--event-color, #f59e0b); box-shadow: 0 0 12px var(--event-color, #f59e0b);
+  }
+  .event-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .event-card h3 { font-family: var(--display); font-size: 17px; text-transform: uppercase; letter-spacing: -.4px; margin: 5px 0 3px; }
+  .event-card p { font-size: 8px; line-height: 1.45; color: var(--muted); margin-bottom: 7px; }
+  .event-meta { display: flex; justify-content: space-between; gap: 6px; font-size: 7px; font-weight: 900; color: var(--muted); margin-bottom: 8px; }
+  .event-meta span { display: inline-flex; align-items: center; gap: 3px; }
+  .event-meta .icon { width: 10px; height: 10px; }
+  .event-shop-banner { display: flex; justify-content: space-between; align-items: center; gap: 9px; }
+  .event-shop-banner h3 { font-family: var(--display); font-size: 15px; text-transform: uppercase; margin: 2px 0; }
+
+  /* Event shop */
+  .shop-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .shop-item { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 10px; background: #0c131d; padding: 7px 8px; }
+  .shop-item-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: rgba(168,85,247,.1); border: 1px solid rgba(168,85,247,.22); color: #d8b4fe; flex-shrink: 0; }
+  .shop-item-icon .icon { width: 17px; height: 17px; }
+  .shop-item-copy { flex: 1; min-width: 0; }
+  .shop-item-copy b { display: block; font-size: 10px; }
+  .shop-item-copy span { display: block; font-size: 7px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+  .mini-swatch { width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(255,255,255,.18); box-shadow: inset 0 1px rgba(255,255,255,.25); }
+
+  /* Boss restore */
+  .restore-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 9px 0; }
+  .restore-grid div { border: 1px solid var(--border); border-radius: 8px; background: #0c131d; padding: 7px; }
+  .restore-grid span { display: block; font-size: 6px; font-weight: 900; letter-spacing: 1px; color: var(--dim); }
+  .restore-grid b { display: block; font-size: 10px; margin-top: 3px; }
+  .fuse-unit.result { border-color: rgba(168,85,247,.35); background: rgba(168,85,247,.06); }
+
+  /* Race objective + tame sync */
+  .race-objective { margin-top: 5px; }
+  .obj-label { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 3px; }
+  .obj-label span { font-size: 6px; font-weight: 900; letter-spacing: .8px; color: var(--muted); text-transform: uppercase; }
+  .obj-label b { font-size: 8px; font-weight: 900; color: var(--text); white-space: nowrap; }
+  .obj-track { height: 5px; border-radius: 99px; background: #0a0e15; border: 1px solid var(--border); overflow: hidden; }
+  .obj-fill { height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(90deg, #b45309, #f59e0b, #fde68a); transition: width .25s; }
+  .obj-fill.event { background: linear-gradient(90deg, #ef4444, #f59e0b, #fde68a); }
+  .race-objective.sync .obj-label span { color: #c4b5fd; }
+  .race-objective.sync .obj-track { border-color: rgba(168,85,247,.32); }
+  .race-objective.sync .obj-fill { background: linear-gradient(90deg, #6d28d9, #a855f7, #67e8f9); }
+  .sync-bonds { display: flex; gap: 3px; margin-top: 4px; }
+  .sync-bonds i { flex: 1; height: 3px; border-radius: 99px; background: #1b2534; }
+  .sync-bonds i.on { background: #a855f7; box-shadow: 0 0 6px rgba(168,85,247,.6); }
+
+  .boss-run { border-color: rgba(168,85,247,.32); background: linear-gradient(100deg, rgba(168,85,247,.14), rgba(17,24,34,.9)); }
+  .boss-run .start-title { color: #e9d5ff; }
+
+  @media (max-width: 360px) {
+    .pack-grid, .bossbay-grid { gap: 5px; }
+    .event-card h3 { font-size: 15px; }
+    .ladder-node span { display: none; }
+    .ladder-node { padding: 7px 2px; }
+  }
+
 </style>
 </head>
 <body>
@@ -928,8 +1092,9 @@
       <div class="brand-title">MOTORCARD <em>SHOWDOWN</em></div>
     </div>
     <div class="currencies">
-      <div class="pill cash" title="Cash"><span class="icon" data-icon="coin"></span><span id="cashVal">0</span></div>
-      <div class="pill batt" title="Batteries"><span class="icon" data-icon="battery"></span><span id="battVal">0</span></div>
+      <div class="pill cash" title="Credits"><span class="icon" data-icon="coin"></span><span id="cashVal">0</span></div>
+      <div class="pill batt" title="Power Batteries"><span class="icon" data-icon="battery"></span><span id="battVal">0</span></div>
+      <div class="pill token" title="Event Tokens"><span class="icon" data-icon="spark"></span><span id="tokenVal">0</span></div>
     </div>
   </header>
   <main id="main"></main>
@@ -950,116 +1115,151 @@
    MOTORCARD SHOWDOWN — single-file night dirt racing RPG
    ============================================================ */
 
-const SAVE_KEY = "motorcard_showdown_v1";
+const SAVE_KEY = "motorcard_showdown_v2";
 const TAME_COST = 25;
+const BP_NEEDED = 5;
+const PACK_SECONDS = 120;
 
+/* 7-tier rarity ladder — COMMON is the hidden top-secret tier. */
 const RARITY = {
-  COMMON:    { cap: 100, color: "#cbd5e1", glow: "rgba(148,163,184,.2)", order: 1 },
-  UNCOMMON:  { cap: 112, color: "#86efac", glow: "rgba(34,197,94,.2)",  order: 2 },
-  RARE:      { cap: 126, color: "#7dd3fc", glow: "rgba(56,189,248,.2)", order: 3 },
-  EPIC:      { cap: 144, color: "#d8b4fe", glow: "rgba(168,85,247,.2)", order: 4 },
-  LEGENDARY: { cap: 166, color: "#fcd34d", glow: "rgba(245,158,11,.22)", order: 5 }
+  UNCOMMON: { maxLevel: 5,  order: 1, color: "#86efac", buy: 300 },
+  RARE:     { maxLevel: 8,  order: 2, color: "#7dd3fc", buy: 900 },
+  PRO:      { maxLevel: 12, order: 3, color: "#93c5fd", buy: 2200 },
+  ELITE:    { maxLevel: 16, order: 4, color: "#d8b4fe", buy: 5000 },
+  APEX:     { maxLevel: 20, order: 5, color: "#fcd34d", buy: 9000 },
+  ACE:      { maxLevel: 22, order: 6, color: "#fca5a5", buy: 15000 },
+  COMMON:   { maxLevel: 25, order: 7, color: "#67e8f9", buy: null, secret: true }
 };
 
 const CARS = [
-  { id: "rookie", name: "Rookie GT", rarity: "COMMON", price: 0, speed: 58, handling: 62, armor: 55,
+  { id: "rookie", name: "Rookie GT", rarity: "UNCOMMON", price: 0, speed: 58, handling: 62, armor: 55, firepower: 52,
     color: "#dbe4f0", accent: "#f59e0b", tag: "STARTER", desc: "A scrappy street build with more heart than horsepower." },
-  { id: "dust", name: "Dust Devil", rarity: "UNCOMMON", price: 900, speed: 66, handling: 65, armor: 61,
-    color: "#eab308", accent: "#1e293b", tag: "RALLY", desc: "A lightweight rally frame tuned for loose corners." },
-  { id: "rustreaper", name: "Rust Reaper", rarity: "UNCOMMON", price: 1600, speed: 71, handling: 59, armor: 76,
+  { id: "dust", name: "Dust Devil", rarity: "UNCOMMON", price: 0, speed: 64, handling: 66, armor: 52, firepower: 56,
+    color: "#eab308", accent: "#1e293b", tag: "STARTER", desc: "A lightweight rally frame tuned for loose corners." },
+  { id: "rustreaper", name: "Rust Reaper", rarity: "UNCOMMON", price: 1200, speed: 60, handling: 55, armor: 68, firepower: 60,
     color: "#b45309", accent: "#fef3c7", tag: "BRAWLER", desc: "Salvaged armor plates and a very long grudge." },
-  { id: "specter", name: "Neon Specter", rarity: "RARE", price: 3000, speed: 79, handling: 81, armor: 64,
+  { id: "mudskipper", name: "Mud Skipper", rarity: "UNCOMMON", price: 1400, speed: 62, handling: 70, armor: 54, firepower: 50,
+    color: "#65a30d", accent: "#ecfccb", tag: "RALLY", desc: "Skips across ruts that swallow heavier builds." },
+  { id: "specter", name: "Neon Specter", rarity: "RARE", price: 3000, speed: 76, handling: 80, armor: 60, firepower: 68,
     color: "#22d3ee", accent: "#a855f7", tag: "TECH", desc: "Street legal? No. Beautiful? Absolutely." },
-  { id: "viper", name: "Cinder Viper", rarity: "RARE", price: 4200, speed: 84, handling: 75, armor: 72,
+  { id: "viper", name: "Cinder Viper", rarity: "RARE", price: 4200, speed: 80, handling: 72, armor: 66, firepower: 76,
     color: "#ef4444", accent: "#fbbf24", tag: "STRIKER", desc: "A flame-cut wedge with a dangerously short fuse." },
-  { id: "mirage", name: "Apex Mirage", rarity: "EPIC", price: 6500, speed: 89, handling: 86, armor: 78,
+  { id: "nightjar", name: "Nightjar", rarity: "RARE", price: 4800, speed: 74, handling: 78, armor: 70, firepower: 72,
+    color: "#6366f1", accent: "#f8fafc", tag: "STEALTH", desc: "Quiet, patient, and already beside you." },
+  { id: "mirage", name: "Apex Mirage", rarity: "PRO", price: 6500, speed: 86, handling: 84, armor: 72, firepower: 82,
     color: "#a855f7", accent: "#38bdf8", tag: "PROTOTYPE", desc: "A prototype that whispers instead of roars." },
-  { id: "warden", name: "Hollow Warden", rarity: "EPIC", price: null, speed: 85, handling: 79, armor: 90,
+  { id: "tempest", name: "Tempest 9", rarity: "PRO", price: 7800, speed: 88, handling: 80, armor: 70, firepower: 86,
+    color: "#0ea5e9", accent: "#e0f2fe", tag: "PRO", desc: "A storm-cell drivetrain with no off switch." },
+  { id: "warden", name: "Hollow Warden", rarity: "ELITE", price: null, speed: 84, handling: 78, armor: 92, firepower: 84,
     color: "#10b981", accent: "#f59e0b", tag: "BOSS", boss: true, world: "neon", desc: "Guardian of the first gate. Its headlights never blink." },
-  { id: "quarryking", name: "Quarry King", rarity: "EPIC", price: null, speed: 87, handling: 76, armor: 96,
+  { id: "quarryking", name: "Quarry King", rarity: "ELITE", price: null, speed: 86, handling: 74, armor: 98, firepower: 88,
     color: "#d97706", accent: "#111827", tag: "BOSS", boss: true, world: "rust", desc: "Built from the bones of every challenger before you." },
-  { id: "cinderlord", name: "Cinder Lord", rarity: "LEGENDARY", price: null, speed: 93, handling: 83, armor: 88,
+  { id: "cinderlord", name: "Cinder Lord", rarity: "APEX", price: null, speed: 94, handling: 86, armor: 90, firepower: 96,
     color: "#dc2626", accent: "#fde68a", tag: "BOSS", boss: true, world: "cinder", desc: "The ridge burns wherever its tires touch down." },
-  { id: "voidvane", name: "Void Vane", rarity: "LEGENDARY", price: null, speed: 97, handling: 91, armor: 87,
+  { id: "voidvane", name: "Void Vane", rarity: "APEX", price: null, speed: 98, handling: 92, armor: 88, firepower: 100,
     color: "#7c3aed", accent: "#22d3ee", tag: "BOSS", boss: true, world: "cosmic", desc: "It arrived with the last meteor and never left." },
-  { id: "cosmic", name: "Cosmic Drifter", rarity: "COMMON", price: null, speed: 90, handling: 93, armor: 71,
+  { id: "solaris", name: "Solaris Ace", rarity: "ACE", price: 22000, speed: 98, handling: 94, armor: 90, firepower: 98,
+    color: "#f97316", accent: "#fef3c7", tag: "ACE", desc: "A solar-sail chassis that races the sunrise." },
+  { id: "sovereign", name: "Midnight Sovereign", rarity: "ACE", price: 26000, speed: 96, handling: 96, armor: 94, firepower: 96,
+    color: "#1e1b4b", accent: "#c4b5fd", tag: "ACE", desc: "The last car through the gate, and the first to the flag." },
+  { id: "cosmic", name: "Cosmic Drifter", rarity: "COMMON", price: null, speed: 94, handling: 98, armor: 86, firepower: 92,
     color: "#312e81", accent: "#67e8f9", tag: "SECRET", secret: true, desc: "A COMMON signal from somewhere that should not exist." }
 ];
 
 const WORLDS = [
   {
     id: "neon", num: 1, name: "Neon Hollow", bossId: "warden", color: "#34d399",
-    subtitle: "SECTOR 01 // WET DIRT",
+    subtitle: "SECTOR 01 // WET DIRT", ladder: 6, rarityMin: "UNCOMMON", rarityMax: "RARE",
     desc: "Rain-slick dirt beneath a dead neon skyline.",
-    rivals: ["Vex", "Mara", "Rook"],
-    diff: 0.88, reward: 480, batteries: 8,
+    rivals: ["Vex", "Mara", "Rook", "Jinx", "Kade", "Lux", "Nyx", "Pike", "Sable", "Wisp"],
+    diff: 0.88, reward: 520, batteries: 8, tokens: 2,
     theme: { ground1: "#071210", ground2: "#0b1b18", dirt: "#3d342e", dirt2: "#2b2521", edge: "#75604e", glow: "#34d399", fog: "rgba(16,185,129,.13)", marker: "#7dd3fc" },
     points: [[140,360],[160,215],[300,125],[470,145],[535,255],[655,225],[800,285],[840,405],[780,545],[610,600],[465,545],[340,605],[175,565],[88,455]]
   },
   {
     id: "rust", num: 2, name: "Rustveil Quarry", bossId: "quarryking", color: "#f59e0b",
-    subtitle: "SECTOR 02 // OPEN PIT",
+    subtitle: "SECTOR 02 // OPEN PIT", ladder: 7, rarityMin: "RARE", rarityMax: "PRO",
     desc: "Crushed ore, blind crests and a king who owns every inch.",
-    rivals: ["Grit", "Hex", "Talon"],
-    diff: 0.94, reward: 680, batteries: 7,
+    rivals: ["Grit", "Hex", "Talon", "Slag", "Dune", "Crank", "Moth", "Rivet", "Vane", "Oxide"],
+    diff: 0.94, reward: 760, batteries: 7, tokens: 3,
     theme: { ground1: "#140e08", ground2: "#1b130c", dirt: "#4b382a", dirt2: "#32251c", edge: "#8b6949", glow: "#f59e0b", fog: "rgba(245,158,11,.12)", marker: "#fcd34d" },
     points: [[135,355],[140,205],[280,115],[445,125],[550,205],[660,175],[815,250],[855,400],[785,545],[600,610],[450,545],[325,615],[165,570],[75,445]]
   },
   {
     id: "cinder", num: 3, name: "Cinder Ridge", bossId: "cinderlord", color: "#ef4444",
-    subtitle: "SECTOR 03 // ACTIVE BURN",
+    subtitle: "SECTOR 03 // ACTIVE BURN", ladder: 8, rarityMin: "PRO", rarityMax: "ELITE",
     desc: "A black-glass ridge that glows red through the cracks.",
-    rivals: ["Ash", "Pyre", "Scorn"],
-    diff: 1.00, reward: 920, batteries: 8,
+    rivals: ["Ash", "Pyre", "Scorn", "Ember", "Flint", "Cauter", "Smoke", "Kiln", "Sear", "Brand"],
+    diff: 1.00, reward: 1050, batteries: 8, tokens: 4,
     theme: { ground1: "#160b0a", ground2: "#1d0d0b", dirt: "#442b25", dirt2: "#2d1b18", edge: "#7e4c3e", glow: "#ef4444", fog: "rgba(239,68,68,.12)", marker: "#fca5a5" },
     points: [[145,365],[175,205],[330,115],[500,135],[585,235],[705,200],[835,310],[825,465],[700,575],[530,555],[390,615],[220,575],[90,470]]
   },
   {
     id: "cosmic", num: 4, name: "Cosmic Dunes", bossId: "voidvane", color: "#a855f7",
-    subtitle: "SECTOR 04 // OFF-GRID",
+    subtitle: "SECTOR 04 // OFF-GRID", ladder: 10, rarityMin: "ELITE", rarityMax: "ACE",
     desc: "Glass dunes under a sky that is definitely not ours.",
-    rivals: ["Null", "Echo-9", "Orbit"],
-    diff: 1.07, reward: 1250, batteries: 10,
+    rivals: ["Null", "Echo-9", "Orbit", "Quasar", "Rift", "Halo", "Meteor", "Nova", "Pulsar", "Zenith"],
+    diff: 1.07, reward: 1500, batteries: 10, tokens: 6,
     theme: { ground1: "#0b0820", ground2: "#100b29", dirt: "#332b4a", dirt2: "#211b34", edge: "#63558b", glow: "#a855f7", fog: "rgba(168,85,247,.13)", marker: "#67e8f9" },
     points: [[130,375],[165,210],[315,115],[505,120],[620,195],[760,205],[860,340],[825,495],[690,595],[515,560],[365,620],[190,580],[70,465]]
   }
 ];
 
 const FINISHES = [
-  { id: "gloss", name: "Gloss", cost: 0, swatch: "linear-gradient(135deg,#f8fafc,#64748b)", desc: "Factory clear coat." },
-  { id: "matte", name: "Matte", cost: 180, swatch: "linear-gradient(135deg,#64748b,#1e293b)", desc: "Flat, stealthy, mean." },
-  { id: "metallic", name: "Metallic", cost: 350, swatch: "linear-gradient(135deg,#e2e8f0,#94a3b8 45%,#f8fafc 70%,#475569)", desc: "Flake-heavy show finish." },
-  { id: "chrome", name: "Chrome", cost: 650, swatch: "linear-gradient(135deg,#f8fafc,#94a3b8 35%,#fff 50%,#475569 80%,#e2e8f0)", desc: "Mirror polish. Zero subtlety." },
-  { id: "neon", name: "Neon", cost: 900, swatch: "linear-gradient(135deg,#22d3ee,#a855f7)", desc: "Reactive glow-in-the-dark paint." },
-  { id: "cosmic", name: "Cosmic", cost: 1200, swatch: "radial-gradient(circle at 30% 30%,#e0f2fe,#7c3aed 35%,#170d2d 72%)", desc: "Bottled starlight. Secret reward.", req: "secret" }
+  { id: "stock", name: "Factory", cost: 0, style: "gloss", swatch: "linear-gradient(135deg,#f8fafc,#64748b)", desc: "Factory clear coat. Keeps the car's original livery." },
+  { id: "carbon", name: "Carbon", cost: 350, style: "matte", tint: "#26303d", swatch: "linear-gradient(135deg,#4b5563,#111827)", desc: "Exposed carbon weave. Light, flat, mean." },
+  { id: "solar", name: "Solar Gold", cost: 700, style: "metallic", tint: "#f59e0b", swatch: "linear-gradient(135deg,#fef3c7,#f59e0b 48%,#78350f)", desc: "Liquid gold flake that drinks the headlights." },
+  { id: "toxic", name: "Toxic Venom", cost: 1100, style: "neon", tint: "#84cc16", swatch: "linear-gradient(135deg,#d9f99d,#65a30d 55%,#1a2e05)", desc: "Reactive venom green. Glows under the moon." },
+  { id: "chameleon", name: "Chameleon", cost: 1600, style: "chrome", tint: "#a855f7", swatch: "radial-gradient(circle at 30% 30%,#67e8f9,#a855f7 42%,#f59e0b 70%,#170d2d 100%)", desc: "Iridescent shift coat. Never the same color twice." }
 ];
 
 const CARDS = [
-  { id: "nitro", name: "Nitro Burst", type: "Speed", icon: "flame", color: "#f59e0b", cooldown: 10, desc: "Huge speed surge for 2.2s." },
-  { id: "repair", name: "Field Repair", type: "Support", icon: "wrench", color: "#22c55e", cooldown: 18, desc: "Restore 30 HP mid-race." },
-  { id: "shield", name: "Aegis Plate", type: "Defense", icon: "shield", color: "#38bdf8", cooldown: 17, desc: "Block all damage for 6s." },
-  { id: "emp", name: "EMP Pulse", type: "Control", icon: "zap", color: "#a855f7", cooldown: 15, desc: "Stun every rival for 2.4s." },
-  { id: "ram", name: "Ram Plate", type: "Attack", icon: "target", color: "#ef4444", cooldown: 13, desc: "Smash the nearest rival for 28 damage." },
-  { id: "slick", name: "Oil Slick", type: "Trap", icon: "drop", color: "#94a3b8", cooldown: 14, desc: "Drop a hazard behind you." },
-  { id: "smoke", name: "Smoke Screen", type: "Control", icon: "cloud", color: "#cbd5e1", cooldown: 12, desc: "Blind and slow rivals behind you." },
-  { id: "surge", name: "Overcharge", type: "Speed", icon: "gauge", color: "#67e8f9", cooldown: 20, desc: "Top speed +18% for 4s." }
+  { id: "nitro", name: "Nitro Burst", cat: "Boost", type: "Boost", icon: "flame", color: "#f59e0b", cooldown: 10, desc: "Huge speed surge for 2.4s." },
+  { id: "surge", name: "Overcharge", cat: "Boost", type: "Boost", icon: "gauge", color: "#67e8f9", cooldown: 18, desc: "Top speed +18% for 4s." },
+  { id: "slipstream", name: "Slipstream", cat: "Boost", type: "Boost", icon: "bolt", color: "#38bdf8", cooldown: 14, desc: "Draft burst and a short shield." },
+  { id: "ram", name: "Ram Plate", cat: "Attack", type: "Attack", icon: "target", color: "#ef4444", cooldown: 12, desc: "Smash the nearest rival. Scales with Firepower." },
+  { id: "emp", name: "EMP Pulse", cat: "Attack", type: "Attack", icon: "zap", color: "#a855f7", cooldown: 16, desc: "Stun every rival and chip their armor." },
+  { id: "missile", name: "Dirt Missile", cat: "Attack", type: "Attack", icon: "spark", color: "#f97316", cooldown: 15, desc: "Ranged hit on the lead rival. Scales with Firepower." },
+  { id: "shield", name: "Aegis Plate", cat: "Defense", type: "Defense", icon: "shield", color: "#38bdf8", cooldown: 16, desc: "Block all damage for 6s." },
+  { id: "repair", name: "Field Repair", cat: "Defense", type: "Defense", icon: "wrench", color: "#22c55e", cooldown: 18, desc: "Restore 30 HP mid-race." },
+  { id: "smoke", name: "Smoke Screen", cat: "Defense", type: "Defense", icon: "cloud", color: "#cbd5e1", cooldown: 13, desc: "Blind and slow rivals behind you." },
+  { id: "slick", name: "Oil Slick", cat: "Defense", type: "Defense", icon: "drop", color: "#94a3b8", cooldown: 15, desc: "Drop a hazard behind you." }
+];
+
+const EVENTS = [
+  { id: "scrap", name: "Scrap Storm", duration: 60, color: "#f59e0b", icon: "flame",
+    desc: "Sixty seconds of pure demolition. Rivals respawn. Your chassis does not.",
+    tokenBase: 5, tokenPerKo: 3, cash: 320 },
+  { id: "sprint", name: "Night Sprint", duration: 90, color: "#38bdf8", icon: "gauge",
+    desc: "Ninety seconds, no checkpoints, no second chances at 0 HP.",
+    tokenBase: 8, tokenPerKo: 4, cash: 520 },
+  { id: "gauntlet", name: "Bonebreaker", duration: 120, color: "#ef4444", icon: "target",
+    desc: "Two minutes against the full pack. Survive and stack knockouts.",
+    tokenBase: 12, tokenPerKo: 5, cash: 780 }
 ];
 
 const DEFAULT_STATE = {
-  cash: 2400,
+  cash: 2600,
   batteries: 18,
-  owned: ["rookie"],
+  tokens: 4,
+  owned: ["rookie", "dust"],
   selected: "rookie",
-  paint: { rookie: "gloss" },
-  ownedFinishes: ["gloss"],
-  carBoosts: {},
-  deck: ["nitro", "repair", "shield"],
+  paint: { rookie: "stock", dust: "stock" },
+  ownedFinishes: ["stock"],
+  levels: { rookie: 1, dust: 1 },
+  weapons: { rookie: 1, dust: 1 },
+  blueprints: {},
+  deck: ["nitro", "ram", "shield"],
   mode: "auto",
+  battleMode: "career",
+  career: { neon: 0, rust: 0, cinder: 0, cosmic: 0 },
   unlockedWorlds: 1,
   bossDefeated: {},
-  bossTamed: {},
+  bossRestored: {},
+  quickStreak: 0,
   secretWins: 0,
   secretTamed: false,
+  eventBest: {},
   wins: 0,
   races: 0,
   crateOpens: 0,
@@ -1068,7 +1268,7 @@ const DEFAULT_STATE = {
 };
 
 let state = loadState();
-let ui = { tab: "battle", donor: null, deckDraft: null, lastRace: null };
+let ui = { tab: "battle", donor: null, deckDraft: null, lastRace: null, packRot: 0 };
 let race = null;
 
 function loadState() {
@@ -1077,13 +1277,43 @@ function loadState() {
     if (!raw) return structuredClone(DEFAULT_STATE);
     const parsed = JSON.parse(raw);
     const merged = Object.assign(structuredClone(DEFAULT_STATE), parsed || {});
-    merged.owned = Array.isArray(merged.owned) && merged.owned.length ? merged.owned : ["rookie"];
-    merged.deck = Array.isArray(merged.deck) ? merged.deck.filter(id => CARDS.some(c => c.id === id)).slice(0, 3) : ["nitro", "repair", "shield"];
-    while (merged.deck.length < 3) {
-      const fallback = CARDS.find(c => !merged.deck.includes(c.id));
-      merged.deck.push(fallback ? fallback.id : "nitro");
+    merged.owned = Array.isArray(merged.owned) && merged.owned.length ? merged.owned.filter(id => CARS.some(c => c.id === id)) : ["rookie", "dust"];
+    if (!merged.owned.length) merged.owned = ["rookie", "dust"];
+    merged.paint = merged.paint && typeof merged.paint === "object" ? merged.paint : {};
+    merged.ownedFinishes = Array.isArray(merged.ownedFinishes) && merged.ownedFinishes.length ? merged.ownedFinishes : ["stock"];
+    merged.bossDefeated = merged.bossDefeated && typeof merged.bossDefeated === "object" ? merged.bossDefeated : {};
+    merged.bossRestored = merged.bossRestored && typeof merged.bossRestored === "object" ? merged.bossRestored : {};
+    merged.eventBest = merged.eventBest && typeof merged.eventBest === "object" ? merged.eventBest : {};
+    merged.unlockedWorlds = clamp(Number(merged.unlockedWorlds) || 1, 1, WORLDS.length);
+    const legacySecret = merged.secretBestBonds || 0;
+    merged.secretWins = clamp(Number(merged.secretWins ?? (legacySecret >= 5 ? 5 : legacySecret)) || 0, 0, 5);
+    merged.secretTamed = !!(merged.secretTamed || merged.secretUnlocked || merged.owned.includes("cosmic"));
+    if (merged.secretTamed) {
+      merged.secretWins = 5;
+      if (!merged.owned.includes("cosmic")) merged.owned.push("cosmic");
+      if (!merged.paint.cosmic) merged.paint.cosmic = "chameleon";
+      if (!merged.ownedFinishes.includes("chameleon")) merged.ownedFinishes.push("chameleon");
     }
+    delete merged.secretUnlocked;
+    delete merged.secretBestBonds;
+    merged.deck = Array.isArray(merged.deck) ? merged.deck.filter(id => CARDS.some(c => c.id === id)).slice(0, 3) : ["nitro", "ram", "shield"];
+    const cats = ["Boost", "Attack", "Defense"];
+    cats.forEach(cat => {
+      if (!merged.deck.some(id => getCard(id).cat === cat)) {
+        merged.deck.push(CARDS.find(c => c.cat === cat).id);
+      }
+    });
+    merged.deck = cats.map(cat => merged.deck.find(id => getCard(id).cat === cat) || CARDS.find(c => c.cat === cat).id);
     if (!merged.owned.includes(merged.selected)) merged.selected = merged.owned[0];
+    merged.career = Object.assign({ neon: 0, rust: 0, cinder: 0, cosmic: 0 }, merged.career || {});
+    merged.blueprints = merged.blueprints || {};
+    merged.levels = merged.levels || {};
+    merged.weapons = merged.weapons || {};
+    merged.owned.forEach(id => {
+      if (!merged.levels[id]) merged.levels[id] = 1;
+      if (!merged.weapons[id]) merged.weapons[id] = 1;
+      if (!merged.paint[id]) merged.paint[id] = "stock";
+    });
     return merged;
   } catch (err) {
     console.warn("Save could not be loaded", err);
@@ -1103,7 +1333,7 @@ function saveState() {
 function getCar(id) { return CARS.find(c => c.id === id) || CARS[0]; }
 function getWorld(id) { return WORLDS.find(w => w.id === id) || WORLDS[0]; }
 function getFinish(id) { return FINISHES.find(f => f.id === id) || FINISHES[0]; }
-function getPaint(carId) { return state.paint[carId] || "gloss"; }
+function getPaint(carId) { return state.paint[carId] || "stock"; }
 function getCard(id) { return CARDS.find(c => c.id === id) || CARDS[0]; }
 function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
 function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
@@ -1111,31 +1341,101 @@ function rand(min, max) { return min + Math.random() * (max - min); }
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function normAngle(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
 function uid(prefix = "u") { return prefix + Math.random().toString(36).slice(2, 9); }
+function rarityCap() { return 100; }
+
+function crewBonus() {
+  const bonus = { pace: 0, armor: 0, firepower: 0 };
+  if (state.bossRestored.warden) bonus.armor += 2;
+  if (state.bossRestored.quarryking) bonus.armor += 2;
+  if (state.bossRestored.cinderlord) bonus.firepower += 2;
+  if (state.bossRestored.voidvane) bonus.pace += 2;
+  return bonus;
+}
 
 function getStats(carId) {
   const car = getCar(carId);
-  const b = state.carBoosts[carId] || {};
+  const level = state.levels[carId] || 1;
+  const weapon = state.weapons[carId] || 1;
+  const crew = crewBonus();
+  const wrecked = car.boss && !state.bossRestored[carId];
+  const base = wrecked ? { speed: 1, handling: 1, armor: 1, firepower: 1 } : car;
+  const g = level - 1;
   return {
-    speed: car.speed + (b.speed || 0),
-    handling: car.handling + (b.handling || 0),
-    armor: car.armor + (b.armor || 0),
-    level: b.level || 1
+    speed: base.speed + g * 1.15 + crew.pace,
+    handling: base.handling + g * 0.9 + crew.pace * 0.35,
+    armor: base.armor + g * 1.05 + crew.armor,
+    firepower: base.firepower + g * 0.9 + crew.firepower,
+    level, weapon,
+    maxLevel: RARITY[car.rarity].maxLevel
   };
 }
 
 function powerScore(carId) {
   const s = getStats(carId);
-  return Math.round(s.speed * 0.42 + s.handling * 0.33 + s.armor * 0.25 + (s.level - 1) * 4);
+  return Math.round((s.speed * 1.3 + s.handling * 0.9 + s.armor * 1.1 + s.firepower * 1.2 + (s.weapon - 1) * 10) * 1.55);
 }
 
-function rarityCap(rarity) { return RARITY[rarity] ? RARITY[rarity].cap : 100; }
+function tuneCost(carId) {
+  const car = getCar(carId);
+  const lvl = state.levels[carId] || 1;
+  return 320 + lvl * 210 + RARITY[car.rarity].order * 180;
+}
+function weaponCost(carId) {
+  const car = getCar(carId);
+  const wpn = state.weapons[carId] || 1;
+  return 520 + wpn * 460 + RARITY[car.rarity].order * 220;
+}
+
 function currentWorld() { return WORLDS[Math.min(WORLDS.length - 1, state.unlockedWorlds - 1)]; }
 function allBossesDefeated() { return WORLDS.every(w => !!state.bossDefeated[w.id]); }
-function secretUnlocked() { return allBossesDefeated(); }
+function secretUnlocked() { return allBossesDefeated() || !!state.secretTamed; }
+function carAllowedInWorld(car, world) {
+  if (car.secret) return !!state.secretTamed;
+  if (car.boss && !state.bossRestored[car.id]) return false;
+  const o = RARITY[car.rarity].order;
+  return o >= RARITY[world.rarityMin].order && o <= RARITY[world.rarityMax].order;
+}
+function legalCarsForWorld(world) {
+  return CARS.filter(c => state.owned.includes(c.id) && carAllowedInWorld(c, world));
+}
 function finishUnlocked(f) {
-  if (!f.req) return state.ownedFinishes.includes(f.id);
-  if (f.req === "secret") return !!state.secretTamed;
+  if (!f.cost) return true;
   return state.ownedFinishes.includes(f.id);
+}
+function bpCount(carId) { return state.blueprints[carId] || 0; }
+function addBlueprint(carId, amount) {
+  if (state.owned.includes(carId)) return { owned: true, unlocked: false };
+  const before = bpCount(carId);
+  state.blueprints[carId] = Math.min(BP_NEEDED, before + amount);
+  if (state.blueprints[carId] >= BP_NEEDED) {
+    unlockCar(carId);
+    return { owned: false, unlocked: true };
+  }
+  return { owned: false, unlocked: false, before, after: state.blueprints[carId] };
+}
+function unlockCar(carId) {
+  if (!state.owned.includes(carId)) state.owned.push(carId);
+  if (!state.levels[carId]) state.levels[carId] = 1;
+  if (!state.weapons[carId]) state.weapons[carId] = 1;
+  if (!state.paint[carId]) state.paint[carId] = "stock";
+  delete state.blueprints[carId];
+}
+function packRotation() { return Math.floor(Date.now() / (PACK_SECONDS * 1000)); }
+function packSecondsLeft() { return PACK_SECONDS - (Math.floor(Date.now() / 1000) % PACK_SECONDS); }
+function activePacks() {
+  const pool = CARS.filter(c => !c.boss && !c.secret && !state.owned.includes(c.id));
+  if (!pool.length) return [];
+  const rot = packRotation();
+  const out = [];
+  const used = new Set();
+  for (let i = 0; i < 4 && used.size < pool.length; i++) {
+    let idx = (rot * 7 + i * 3 + i * i) % pool.length;
+    let guard = 0;
+    while (used.has(idx) && guard < pool.length) { idx = (idx + 1) % pool.length; guard++; }
+    used.add(idx);
+    out.push(pool[idx]);
+  }
+  return out;
 }
 
 /* ---------- Icons ---------- */
@@ -1184,8 +1484,10 @@ function hydrateIcons(root = document) {
 function updateHeader() {
   const cashEl = document.getElementById("cashVal");
   const battEl = document.getElementById("battVal");
+  const tokenEl = document.getElementById("tokenVal");
   if (cashEl) cashEl.textContent = fmt(state.cash);
   if (battEl) battEl.textContent = fmt(state.batteries);
+  if (tokenEl) tokenEl.textContent = fmt(state.tokens);
 }
 
 /* ---------- Color + car art ---------- */
@@ -1213,37 +1515,39 @@ function carSVG(car, opts = {}) {
   const paint = opts.paint || getPaint(car.id);
   const finish = getFinish(paint);
   const id = uid("car");
-  const color = car.color || "#94a3b8";
+  let color = car.color || "#94a3b8";
+  if (finish.tint) color = finish.tint;
   const accent = car.accent || "#f59e0b";
+  const style = finish.style || "gloss";
   const dark = shade(color, -58);
   const mid = shade(color, -16);
   const light = shade(color, 38);
   let stops = "";
   let extra = "";
   let bodyFilter = "";
-  if (finish.id === "matte") {
+  if (style === "matte") {
     stops = `<stop offset="0" stop-color="${mid}"/><stop offset=".55" stop-color="${color}"/><stop offset="1" stop-color="${dark}"/>`;
-  } else if (finish.id === "metallic") {
+  } else if (style === "metallic") {
     stops = `<stop offset="0" stop-color="${light}"/><stop offset=".23" stop-color="${color}"/><stop offset=".47" stop-color="${shade(color, 66)}"/><stop offset=".68" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/>`;
-  } else if (finish.id === "chrome") {
-    stops = `<stop offset="0" stop-color="#f8fafc"/><stop offset=".25" stop-color="#cbd5e1"/><stop offset=".45" stop-color="#f8fafc"/><stop offset=".64" stop-color="#64748b"/><stop offset=".84" stop-color="#e2e8f0"/><stop offset="1" stop-color="#475569"/>`;
-  } else if (finish.id === "neon") {
+  } else if (style === "chrome") {
+    stops = `<stop offset="0" stop-color="#67e8f9"/><stop offset=".25" stop-color="#c4b5fd"/><stop offset=".45" stop-color="#fef3c7"/><stop offset=".64" stop-color="#a855f7"/><stop offset=".84" stop-color="#e2e8f0"/><stop offset="1" stop-color="#475569"/>`;
+  } else if (style === "neon") {
     stops = `<stop offset="0" stop-color="${shade(color, 72)}"/><stop offset=".34" stop-color="${color}"/><stop offset=".72" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/>`;
     bodyFilter = ` filter="url(#${id}-glow)"`;
-  } else if (finish.id === "cosmic") {
-    stops = `<stop offset="0" stop-color="#4c1d95"/><stop offset=".36" stop-color="#1e1b4b"/><stop offset=".68" stop-color="#0f172a"/><stop offset="1" stop-color="#2e1065"/>`;
+  } else {
+    stops = `<stop offset="0" stop-color="${light}"/><stop offset=".4" stop-color="${color}"/><stop offset="1" stop-color="${dark}"/>`;
+  }
+  if (finish.id === "chameleon") {
     extra = `<g clip-path="url(#${id}-clip)" opacity=".95">
       <circle cx="64" cy="64" r="1.3" fill="#fff"/><circle cx="133" cy="52" r="1" fill="#67e8f9"/>
       <circle cx="76" cy="188" r="1.1" fill="#e9d5ff"/><circle cx="128" cy="236" r="1.4" fill="#fff"/>
       <circle cx="58" cy="265" r=".9" fill="#67e8f9"/><circle cx="146" cy="158" r="1" fill="#fff"/>
       <circle cx="94" cy="300" r="1.2" fill="#c4b5fd"/><circle cx="112" cy="32" r=".8" fill="#fff"/>
     </g>`;
-  } else {
-    stops = `<stop offset="0" stop-color="${light}"/><stop offset=".4" stop-color="${color}"/><stop offset="1" stop-color="${dark}"/>`;
   }
-  const glowFilter = (finish.id === "neon" || finish.id === "cosmic")
+  const glowFilter = style === "neon"
     ? `<filter id="${id}-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` : "";
-  const starfield = finish.id === "cosmic"
+  const starfield = finish.id === "chameleon"
     ? `<pattern id="${id}-stars" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="5" cy="8" r="1" fill="#fff" opacity=".7"/><circle cx="24" cy="27" r=".7" fill="#67e8f9" opacity=".8"/></pattern>` : "";
   return `<svg viewBox="0 0 200 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${car.name}">
     <defs>
@@ -1258,7 +1562,7 @@ function carSVG(car, opts = {}) {
         <stop offset="0" stop-color="#e2e8f0"/><stop offset=".5" stop-color="#64748b"/><stop offset="1" stop-color="#cbd5e1"/>
       </linearGradient>
       <radialGradient id="${id}-shine" cx=".32" cy=".2" r=".8">
-        <stop offset="0" stop-color="#fff" stop-opacity="${finish.id === "matte" ? ".16" : ".45"}"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/>
+        <stop offset="0" stop-color="#fff" stop-opacity="${style === "matte" ? ".16" : ".45"}"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/>
       </radialGradient>
       <clipPath id="${id}-clip"><path d="${BODY_PATH}"/></clipPath>
       ${glowFilter}${starfield}
@@ -1281,7 +1585,7 @@ function carSVG(car, opts = {}) {
       <path d="M146 78 C142 57 130 43 114 35 L138 116 C148 103 150 91 146 78Z" fill="${accent}" opacity=".82"/>
       <path d="${BODY_PATH}" fill="url(#${id}-body)" stroke="${rgba("#ffffff", .18)}" stroke-width="1.4"${bodyFilter}/>
       <path d="${BODY_PATH}" fill="url(#${id}-shine)"/>
-      ${finish.id === "cosmic" ? `<rect x="45" y="11" width="110" height="340" fill="url(#${id}-stars)" clip-path="url(#${id}-clip)" opacity=".8"/>` : ""}
+      ${finish.id === "chameleon" ? `<rect x="45" y="11" width="110" height="340" fill="url(#${id}-stars)" clip-path="url(#${id}-clip)" opacity=".8"/>` : ""}
       <g clip-path="url(#${id}-clip)">
         <path d="M100 12 L100 352" stroke="${accent}" stroke-width="13" opacity=".7"/>
         <path d="M89 12 L89 352" stroke="#f8fafc" stroke-width="2" opacity=".33"/>
@@ -1316,12 +1620,28 @@ function carSVG(car, opts = {}) {
 }
 
 /* ---------- Shared UI builders ---------- */
+function statSegmentsHTML(val, color) {
+  const filled = clamp(Math.round(val / 4), 0, 25);
+  return `<div class="segments" style="--seg:${color}">${Array.from({ length: 25 }, (_, i) => `<i class="${i < filled ? "on" : ""}"></i>`).join("")}</div>`;
+}
+
 function statBarsHTML(carId) {
-  const car = getCar(carId);
   const s = getStats(carId);
-  const cap = rarityCap(car.rarity);
-  const row = (label, val, extra = "") => `<div class="stat-row"><span class="stat-label">${label}</span><div class="bar-track"><div class="bar-fill" style="width:${clamp(val / cap * 100, 3, 100)}%${extra}"></div></div><span class="stat-val">${Math.round(val)}<small>/${cap}</small></span></div>`;
-  return `${row("Top Speed", s.speed)}${row("Handling", s.handling)}${row("Armor", s.armor)}`;
+  const rows = [
+    ["Pace", s.speed, "#f59e0b"],
+    ["Armor", s.armor, "#22c55e"],
+    ["Firepower", s.firepower, "#ef4444"]
+  ];
+  return rows.map(([label, val, color]) => `
+    <div class="stat-line">
+      <div class="stat-line-top"><span>${label}</span><b>${Math.round(val)}<small>/100</small></b></div>
+      ${statSegmentsHTML(val, color)}
+    </div>`).join("") + `
+    <div class="weapon-line">
+      <span class="stat-label">Weapon</span>
+      <div class="weapon-pips">${Array.from({ length: 5 }, (_, i) => `<i class="${i < s.weapon ? "on" : ""}"></i>`).join("")}</div>
+      <b>LV ${s.weapon}</b>
+    </div>`;
 }
 
 function deckCardHTML(cardId) {
@@ -1329,7 +1649,7 @@ function deckCardHTML(cardId) {
   return `<div class="deck-card" style="--card-color:${c.color}">
     ${iconHTML(c.icon, "card-icon")}
     <div class="card-name">${c.name}</div>
-    <div class="card-type">${c.type} // ${c.cooldown}s</div>
+    <div class="card-type">${c.cat} // ${c.cooldown}s</div>
   </div>`;
 }
 
@@ -1381,77 +1701,142 @@ function trackMapSVG(world, opts = {}) {
 
 function carTileHTML(car) {
   const owned = state.owned.includes(car.id);
+  const bp = bpCount(car.id);
+  const lvl = state.levels[car.id] || 1;
   return `<div class="car-tile" style="--car-glow:${car.color}">
     <div class="tile-top"><span class="rarity ${car.rarity}">${car.rarity}</span>${owned ? `<span class="tag green">${iconHTML("check", "icon")} OWNED</span>` : `<span class="tag">${car.tag}</span>`}</div>
     <div class="car-mini">${carSVG(car)}</div>
     <div class="tile-name">${car.name}</div>
     <div class="tile-sub">${car.desc.slice(0, 37)}${car.desc.length > 37 ? "…" : ""}</div>
     <div class="tile-bottom">
-      <span class="price">${owned ? `<span class="tag green">READY</span>` : `${iconHTML("coin", "icon")} ${fmt(car.price)}`}</span>
       ${owned
-        ? `<button class="btn sm buy-btn ${state.selected === car.id ? "primary" : "ghost"}" data-action="equip-car" data-car="${car.id}">${state.selected === car.id ? "ACTIVE" : "EQUIP"}</button>`
-        : `<button class="btn sm primary buy-btn" data-action="buy-car" data-car="${car.id}">BUY</button>`}
+        ? `<span class="price">${iconHTML("wrench", "icon")} LV ${lvl}/${RARITY[car.rarity].maxLevel}</span><button class="btn sm buy-btn ${state.selected === car.id ? "primary" : "ghost"}" data-action="equip-car" data-car="${car.id}">${state.selected === car.id ? "ACTIVE" : "EQUIP"}</button>`
+        : `<span class="price">${iconHTML("spark", "icon")} ${bp}/${BP_NEEDED} BP</span><span class="tag ${bp ? "cyan" : ""}">${bp ? "IN PROGRESS" : "BLUEPRINT"}</span>`}
     </div>
   </div>`;
+}
+
+function ladderHTML(world) {
+  const step = state.career[world.id] || 0;
+  return `<div class="ladder">${Array.from({ length: world.ladder }, (_, i) => {
+    const done = i < step;
+    const current = i === step;
+    return `<div class="ladder-node ${done ? "done" : ""} ${current ? "current" : ""}"><b>${done ? "✓" : i + 1}</b><span>${done ? "CLEAR" : current ? "NEXT" : "RACE"}</span></div>`;
+  }).join("")}<div class="ladder-node boss ${step >= world.ladder ? "current" : ""}"><b>${step >= world.ladder ? "!" : iconHTML("crown", "icon")}</b><span>BOSS</span></div></div>`;
 }
 
 function renderBattle() {
   const world = currentWorld();
   const car = getCar(state.selected);
-  const boss = getCar(world.bossId);
-  const bossBeaten = !!state.bossDefeated[world.id];
+  const stats = getStats(car.id);
+  const careerMode = state.battleMode === "career";
+  const legal = carAllowedInWorld(car, world);
+  const step = state.career[world.id] || 0;
+  const bossReady = step >= world.ladder;
   const deck = state.deck.map(deckCardHTML).join("");
-  const bossLabel = bossBeaten ? "SECTOR CLEARED" : `BOSS: ${boss.name}`;
   document.getElementById("main").innerHTML = `<div class="screen">
     <div class="section-head">
       <div><div class="eyebrow">Night Dirt Circuit</div><h1>Battle</h1></div>
-      <span class="tag amber">${iconHTML("bolt", "icon")} LIVE BUILD</span>
+      <span class="tag amber">${iconHTML("bolt", "icon")} PR ${powerScore(car.id)}</span>
     </div>
-    <div class="track-hero">
-      ${trackMapSVG(world, { hero: true })}
-      <div class="hero-top">
-        <div class="hero-world">
-          <div class="eyebrow">${world.subtitle}</div>
-          <strong>${world.name}</strong>
+
+    <div class="seg mode-seg">
+      <button data-action="battle-mode" data-mode="career" class="${careerMode ? "active" : ""}">${iconHTML("flag", "icon")} CAREER</button>
+      <button data-action="battle-mode" data-mode="quick" class="${careerMode ? "" : "active"}">${iconHTML("spark", "icon")} QUICK BATTLE</button>
+    </div>
+
+    ${careerMode ? `
+      <div class="track-hero">
+        ${trackMapSVG(world, { hero: true })}
+        <div class="hero-top">
+          <div class="hero-world">
+            <div class="eyebrow">${world.subtitle}</div>
+            <strong>${world.name}</strong>
+          </div>
+          <span class="live-dot">NIGHT RUN</span>
         </div>
-        <span class="live-dot">NIGHT RUN</span>
+        <div class="hero-car">${carSVG(car)}</div>
+        <div class="hero-bottom">
+          <div class="hero-facts">
+            <span class="fact">${iconHTML("flag", "icon")} ${world.ladder} RACES</span>
+            <span class="fact">${iconHTML("lock", "icon")} ${world.rarityMin}–${world.rarityMax}</span>
+            <span class="fact">${iconHTML("spark", "icon")} ULT @ 50%</span>
+          </div>
+          <div class="hero-boss"><b>${bossReady ? "BOSS UNLOCKED" : `RACE ${step}/${world.ladder}`}</b>${bossReady ? getCar(world.bossId).name : "Clear the ladder first"}</div>
+        </div>
       </div>
-      <div class="hero-car">${carSVG(car)}</div>
-      <div class="hero-bottom">
-        <div class="hero-facts">
-          <span class="fact">${iconHTML("flag", "icon")} 2 LAPS</span>
+
+      <div class="panel" style="margin-top:10px">
+        <div class="between">
+          <span class="setup-title">World ${world.num} Ladder</span>
+          <span class="tag ${bossReady ? "amber" : "cyan"}">${step}/${world.ladder}</span>
+        </div>
+        ${ladderHTML(world)}
+        <div class="between" style="margin-top:9px">
+          <span class="sub" style="font-size:8px">Rarity lock: <b class="accent">${world.rarityMin} → ${world.rarityMax}</b></span>
+          <span class="tag ${legal ? "green" : "red"}">${legal ? "RIDE LEGAL" : "RIDE LOCKED"}</span>
+        </div>
+        ${legal ? "" : `<div class="notice amber" style="margin-top:8px">${iconHTML("lock", "icon")}<span><b>${car.name}</b> is outside this world's rarity bracket. Equip a legal ride to enter.</span></div>
+          <button class="btn ghost wide" style="margin-top:7px" data-action="auto-equip" data-world="${world.id}">${iconHTML("car", "icon")} AUTO-EQUIP LEGAL RIDE</button>`}
+      </div>
+
+      <div class="race-setup">
+        <button class="start-run" data-action="start-career" ${legal ? "" : "disabled"}>
+          <span class="start-left"><span class="start-kicker">CAREER // RACE ${Math.min(step + 1, world.ladder)} OF ${world.ladder}</span><span class="start-title">START NIGHT RUN</span></span>
+          <span class="start-arrow">${iconHTML("arrow", "icon")}</span>
+        </button>
+        ${bossReady ? `<button class="start-run boss-run" data-action="start-boss" ${legal ? "" : "disabled"}>
+          <span class="start-left"><span class="start-kicker">WORLD BOSS // ${getCar(world.bossId).name.toUpperCase()}</span><span class="start-title">CHALLENGE BOSS</span></span>
+          <span class="start-arrow">${iconHTML("crown", "icon")}</span>
+        </button>` : ""}
+      </div>
+    ` : `
+      <div class="panel quick-panel">
+        <div class="between">
+          <div><div class="eyebrow cyan">Open Matchmaking</div><h2>Quick Battle</h2></div>
+          <div class="quick-pr"><b>${powerScore(car.id)}</b><span>POWER RATING</span></div>
+        </div>
+        <div class="quick-grid">
+          <div class="quick-stat"><b>${state.quickStreak}</b><span>WIN STREAK</span></div>
+          <div class="quick-stat"><b>${(1 + Math.min(1, state.quickStreak * 0.1)).toFixed(1)}×</b><span>CR MULTIPLIER</span></div>
+          <div class="quick-stat"><b>${fmt(world.reward)}</b><span>BASE PURSE</span></div>
+        </div>
+        <div class="notice" style="margin-top:9px">${iconHTML("info", "icon")}<span>Any car is legal. Rivals scale to your PR. Every win stacks the CR multiplier from <b>1.0× to 2.0×</b>; a loss resets it.</span></div>
+        <button class="start-run" style="margin-top:10px" data-action="start-quick">
+          <span class="start-left"><span class="start-kicker">QUICK BATTLE // ${world.name.toUpperCase()}</span><span class="start-title">SCALE THE PACK</span></span>
+          <span class="start-arrow">${iconHTML("arrow", "icon")}</span>
+        </button>
+      </div>
+      <div class="track-hero quick-hero" style="margin-top:10px">
+        ${trackMapSVG(world)}
+        <div class="hero-top">
+          <div class="hero-world"><div class="eyebrow">${world.subtitle}</div><strong>${world.name}</strong></div>
+          <span class="live-dot">PR SCALED</span>
+        </div>
+        <div class="hero-car">${carSVG(car)}</div>
+        <div class="hero-bottom"><div class="hero-facts">
           <span class="fact">${iconHTML("users", "icon")} 3 RIVALS</span>
+          <span class="fact">${iconHTML("gauge", "icon")} ${Math.round(stats.speed)} PACE</span>
           <span class="fact">${iconHTML("spark", "icon")} ULT @ 50%</span>
-        </div>
-        <div class="hero-boss"><b>${bossLabel}</b>${bossBeaten ? "Next sector unlocked" : `Purse ${fmt(world.reward)} cash`}</div>
+        </div></div>
       </div>
-    </div>
+    `}
 
-    <div class="race-setup">
-      <div class="panel">
-        <div class="setup-head">
-          <span class="setup-title">Driver Mode</span>
-          <span class="mode-note">${state.mode === "auto" ? "AI steers. You fight." : "Full throttle. Full control."}</span>
-        </div>
-        <div class="seg" style="margin-top:8px">
-          <button data-action="set-mode" data-mode="auto" class="${state.mode === "auto" ? "active" : ""}">${iconHTML("gauge", "icon")} AUTO</button>
-          <button data-action="set-mode" data-mode="manual" class="${state.mode === "manual" ? "active" : ""}">${iconHTML("car", "icon")} MANUAL</button>
-        </div>
+    <div class="panel">
+      <div class="between" style="margin-bottom:6px">
+        <span class="setup-title">Driving Mode</span>
+        <span class="mode-note">${state.mode === "auto" ? "Autopilot handles the line" : "Tap lanes or use arrow keys"}</span>
       </div>
-
-      <div class="panel">
-        <div class="setup-head">
-          <span class="setup-title">Action Deck // 3 Slots</span>
-          <button class="btn sm ghost" data-action="open-deck">EDIT DECK</button>
-        </div>
-        <div class="deck-strip" style="margin-top:8px">${deck}</div>
-        <div class="notice amber" style="margin-top:8px">${iconHTML("bolt", "icon")}<span>Tap cards mid-race. The <b>Ultimate</b> unlocks automatically at <b>50% race distance</b>.</span></div>
+      <div class="seg mode-seg">
+        <button data-action="set-mode" data-mode="auto" class="${state.mode === "auto" ? "active" : ""}">${iconHTML("gauge", "icon")} AUTO</button>
+        <button data-action="set-mode" data-mode="manual" class="${state.mode === "manual" ? "active" : ""}">${iconHTML("target", "icon")} MANUAL</button>
       </div>
-
-      <button class="start-run" data-action="start-quick">
-        <span class="start-left"><span class="start-kicker">QUICK RACE // ${world.name.toUpperCase()}</span><span class="start-title">START NIGHT RUN</span></span>
-        <span class="start-arrow">${iconHTML("arrow", "icon")}</span>
-      </button>
+      <div class="setup-head" style="margin-top:11px">
+        <span class="setup-title">Action Deck // 3 Slots</span>
+        <button class="btn sm ghost" data-action="open-deck">EDIT DECK</button>
+      </div>
+      <div class="deck-strip" style="margin-top:8px">${deck}</div>
+      <div class="notice amber" style="margin-top:8px">${iconHTML("bolt", "icon")}<span>One <b>Boost</b>, one <b>Attack</b>, one <b>Defense</b>. Tap mid-race. The <b>Ultimate</b> unlocks at <b>50% race distance</b>.</span></div>
     </div>
 
     <div class="career-strip">
@@ -1459,16 +1844,19 @@ function renderBattle() {
       <div class="career-stat"><b>${state.races}</b><span>Races</span></div>
       <div class="career-stat"><b>${state.bestLap ? state.bestLap.toFixed(1) + "s" : "—"}</b><span>Best Lap</span></div>
     </div>
-    <div class="notice" style="margin-top:10px">${iconHTML("info", "icon")}<span>Current ride: <b>${car.name}</b> · ${powerScore(car.id)} power. Boss duels and restoration live in <b>Events</b>.</span></div>
+    <div class="notice" style="margin-top:10px">${iconHTML("info", "icon")}<span>Current ride: <b>${car.name}</b> · ${car.rarity} · LV ${stats.level}/${stats.maxLevel}. Boss bay and restoration live in <b>Garage</b>.</span></div>
   </div>`;
   hydrateIcons(document.getElementById("main"));
 }
 
 function renderShop() {
   const buyable = CARS.filter(c => !c.boss && !c.secret);
+  const packs = activePacks();
+  const left = packSecondsLeft();
+  ui.packRot = packRotation();
   document.getElementById("main").innerHTML = `<div class="screen">
     <div class="section-head">
-      <div><div class="eyebrow cyan">Black Market</div><h1>Car Shop</h1></div>
+      <div><div class="eyebrow cyan">The Paddock</div><h1>Car Shop</h1></div>
       <span class="tag cyan">${iconHTML("coin", "icon")} ${fmt(state.cash)}</span>
     </div>
 
@@ -1476,24 +1864,64 @@ function renderShop() {
       <div class="crate-glow"></div>
       <div class="crate-copy">
         <div class="eyebrow cyan">Mystery Supply Crate</div>
-        <h3>Blueprint Drop</h3>
-        <p>One sealed crate. One randomized car blueprint with a full visual reveal. Duplicates convert to cash.</p>
-        <button class="btn sm primary" data-action="open-crate">${iconHTML("coin", "icon")} OPEN · 650</button>
+        <h3>Shake &amp; Burst</h3>
+        <p>Blueprint cards, paint wraps or event tokens. <b>Never a full car.</b> Every crate is a real gamble.</p>
+        <button class="btn sm primary" data-action="open-crate">${iconHTML("coin", "icon")} OPEN · 350</button>
       </div>
       <div class="crate-art">${crateSVG()}</div>
     </div>
 
-    <div class="shop-title"><h2>Street Roster</h2><span>${buyable.filter(c => state.owned.includes(c.id)).length}/${buyable.length} OWNED</span></div>
+    <div class="shop-title"><h2>Rotating Blueprint Packs</h2><span class="mono" id="packTimer">${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}</span></div>
+    <div class="pack-grid">
+      ${packs.length ? packs.map(packCardHTML).join("") : `<div class="panel" style="grid-column:1/-1;text-align:center"><div class="sub">Every shop blueprint is already in your garage. The paddock salutes you.</div></div>`}
+    </div>
+
+    <div class="shop-title"><h2>Blueprint Vault</h2><span>${buyable.filter(c => state.owned.includes(c.id)).length}/${buyable.length} BUILT</span></div>
     <div class="car-grid">${buyable.map(carTileHTML).join("")}</div>
 
     <div class="battery-pack">
       <div class="big-icon">${iconHTML("battery", "icon")}</div>
-      <div class="pack-copy"><b>Battery Cell ×5</b><span>Fuel for boss restoration and secret taming.</span></div>
+      <div class="pack-copy"><b>Battery Cell ×5</b><span>Fuel for boss restoration.</span></div>
       <button class="btn sm" data-action="buy-batteries">${iconHTML("coin", "icon")} 600</button>
     </div>
-    <div class="notice" style="margin-top:10px">${iconHTML("info", "icon")}<span>Boss cars cannot be bought. Beat them in <b>Events</b>, then restore them for <b>25 batteries</b>.</span></div>
+    <div class="notice" style="margin-top:10px">${iconHTML("info", "icon")}<span>Packs rotate every <b>2 minutes</b>. Each buy adds <b>+2 blueprints</b>; at <b>${BP_NEEDED}/5</b> the car is built. Crates never drop a full car.</span></div>
   </div>`;
   hydrateIcons(document.getElementById("main"));
+}
+
+function packCardHTML(car) {
+  const bp = bpCount(car.id);
+  const cost = RARITY[car.rarity].buy;
+  return `<div class="pack-card" style="--pack-color:${RARITY[car.rarity].color}">
+    <div class="pack-top"><span class="rarity ${car.rarity}">${car.rarity}</span><span class="tag amber">+2 BP</span></div>
+    <div class="pack-cover">${carSVG(car)}</div>
+    <div class="pack-name">${car.name}</div>
+    <div class="bp-track"><div class="bp-fill" style="width:${bp / BP_NEEDED * 100}%"></div></div>
+    <div class="pack-meta"><span>${bp}/${BP_NEEDED} BP</span><span>${iconHTML("coin", "icon")} ${fmt(cost)}</span></div>
+    <button class="btn sm primary wide" data-action="buy-pack" data-car="${car.id}">BUY PACK</button>
+  </div>`;
+}
+
+function bossBayHTML() {
+  return `<div class="bossbay-grid">${WORLDS.map(w => {
+    const boss = getCar(w.bossId);
+    const defeated = !!state.bossDefeated[w.id];
+    const restored = !!state.bossRestored[boss.id];
+    const wrecked = defeated && !restored;
+    const status = restored ? `<span class="tag green">${iconHTML("check", "icon")} CREW</span>` : wrecked ? `<span class="tag amber">${iconHTML("battery", "icon")} WRECKED</span>` : defeated ? `<span class="tag cyan">READY</span>` : `<span class="tag">${iconHTML("lock", "icon")} LOCKED</span>`;
+    const stats = restored ? getStats(boss.id) : { speed: 1, armor: 1, firepower: 1 };
+    return `<div class="bossbay-card ${restored ? "restored" : ""} ${wrecked ? "wrecked" : ""}" style="--boss-color:${w.color}">
+      <div class="bossbay-top"><span class="tag">W${w.num}</span>${status}</div>
+      <div class="bossbay-car">${carSVG(boss)}</div>
+      <div class="bossbay-name">${boss.name}</div>
+      <div class="bossbay-stats"><span>P ${Math.round(stats.speed)}</span><span>A ${Math.round(stats.armor)}</span><span>F ${Math.round(stats.firepower)}</span></div>
+      ${restored
+        ? `<div class="bossbay-intel">${w.id === "neon" ? "+2 ARMOR crew" : w.id === "rust" ? "+2 ARMOR crew" : w.id === "cinder" ? "+2 FIREPOWER crew" : "+2 PACE crew"}</div>`
+        : wrecked
+          ? `<button class="btn sm ${state.batteries >= TAME_COST ? "primary" : "ghost"} wide" data-action="restore-boss" data-world="${w.id}">${iconHTML("battery", "icon")} RESTORE · ${TAME_COST}</button>`
+          : `<button class="btn sm ghost wide" disabled>${defeated ? "DEFEAT TO CLAIM" : "BEAT WORLD BOSS"}</button>`}
+    </div>`;
+  }).join("")}</div>`;
 }
 
 function renderGarage() {
@@ -1503,13 +1931,14 @@ function renderGarage() {
   const ownedCars = CARS.filter(c => state.owned.includes(c.id));
   const deck = state.deck.map(id => {
     const c = getCard(id);
-    return `<div class="deck-slot" style="--card-color:${c.color}">${iconHTML(c.icon, "card-icon")}<b>${c.name}</b><span>${c.cooldown}s CD</span></div>`;
+    return `<div class="deck-slot" style="--card-color:${c.color}">${iconHTML(c.icon, "card-icon")}<b>${c.name}</b><span>${c.cat} · ${c.cooldown}s</span></div>`;
   }).join("");
-  const donors = state.owned.filter(id => id !== car.id && !getCar(id).boss && !getCar(id).secret);
+  const maxedUncommon = state.owned.filter(id => getCar(id).rarity === "UNCOMMON" && (state.levels[id] || 1) >= RARITY.UNCOMMON.maxLevel);
+  const canFuse = maxedUncommon.length >= 2;
   document.getElementById("main").innerHTML = `<div class="screen">
     <div class="section-head">
       <div><div class="eyebrow">Underground Bay</div><h1>Garage</h1></div>
-      <span class="tag purple">${iconHTML("wrench", "icon")} TUNED</span>
+      <span class="tag purple">${iconHTML("wrench", "icon")} ALL-IN-ONE</span>
     </div>
 
     <div class="garage-stage">
@@ -1519,8 +1948,8 @@ function renderGarage() {
       </div>
       <div class="garage-car">${carSVG(car)}</div>
       <div class="stage-bottom">
-        <span class="tag amber">${paint.name} FINISH</span>
-        <span class="tag">LV ${s.level} // ${car.tag}</span>
+        <span class="tag amber">${paint.name} WRAP</span>
+        <span class="tag">LV ${s.level}/${s.maxLevel} · WPN ${s.weapon}</span>
       </div>
     </div>
 
@@ -1529,13 +1958,25 @@ function renderGarage() {
     </div>
 
     <div class="panel garage-stat-panel">
-      <div class="between"><span class="setup-title">Rarity-Scaled Stats</span><span class="tag ${car.rarity === "COMMON" ? "" : "cyan"}">${car.rarity} CAP ${rarityCap(car.rarity)}</span></div>
+      <div class="between"><span class="setup-title">Combat Stats // 25 Segments</span><span class="tag ${car.rarity === "COMMON" ? "" : "cyan"}">${car.rarity} · LV ${s.maxLevel}</span></div>
       ${statBarsHTML(car.id)}
-      <div class="sub" style="font-size:8px;margin-top:8px">Bars are proportional to this car's rarity cap. Fusion adds permanent stat points.</div>
+      <div class="sub" style="font-size:8px;margin-top:8px">Pace, Armor (HP) and Firepower scale with level. Weapon Upgrade is separate.</div>
     </div>
 
     <div class="panel">
-      <div class="between"><span class="setup-title">Paint Finish</span><span class="tag amber">${paint.name}</span></div>
+      <div class="between"><span class="setup-title">Tune &amp; Weapon</span><span class="tag amber">${iconHTML("coin", "icon")} ${fmt(state.cash)}</span></div>
+      <div class="tune-level">
+        <div class="between"><span class="sub" style="font-size:8px">Chassis Level ${s.level} / ${s.maxLevel}</span><span class="sub" style="font-size:8px">${Math.round((s.level - 1) / Math.max(1, s.maxLevel - 1) * 100)}%</span></div>
+        <div class="bar-track" style="margin-top:5px"><div class="bar-fill" style="width:${(s.level - 1) / Math.max(1, s.maxLevel - 1) * 100}%"></div></div>
+      </div>
+      <div class="tune-actions">
+        <button class="btn sm ${s.level >= s.maxLevel ? "ghost" : "primary"}" data-action="tune-car" ${s.level >= s.maxLevel ? "disabled" : ""}>${s.level >= s.maxLevel ? "MAX LEVEL" : `${iconHTML("plus", "icon")} TUNE · ${fmt(tuneCost(car.id))}`}</button>
+        <button class="btn sm ${s.weapon >= 5 ? "ghost" : ""}" data-action="upgrade-weapon" ${s.weapon >= 5 ? "disabled" : ""}>${s.weapon >= 5 ? "WEAPON MAX" : `${iconHTML("bolt", "icon")} WEAPON · ${fmt(weaponCost(car.id))}`}</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="between"><span class="setup-title">Paint Wraps</span><span class="tag amber">${paint.name}</span></div>
       <div class="finish-row" style="margin-top:8px">
         ${FINISHES.map(f => {
           const unlocked = finishUnlocked(f);
@@ -1553,93 +1994,81 @@ function renderGarage() {
       <div class="deck-slots">${deck}</div>
     </div>
 
+    <div class="panel">
+      <div class="between"><span class="setup-title">Boss Bay</span><span class="tag purple">CREW BONUS</span></div>
+      ${bossBayHTML()}
+      <div class="notice" style="margin-top:8px">${iconHTML("battery", "icon")}<span>Defeated bosses arrive as <b>wrecked 1/1/1</b> cars. Spend <b>${TAME_COST} batteries</b> to restore one, unlock its intel and add a permanent crew bonus.</span></div>
+    </div>
+
     <div class="fuse-row">
       <div class="fuse-icon">${iconHTML("spark", "icon")}</div>
-      <div class="fuse-copy"><b>Fuse Machine</b><span>Consume a spare car to permanently add stats to ${car.name}.</span></div>
-      <button class="btn sm" data-action="open-fuse" ${donors.length ? "" : "disabled"}>FUSE</button>
+      <div class="fuse-copy"><b>Fuse Machine</b><span>Combine two maxed UNCOMMON cars into higher-tier blueprints.</span></div>
+      <button class="btn sm" data-action="open-fuse" ${canFuse ? "" : "disabled"}>FUSE</button>
     </div>
-    ${donors.length ? "" : `<div class="notice" style="margin-top:8px">${iconHTML("info", "icon")}<span>You need a second non-boss car to use the Fuse Machine. Buy or win one first.</span></div>`}
+    ${canFuse ? "" : `<div class="notice" style="margin-top:8px">${iconHTML("info", "icon")}<span>Fusion needs <b>two UNCOMMON cars at LV ${RARITY.UNCOMMON.maxLevel}</b>. Tune your starters to unlock it.</span></div>`}
   </div>`;
   hydrateIcons(document.getElementById("main"));
 }
 
-function renderEvents() {
-  const cleared = WORLDS.filter(w => state.bossDefeated[w.id]).length;
-  const secretOpen = secretUnlocked();
-  document.getElementById("main").innerHTML = `<div class="screen">
-    <div class="section-head">
-      <div><div class="eyebrow purple">Boss Campaign</div><h1>Events</h1></div>
-      <span class="tag amber">${cleared}/4 SECTORS</span>
-    </div>
-    <div class="campaign-progress">
-      <span>CAMPAIGN</span>
-      <div class="nodes">${WORLDS.map((w, i) => `<div class="node ${state.bossDefeated[w.id] ? "done" : (i === state.unlockedWorlds - 1 ? "current" : "")}"></div>`).join("")}</div>
-      <span>${cleared === 4 ? "COMPLETE" : `${cleared}/4`}</span>
-    </div>
-    ${WORLDS.map((w, i) => worldEventCardHTML(w, i)).join("")}
-    ${secretCardHTML(secretOpen)}
-    <div class="notice" style="margin-top:10px">${iconHTML("battery", "icon")}<span><b>Restoration:</b> defeat a sector boss to unlock its car, then spend <b>25 batteries</b> to tame it into your garage. Defeating a boss also unlocks the next sector.</span></div>
-  </div>`;
-  hydrateIcons(document.getElementById("main"));
-}
-
-function worldEventCardHTML(world, index) {
-  const locked = index >= state.unlockedWorlds;
-  const defeated = !!state.bossDefeated[world.id];
-  const tamed = !!state.bossTamed[world.id];
-  const boss = getCar(world.bossId);
-  const status = locked ? `<span class="tag">${iconHTML("lock", "icon")} LOCKED</span>`
-    : defeated ? `<span class="tag green">${iconHTML("check", "icon")} BOSS DEFEATED</span>`
-    : `<span class="tag red">${iconHTML("flag", "icon")} BOSS READY</span>`;
-  let actions = "";
-  if (locked) {
-    actions = `<button class="btn wide" disabled>${iconHTML("lock", "icon")} CLEAR SECTOR ${index} FIRST</button>`;
-  } else if (!defeated) {
-    actions = `<button class="btn primary" data-action="race-boss" data-world="${world.id}">${iconHTML("flag", "icon")} BOSS DUEL</button>`;
-  } else if (!tamed) {
-    actions = `<button class="btn ${state.batteries >= TAME_COST ? "primary" : "ghost"}" data-action="tame-boss" data-world="${world.id}">${iconHTML("battery", "icon")} RESTORE · ${TAME_COST}</button>
-      <button class="btn ghost" data-action="race-boss" data-world="${world.id}">REMATCH</button>`;
-  } else {
-    actions = `<button class="btn ghost" data-action="race-boss" data-world="${world.id}">${iconHTML("flag", "icon")} REMATCH</button>
-      <button class="btn ghost" data-action="select-car" data-car="${world.bossId}">${iconHTML("wrench", "icon")} EQUIP</button>`;
-  }
-  return `<div class="world-card ${locked ? "locked" : ""} ${tamed ? "cleared" : ""}" style="--world-color:${world.color}">
-    ${trackMapSVG(world)}
-    <div class="world-content">
-      <div class="world-info">
-        <div class="world-num">WORLD ${world.num} // ${world.subtitle.split("//")[1] || "NIGHT DIRT"}</div>
-        <div class="world-name">${world.name}</div>
-        <div class="world-desc">${world.desc}</div>
-        <div class="world-status">${status}${tamed ? `<span class="tag cyan">${iconHTML("check", "icon")} ALLIED</span>` : ""}</div>
-      </div>
-      <div class="world-boss">${carSVG(boss)}</div>
-    </div>
-    <div class="world-actions">${actions}</div>
+function eventCardHTML(ev) {
+  const best = state.eventBest[ev.id] || 0;
+  return `<div class="event-card" style="--event-color:${ev.color}">
+    <div class="event-top"><span class="tag" style="color:${ev.color}">${iconHTML(ev.icon, "icon")} ${ev.duration}s</span><span class="tag">BEST ${best} KO</span></div>
+    <h3>${ev.name}</h3>
+    <p>${ev.desc}</p>
+    <div class="event-meta"><span>${iconHTML("spark", "icon")} ${ev.tokenBase} + ${ev.tokenPerKo}/KO tokens</span><span>${iconHTML("coin", "icon")} ${fmt(ev.cash)}</span></div>
+    <button class="btn primary wide" data-action="start-event" data-event="${ev.id}">${iconHTML("flag", "icon")} ENTER EVENT</button>
   </div>`;
 }
 
-function secretCardHTML(open) {
-  const wins = state.secretWins;
+function anomalyCardHTML(open) {
+  const wins = clamp(state.secretWins || 0, 0, 5);
   const tamed = !!state.secretTamed;
-  let body = "";
+  const enough = state.batteries >= TAME_COST;
+  let action = "";
   if (!open) {
-    body = `<div class="secret-bottom"><span class="sub">Clear all four sector bosses to decode the signal.</span><button class="btn wide" disabled>${iconHTML("lock", "icon")} SIGNAL ENCRYPTED</button></div>`;
+    action = `<button class="btn ghost wide" disabled>${iconHTML("lock", "icon")} SIGNAL ENCRYPTED</button>`;
   } else if (tamed) {
-    body = `<div class="secret-bottom"><span class="tag green">${iconHTML("check", "icon")} COSMIC DRIFTER TAMED</span><button class="btn ghost" data-action="select-car" data-car="cosmic">EQUIP</button></div>`;
+    action = `<span class="tag green">${iconHTML("check", "icon")} IN GARAGE</span><button class="btn ghost" data-action="select-car" data-car="cosmic">EQUIP</button>`;
   } else if (wins >= 5) {
-    body = `<div class="secret-bottom"><button class="btn primary" data-action="tame-secret">${iconHTML("battery", "icon")} TAME COMMON · 25</button></div>`;
+    action = `<button class="btn ${enough ? "primary" : "ghost"} wide" data-action="tame-secret">${iconHTML("battery", "icon")} TAME COMMON · ${TAME_COST}</button>`;
   } else {
-    body = `<div class="secret-bottom"><button class="btn primary" data-action="race-secret">${iconHTML("spark", "icon")} ENCOUNTER ${wins + 1} / 5</button><span class="tag purple">WIN TO ADVANCE</span></div>`;
+    action = `<button class="btn primary wide" data-action="race-secret">${iconHTML("spark", "icon")} ENCOUNTER ${wins + 1} / 5</button><span class="tag purple">WIN TO ADVANCE</span>`;
   }
   return `<div class="secret-card ${open ? "" : "locked"}">
     <div class="secret-glitch">???</div>
-    <div class="eyebrow purple">Secret Signal // Common</div>
-    <h3>Cosmic Drifter</h3>
-    <p>Five escalating encounters. A COMMON-class anomaly hiding outside the campaign. Win all five, then spend 25 batteries to tame it.</p>
-    <div class="secret-nodes">${[0,1,2,3,4].map(i => `<div class="secret-node ${i < wins ? "done" : (i === wins && open ? "current" : "")}">${i < wins ? "✓" : i + 1}</div>`).join("")}</div>
-    <div class="between"><span class="tag purple">ENCOUNTER ${wins}/5</span><div class="cosmic-orb"></div></div>
-    ${body}
+    <div class="eyebrow purple">Secret Signal // COMMON</div>
+    <h3>${tamed ? "Cosmic Drifter" : "Anomaly Detected"}</h3>
+    <p>${!open
+      ? "Clear all four sector bosses to decode the signal."
+      : tamed
+        ? "The anomaly is yours. A COMMON-class ghost that sits at the top of the ladder."
+        : "Five escalating encounters. Draft close behind the anomaly without attacking to fill the Tame Sync meter. Survive all five, then spend 25 batteries to tame it."}</p>
+    <div class="secret-nodes">${[0,1,2,3,4].map(i => `<div class="secret-node ${i < wins ? "done" : (i === wins && open && !tamed ? "current" : "")}">${i < wins ? "✓" : i + 1}</div>`).join("")}</div>
+    <div class="between"><span class="tag purple">ENCOUNTERS ${wins}/5</span><span class="tag">${!open ? "LOCKED" : tamed ? "TAMED" : wins >= 5 ? "READY TO TAME" : "TAME SYNC"}</span></div>
+    <div class="secret-bottom">${action}</div>
   </div>`;
+}
+
+function renderEvents() {
+  document.getElementById("main").innerHTML = `<div class="screen">
+    <div class="section-head">
+      <div><div class="eyebrow purple">Knockout Circuit</div><h1>Events</h1></div>
+      <span class="tag amber">${iconHTML("spark", "icon")} ${fmt(state.tokens)} TOKENS</span>
+    </div>
+
+    <div class="panel event-shop-banner">
+      <div><div class="eyebrow">Event Shop</div><h3>Spend your tokens</h3><div class="sub" style="font-size:8px">Wraps, batteries and blueprint cards. No cash accepted.</div></div>
+      <button class="btn sm primary" data-action="open-event-shop">${iconHTML("shop", "icon")} OPEN SHOP</button>
+    </div>
+
+    <div class="shop-title"><h2>Timed Knockouts</h2><span>NO CHECKPOINTS</span></div>
+    <div class="event-grid">${EVENTS.map(eventCardHTML).join("")}</div>
+    <div class="notice amber" style="margin-top:10px">${iconHTML("info", "icon")}<span><b>0 HP ends the run immediately.</b> No checkpoint saves, no respawns for you. Rivals do respawn — stack knockouts before the clock dies.</span></div>
+
+    ${anomalyCardHTML(secretUnlocked())}
+  </div>`;
+  hydrateIcons(document.getElementById("main"));
 }
 
 function crateSVG() {
@@ -1698,93 +2127,105 @@ function toast(msg, sub = "") {
   }, 2900);
 }
 
+const EVENT_SHOP = [
+  { id: "carbon", type: "wrap", label: "Carbon Wrap", cost: 8, desc: "Flat carbon weave body filter." },
+  { id: "solar", type: "wrap", label: "Solar Gold Wrap", cost: 14, desc: "Liquid gold flake finish." },
+  { id: "toxic", type: "wrap", label: "Toxic Venom Wrap", cost: 20, desc: "Glow-in-the-dark venom green." },
+  { id: "chameleon", type: "wrap", label: "Chameleon Wrap", cost: 32, desc: "Iridescent color-shift coat." },
+  { id: "battery", type: "battery", label: "Battery Cell ×5", cost: 10, desc: "Fuel for boss restoration." },
+  { id: "bp", type: "bp", label: "Blueprint Card +2", cost: 12, desc: "Two blueprints for a random locked car." },
+  { id: "cash", type: "cash", label: "2,500 CR", cost: 8, desc: "Straight credits for the paddock." }
+];
+
 function openDeckModal() {
   ui.deckDraft = [...state.deck];
   renderDeckModal();
 }
 function renderDeckModal() {
   const draft = ui.deckDraft || state.deck;
+  const cats = ["Boost", "Attack", "Defense"];
+  const complete = cats.every(cat => draft.some(id => getCard(id).cat === cat));
   openModal(`
     <div class="modal-head"><div><div class="eyebrow">Loadout</div><h2>Action Deck</h2></div><button class="modal-close" data-action="close-modal">×</button></div>
     <div class="modal-body">
-      <div class="between"><span class="sub">Choose exactly three cards. Each has its own cooldown in a race.</span><span class="deck-count">${draft.length}/3</span></div>
-      <div class="deck-picker-grid">
-        ${CARDS.map(c => {
-          const on = draft.includes(c.id);
-          return `<button class="deck-pick ${on ? "selected" : ""}" style="--card-color:${c.color}" data-action="toggle-deck-card" data-card="${c.id}">
-            <span class="pick-icon">${iconHTML(c.icon, "icon")}</span>
-            <span><b>${c.name}</b><span>${c.desc}</span></span>
-            ${on ? `<span class="check">✓</span>` : ""}
-          </button>`;
-        }).join("")}
-      </div>
+      <div class="between"><span class="sub">Exactly one <b>Boost</b>, one <b>Attack</b> and one <b>Defense</b> card.</span><span class="deck-count">${draft.length}/3</span></div>
+      ${cats.map(cat => `
+        <div class="deck-cat-head"><span>${cat}</span><span>${draft.some(id => getCard(id).cat === cat) ? "1 SELECTED" : "PICK ONE"}</span></div>
+        <div class="deck-picker-grid">
+          ${CARDS.filter(c => c.cat === cat).map(c => {
+            const on = draft.includes(c.id);
+            return `<button class="deck-pick ${on ? "selected" : ""}" style="--card-color:${c.color}" data-action="toggle-deck-card" data-card="${c.id}">
+              <span class="pick-icon">${iconHTML(c.icon, "icon")}</span>
+              <span><b>${c.name}</b><span>${c.desc}</span></span>
+              ${on ? `<span class="check">✓</span>` : ""}
+            </button>`;
+          }).join("")}
+        </div>`).join("")}
       <div class="modal-actions">
         <button class="btn ghost" data-action="close-modal">CANCEL</button>
-        <button class="btn primary" data-action="save-deck" ${draft.length !== 3 ? "disabled" : ""}>SAVE LOADOUT</button>
-      </div>
-    </div>`);
-  hydrateIcons(document.getElementById("modalRoot"));
-}
-
-function openTameModal(worldId, secret = false) {
-  const car = secret ? getCar("cosmic") : getCar(getWorld(worldId).bossId);
-  const world = secret ? null : getWorld(worldId);
-  const enough = state.batteries >= TAME_COST;
-  openModal(`
-    <div class="modal-head"><div><div class="eyebrow ${secret ? "purple" : ""}">${secret ? "Secret Signal" : "Boss Restoration"}</div><h2>${secret ? "Tame Anomaly" : "Recruit Boss"}</h2></div><button class="modal-close" data-action="close-modal">×</button></div>
-    <div class="modal-body">
-      <div class="modal-car-stage"><div class="car-big">${carSVG(car)}</div></div>
-      <div class="between" style="margin-top:10px"><div><div style="font-family:var(--display);font-size:16px;text-transform:uppercase">${car.name}</div><span class="rarity ${car.rarity}" style="margin-top:4px">${car.rarity}</span></div><span class="tag amber">${iconHTML("spark", "icon")} ${powerScore(car.id)} PWR</span></div>
-      <div class="sub" style="margin-top:6px">${secret ? "Five encounters survived. The anomaly is stable enough to tame." : `The ${world.name} boss has been beaten. Rebuild its chassis and add it to your garage.`}</div>
-      <div class="confirm-row"><span>Restoration cost</span><b>${TAME_COST} batteries</b></div>
-      <div class="confirm-row"><span>Your batteries</span><b class="${enough ? "" : "red"}">${state.batteries}</b></div>
-      <div class="cost-line ${enough ? "" : "no"}">${iconHTML("battery", "icon")} ${TAME_COST}</div>
-      <div class="modal-actions">
-        <button class="btn ghost" data-action="close-modal">LATER</button>
-        <button class="btn primary" data-action="confirm-tame" data-secret="${secret ? "1" : "0"}" data-world="${worldId || ""}" ${enough ? "" : "disabled"}>${enough ? "TAME / RESTORE" : "NEED MORE BATTERIES"}</button>
+        <button class="btn primary" data-action="save-deck" ${complete ? "" : "disabled"}>SAVE LOADOUT</button>
       </div>
     </div>`);
   hydrateIcons(document.getElementById("modalRoot"));
 }
 
 function openCrate() {
-  const price = 650;
-  if (state.cash < price) { toast("Not enough cash", "Win races or sell duplicate blueprints."); return; }
+  const price = 350;
+  if (state.cash < price) { toast("Not enough cash", "The crate costs 350 CR."); return; }
   state.cash -= price;
   state.crateOpens += 1;
-  const pool = CARS.filter(c => !c.boss && !c.secret && c.id !== "rookie");
-  const car = pick(pool);
-  const isNew = !state.owned.includes(car.id);
-  let refund = 0;
-  if (isNew) {
-    state.owned.push(car.id);
-    state.paint[car.id] = getPaint(car.id) || "gloss";
+  const roll = Math.random();
+  const bpPool = CARS.filter(c => !c.boss && !c.secret && !state.owned.includes(c.id));
+  const wrapPool = FINISHES.filter(f => f.id !== "stock" && !state.ownedFinishes.includes(f.id));
+  let result;
+  if (roll < 0.55 && bpPool.length) {
+    const car = pick(bpPool);
+    const bp = addBlueprint(car.id, 1);
+    result = { type: "bp", car, bp, unlocked: bp.unlocked };
+  } else if (roll < 0.8 && wrapPool.length) {
+    const wrap = pick(wrapPool);
+    state.ownedFinishes.push(wrap.id);
+    result = { type: "wrap", wrap };
   } else {
-    refund = 400;
-    state.cash += refund;
+    const tokens = Math.round(rand(8, 25));
+    state.tokens += tokens;
+    result = { type: "tokens", tokens };
   }
   saveState();
+  const reveal = result.type === "bp"
+    ? `<div class="blueprint-card">
+        <div class="bp-car">${carSVG(result.car)}</div>
+        <div class="bp-name">${result.car.name}</div>
+        <div class="bp-meta"><span class="rarity ${result.car.rarity}">${result.car.rarity}</span></div>
+        <div class="bp-status">${result.unlocked ? "BLUEPRINT COMPLETE // CAR BUILT" : `BLUEPRINT ${bpCount(result.car.id)}/${BP_NEEDED}`}</div>
+      </div>
+      <div class="crate-result-copy"><b>${result.unlocked ? "New car built" : "Blueprint card"}</b><span>${result.unlocked ? `${result.car.name} is now in your garage.` : `+1 blueprint for ${result.car.name}.`}</span></div>`
+    : result.type === "wrap"
+      ? `<div class="blueprint-card">
+          <div class="wrap-reveal" style="background:${result.wrap.swatch}"></div>
+          <div class="bp-name">${result.wrap.name}</div>
+          <div class="bp-status">PAINT WRAP UNLOCKED</div>
+        </div>
+        <div class="crate-result-copy"><b>Paint wrap</b><span>${result.wrap.desc}</span></div>`
+      : `<div class="blueprint-card token-reveal">
+          <div class="token-orb">${iconHTML("spark", "icon")}</div>
+          <div class="bp-name">Event Tokens</div>
+          <div class="bp-status">+${result.tokens} TOKENS</div>
+        </div>
+        <div class="crate-result-copy"><b>Token drop</b><span>Spend them in the Event Shop.</span></div>`;
   openModal(`
-    <div class="modal-head"><div><div class="eyebrow cyan">Mystery Supply Crate</div><h2>Blueprint Drop</h2></div><button class="modal-close" data-action="close-modal">×</button></div>
+    <div class="modal-head"><div><div class="eyebrow cyan">Mystery Supply Crate</div><h2>Shake &amp; Burst</h2></div><button class="modal-close" data-action="close-modal">×</button></div>
     <div class="modal-body">
       <div class="crate-stage opening" id="crateStage">
         <div class="crate-rings"></div>
         <div class="crate-rays"></div>
         <div class="crate-box">${crateSVG()}</div>
-        <div class="crate-hint">Decrypting blueprint…</div>
-        <div class="blueprint-wrap">
-          <div class="blueprint-card">
-            <div class="bp-car">${carSVG(car)}</div>
-            <div class="bp-name">${car.name}</div>
-            <div class="bp-meta"><span class="rarity ${car.rarity}">${car.rarity}</span></div>
-            <div class="bp-status">${isNew ? "NEW BLUEPRINT UNLOCKED" : `DUPLICATE // +${refund} CASH`}</div>
-          </div>
-          <div class="crate-result-copy"><b>${isNew ? "New car unlocked" : "Duplicate converted"}</b><span>${isNew ? `${car.name} is now in your garage.` : `The blueprint was already owned. +${fmt(refund)} cash.`}</span></div>
-        </div>
+        <div class="crate-hint">Decrypting drop…</div>
+        <div class="blueprint-wrap">${reveal}</div>
       </div>
       <div class="modal-actions">
         <button class="btn ghost" data-action="close-modal">CLOSE</button>
-        <button class="btn primary" data-action="open-crate">OPEN ANOTHER · 650</button>
+        <button class="btn primary" data-action="open-crate">OPEN ANOTHER · 350</button>
       </div>
     </div>`);
   hydrateIcons(document.getElementById("modalRoot"));
@@ -1802,65 +2243,109 @@ function openCrate() {
 function openPaintModal(finishId) {
   const f = getFinish(finishId);
   const car = getCar(state.selected);
-  const owned = state.ownedFinishes.includes(f.id);
-  const reqBlocked = f.req === "secret" && !state.secretTamed;
-  if (reqBlocked) { toast("Locked finish", "Tame the Cosmic Drifter to unlock Cosmic paint."); return; }
-  if (owned) {
-    state.paint[car.id] = f.id;
-    saveState();
-    closeModal();
-    renderGarage();
-    toast(`${f.name} applied`, `${car.name} is looking sharp.`);
+  if (!finishUnlocked(f)) {
+    toast("Wrap locked", `${f.name} drops from crates or the Event Shop.`);
     return;
   }
-  if (state.cash < f.cost) { toast("Not enough cash", `${f.name} costs ${fmt(f.cost)}.`); return; }
+  state.paint[car.id] = f.id;
+  saveState();
+  closeModal();
+  if (ui.tab === "garage") renderGarage();
+  toast(`${f.name} applied`, `${car.name} is looking sharp.`);
+}
+
+function openBossRestoreModal(worldId) {
+  const world = getWorld(worldId);
+  const boss = getCar(world.bossId);
+  if (!state.bossDefeated[world.id]) { toast("Boss not defeated", "Break the sector boss first."); return; }
+  if (state.bossRestored[boss.id]) { toast("Already restored", `${boss.name} is on your crew.`); return; }
+  const enough = state.batteries >= TAME_COST;
+  const after = getStats(boss.id);
+  const base = { speed: boss.speed, armor: boss.armor, firepower: boss.firepower };
   openModal(`
-    <div class="modal-head"><div><div class="eyebrow">Paint Vault</div><h2>Unlock Finish</h2></div><button class="modal-close" data-action="close-modal">×</button></div>
+    <div class="modal-head"><div><div class="eyebrow purple">Boss Bay</div><h2>Restore Wreck</h2></div><button class="modal-close" data-action="close-modal">×</button></div>
     <div class="modal-body">
-      <div class="modal-car-stage"><div class="car-big">${carSVG(car, { paint: f.id })}</div></div>
-      <div class="between" style="margin-top:10px"><div><div style="font-family:var(--display);font-size:16px;text-transform:uppercase">${f.name} Finish</div><span class="sub">${f.desc}</span></div><span class="tag amber">${iconHTML("coin", "icon")} ${fmt(f.cost)}</span></div>
+      <div class="modal-car-stage"><div class="car-big">${carSVG(boss)}</div></div>
+      <div class="between" style="margin-top:10px"><div><div style="font-family:var(--display);font-size:16px;text-transform:uppercase">${boss.name}</div><span class="rarity ${boss.rarity}" style="margin-top:4px">${boss.rarity}</span></div><span class="tag amber">${iconHTML("battery", "icon")} WRECKED 1/1/1</span></div>
+      <div class="sub" style="margin-top:6px">Rebuild the ${world.name} boss from scrap. It joins your garage at LV 1 with a permanent crew bonus.</div>
+      <div class="restore-grid">
+        <div><span>NOW</span><b>P 1 · A 1 · F 1</b></div>
+        <div><span>AFTER</span><b>P ${Math.round(base.speed)} · A ${Math.round(base.armor)} · F ${Math.round(base.firepower)}</b></div>
+      </div>
+      <div class="confirm-row"><span>Restoration cost</span><b>${TAME_COST} batteries</b></div>
+      <div class="confirm-row"><span>Your batteries</span><b class="${enough ? "" : "red"}">${state.batteries}</b></div>
       <div class="modal-actions">
-        <button class="btn ghost" data-action="close-modal">CANCEL</button>
-        <button class="btn primary" data-action="confirm-paint" data-finish="${f.id}">UNLOCK + APPLY</button>
+        <button class="btn ghost" data-action="close-modal">LATER</button>
+        <button class="btn primary" data-action="confirm-restore" data-world="${world.id}" ${enough ? "" : "disabled"}>${enough ? "RESTORE BOSS" : "NEED MORE BATTERIES"}</button>
       </div>
     </div>`);
   hydrateIcons(document.getElementById("modalRoot"));
 }
 
 function openFuseModal() {
-  ui.donor = null;
+  const maxed = state.owned.filter(id => getCar(id).rarity === "UNCOMMON" && (state.levels[id] || 1) >= RARITY.UNCOMMON.maxLevel);
+  ui.fuseBase = ui.fuseBase && maxed.includes(ui.fuseBase) ? ui.fuseBase : maxed[0] || null;
+  ui.donor = ui.donor && maxed.includes(ui.donor) && ui.donor !== ui.fuseBase ? ui.donor : maxed.find(id => id !== ui.fuseBase) || null;
   renderFuseModal();
 }
 function renderFuseModal() {
-  const base = getCar(state.selected);
-  const bs = getStats(base.id);
-  const cost = 500 + (bs.level - 1) * 250;
-  const donors = state.owned.filter(id => id !== base.id && !getCar(id).boss && !getCar(id).secret);
+  const maxed = state.owned.filter(id => getCar(id).rarity === "UNCOMMON" && (state.levels[id] || 1) >= RARITY.UNCOMMON.maxLevel);
+  const base = ui.fuseBase ? getCar(ui.fuseBase) : null;
   const donor = ui.donor ? getCar(ui.donor) : null;
-  const maxed = bs.level >= 5;
+  const cost = 800;
+  const rarePool = CARS.filter(c => c.rarity === "RARE");
+  const target = rarePool.find(c => !state.owned.includes(c.id)) || rarePool[0];
+  const valid = base && donor && base.id !== donor.id && maxed.length >= 2;
   openModal(`
-    <div class="modal-head"><div><div class="eyebrow purple">Fuse Machine</div><h2>Parts Fusion</h2></div><button class="modal-close" data-action="close-modal">×</button></div>
+    <div class="modal-head"><div><div class="eyebrow purple">Fuse Machine</div><h2>Blueprint Fusion</h2></div><button class="modal-close" data-action="close-modal">×</button></div>
     <div class="modal-body">
       <div class="fuse-stage">
-        <div class="fuse-unit">${carSVG(base)}<div class="unit-label">${base.name}</div></div>
+        <div class="fuse-unit">${base ? carSVG(base) : `<span class="dim" style="font-size:9px;text-align:center;padding:8px">SELECT<br>BASE</span>`}<div class="unit-label">${base ? base.name : "BASE"}</div></div>
         <div class="fuse-beam">+</div>
         <div class="fuse-unit">${donor ? carSVG(donor) : `<span class="dim" style="font-size:9px;text-align:center;padding:8px">SELECT<br>DONOR</span>`}<div class="unit-label">${donor ? donor.name : "DONOR"}</div></div>
+        <div class="fuse-beam">→</div>
+        <div class="fuse-unit result">${carSVG(target)}<div class="unit-label">${target.name}</div></div>
       </div>
-      <div class="notice amber">${iconHTML("info", "icon")}<span>The donor is <b>permanently consumed</b>. The base car gains permanent stats and +1 level (max level 5).</span></div>
-      ${maxed ? `<div class="notice" style="margin-top:8px">${iconHTML("check", "icon")}<span>This car is already level 5.</span></div>` : `
-        <div class="between" style="margin-top:10px"><span class="setup-title">Choose Donor</span><span class="deck-count">${donors.length} AVAILABLE</span></div>
-        <div class="donor-grid">
-          ${donors.map(id => {
-            const c = getCar(id);
-            return `<button class="donor-card ${ui.donor === id ? "selected" : ""}" data-action="select-donor" data-car="${id}">${carSVG(c)}<span><b>${c.name}</b><span>${c.rarity} // LV ${getStats(id).level}</span></span></button>`;
-          }).join("") || `<div class="sub" style="grid-column:1/-1">No eligible donor cars.</div>`}
-        </div>
-        <div class="confirm-row"><span>Fusion cost</span><b>${iconHTML("coin", "icon")} ${fmt(cost)}</b></div>
-        <div class="confirm-row"><span>Permanent gain</span><b>+${4 + RARITY[base.rarity].order * 2} to all stats</b></div>
-        <div class="modal-actions">
-          <button class="btn ghost" data-action="close-modal">CANCEL</button>
-          <button class="btn primary" data-action="confirm-fuse" ${(!donor || state.cash < cost) ? "disabled" : ""}>FUSE PARTS</button>
-        </div>`}
+      <div class="notice amber">${iconHTML("info", "icon")}<span>Both maxed UNCOMMON cars are <b>permanently consumed</b>. You receive <b>+3 blueprints</b> toward a RARE car (duplicates convert to 1,200 CR).</span></div>
+      <div class="between" style="margin-top:10px"><span class="setup-title">Maxed UNCOMMON Cars</span><span class="deck-count">${maxed.length} READY</span></div>
+      <div class="donor-grid">
+        ${maxed.map(id => {
+          const c = getCar(id);
+          return `<button class="donor-card ${ui.fuseBase === id ? "selected" : ""}" data-action="select-fuse-base" data-car="${id}">${carSVG(c)}<span><b>${c.name}</b><span>${ui.fuseBase === id ? "BASE" : "TAP FOR BASE"}</span></span></button>`;
+        }).join("") || `<div class="sub" style="grid-column:1/-1">No maxed UNCOMMON cars.</div>`}
+      </div>
+      <div class="between" style="margin-top:8px"><span class="setup-title">Choose Donor</span><span class="deck-count">${maxed.length > 1 ? "1 NEEDED" : "NEED TWO"}</span></div>
+      <div class="donor-grid">
+        ${maxed.filter(id => id !== ui.fuseBase).map(id => {
+          const c = getCar(id);
+          return `<button class="donor-card ${ui.donor === id ? "selected" : ""}" data-action="select-donor" data-car="${id}">${carSVG(c)}<span><b>${c.name}</b><span>${ui.donor === id ? "DONOR" : "TAP TO DONATE"}</span></span></button>`;
+        }).join("") || `<div class="sub" style="grid-column:1/-1">No second maxed car.</div>`}
+      </div>
+      <div class="confirm-row"><span>Fusion cost</span><b>${iconHTML("coin", "icon")} ${fmt(cost)}</b></div>
+      <div class="modal-actions">
+        <button class="btn ghost" data-action="close-modal">CANCEL</button>
+        <button class="btn primary" data-action="confirm-fuse" ${(!valid || state.cash < cost) ? "disabled" : ""}>FUSE BLUEPRINTS</button>
+      </div>
+    </div>`);
+  hydrateIcons(document.getElementById("modalRoot"));
+}
+
+function openEventShop() {
+  openModal(`
+    <div class="modal-head"><div><div class="eyebrow purple">Event Shop</div><h2>Token Exchange</h2></div><button class="modal-close" data-action="close-modal">×</button></div>
+    <div class="modal-body">
+      <div class="between"><span class="sub">Tokens are earned from crates and timed knockout events.</span><span class="tag amber">${iconHTML("spark", "icon")} ${fmt(state.tokens)}</span></div>
+      <div class="shop-list">
+        ${EVENT_SHOP.map(item => {
+          const owned = item.type === "wrap" && state.ownedFinishes.includes(item.id);
+          return `<div class="shop-item">
+            <div class="shop-item-icon">${item.type === "wrap" ? `<span class="mini-swatch" style="background:${getFinish(item.id).swatch}"></span>` : iconHTML(item.type === "battery" ? "battery" : item.type === "bp" ? "spark" : "coin", "icon")}</div>
+            <div class="shop-item-copy"><b>${item.label}</b><span>${item.desc}</span></div>
+            <button class="btn sm ${owned ? "ghost" : "primary"}" data-action="buy-event-item" data-item="${item.id}" ${owned ? "disabled" : ""}>${owned ? "OWNED" : `${iconHTML("spark", "icon")} ${item.cost}`}</button>
+          </div>`;
+        }).join("")}
+      </div>
+      <div class="modal-actions"><button class="btn ghost wide" data-action="close-modal">CLOSE</button></div>
     </div>`);
   hydrateIcons(document.getElementById("modalRoot"));
 }
@@ -1868,41 +2353,97 @@ function renderFuseModal() {
 function handleAction(action, el) {
   switch (action) {
     case "close-modal": closeModal(); break;
+    case "battle-mode":
+      state.battleMode = el.dataset.mode;
+      saveState(); renderBattle(); break;
     case "set-mode":
       state.mode = el.dataset.mode;
       saveState(); renderBattle(); break;
+    case "start-career": {
+      const world = currentWorld();
+      const car = getCar(state.selected);
+      if (!carAllowedInWorld(car, world)) { toast("Ride locked", `${world.name} requires ${world.rarityMin}–${world.rarityMax}.`); break; }
+      const step = state.career[world.id] || 0;
+      if (step >= world.ladder) { toast("Ladder cleared", "The world boss is waiting."); break; }
+      startRace({ type: "career", worldId: world.id, step });
+      break;
+    }
+    case "start-boss": {
+      const world = currentWorld();
+      const car = getCar(state.selected);
+      if (!carAllowedInWorld(car, world)) { toast("Ride locked", `${world.name} requires ${world.rarityMin}–${world.rarityMax}.`); break; }
+      if ((state.career[world.id] || 0) < world.ladder) { toast("Ladder incomplete", `Clear ${world.ladder} races first.`); break; }
+      startRace({ type: "boss", worldId: world.id });
+      break;
+    }
     case "start-quick":
       startRace({ type: "quick", worldId: currentWorld().id });
       break;
+    case "start-event": {
+      const ev = EVENTS.find(e => e.id === el.dataset.event);
+      if (!ev) break;
+      startRace({ type: "event", worldId: currentWorld().id, eventId: ev.id });
+      break;
+    }
+    case "race-secret": {
+      if (!secretUnlocked()) { toast("Signal encrypted", "Defeat all four sector bosses first."); break; }
+      if (state.secretWins >= 5) { toast("Signal stable", "Tame the COMMON Cosmic Drifter below."); break; }
+      startRace({ type: "secret", worldId: "cosmic" });
+      break;
+    }
+    case "tame-secret": {
+      if (!secretUnlocked()) { toast("Signal encrypted", "Defeat all four sector bosses first."); break; }
+      if (state.secretTamed) { toast("Already tamed"); break; }
+      if ((state.secretWins || 0) < 5) { toast("Signal unstable", "Survive all five encounters first."); break; }
+      if (state.batteries < TAME_COST) { toast("Need 25 batteries", "Restore the anomaly with a full battery bank."); break; }
+      state.batteries -= TAME_COST;
+      state.secretTamed = true;
+      state.secretWins = 5;
+      unlockCar("cosmic");
+      state.paint.cosmic = "chameleon";
+      if (!state.ownedFinishes.includes("chameleon")) state.ownedFinishes.push("chameleon");
+      saveState(); renderEvents();
+      toast("COMMON tamed", "Cosmic Drifter joined your garage with a Chameleon wrap.");
+      break;
+    }
+    case "auto-equip": {
+      const world = getWorld(el.dataset.world);
+      const legal = legalCarsForWorld(world);
+      if (!legal.length) { toast("No legal ride", "Build a car inside this world's rarity bracket."); break; }
+      legal.sort((a, b) => powerScore(b.id) - powerScore(a.id));
+      state.selected = legal[0].id;
+      saveState(); renderBattle();
+      toast("Ride equipped", `${legal[0].name} is legal for ${world.name}.`);
+      break;
+    }
     case "open-deck": openDeckModal(); break;
     case "toggle-deck-card": {
       const id = el.dataset.card;
-      const draft = ui.deckDraft || [];
-      if (draft.includes(id)) ui.deckDraft = draft.filter(x => x !== id);
-      else if (draft.length >= 3) { toast("Deck full", "Remove a card before adding another."); return; }
-      else ui.deckDraft = [...draft, id];
+      const card = getCard(id);
+      const draft = (ui.deckDraft || []).filter(x => getCard(x).cat !== card.cat);
+      draft.push(id);
+      ui.deckDraft = draft;
       renderDeckModal();
       break;
     }
     case "save-deck":
-      if ((ui.deckDraft || []).length === 3) {
-        state.deck = [...ui.deckDraft];
+      if (["Boost", "Attack", "Defense"].every(cat => (ui.deckDraft || []).some(id => getCard(id).cat === cat))) {
+        const order = ["Boost", "Attack", "Defense"];
+        state.deck = order.map(cat => ui.deckDraft.find(id => getCard(id).cat === cat));
         saveState(); closeModal(); render();
         toast("Loadout saved", state.deck.map(id => getCard(id).name).join(" · "));
       }
       break;
     case "open-crate": openCrate(); break;
-    case "buy-car": {
+    case "buy-pack": {
       const car = getCar(el.dataset.car);
-      if (state.owned.includes(car.id)) { toast("Already owned"); break; }
-      if (state.cash < car.price) { toast("Not enough cash", `${car.name} costs ${fmt(car.price)}.`); break; }
-      state.cash -= car.price;
-      state.owned.push(car.id);
-      state.paint[car.id] = "gloss";
-      state.selected = car.id;
-      state.totalEarned += 0;
+      const cost = RARITY[car.rarity].buy;
+      if (state.owned.includes(car.id)) { toast("Already built", `${car.name} is in your garage.`); break; }
+      if (state.cash < cost) { toast("Not enough cash", `${car.name} pack costs ${fmt(cost)} CR.`); break; }
+      state.cash -= cost;
+      const res = addBlueprint(car.id, 2);
       saveState(); renderShop();
-      toast("Car purchased", `${car.name} added to your garage.`);
+      toast(res.unlocked ? "Car built" : "Blueprints +2", res.unlocked ? `${car.name} is now in your garage.` : `${car.name}: ${bpCount(car.id)}/${BP_NEEDED} blueprints.`);
       break;
     }
     case "equip-car":
@@ -1924,77 +2465,108 @@ function handleAction(action, el) {
       toast("Battery Cell ×5", "Added to restoration stock.");
       break;
     case "paint": openPaintModal(el.dataset.finish); break;
-    case "confirm-paint": {
-      const f = getFinish(el.dataset.finish);
-      if (state.cash < f.cost) { toast("Not enough cash"); break; }
-      state.cash -= f.cost;
-      if (!state.ownedFinishes.includes(f.id)) state.ownedFinishes.push(f.id);
-      state.paint[state.selected] = f.id;
-      saveState(); closeModal(); renderGarage();
-      toast(`${f.name} unlocked`, "Finish applied to your active car.");
+    case "tune-car": {
+      const id = state.selected;
+      const s = getStats(id);
+      if (s.level >= s.maxLevel) { toast("Max level", "Fuse or build a higher rarity car."); break; }
+      const cost = tuneCost(id);
+      if (state.cash < cost) { toast("Not enough cash", `Tune costs ${fmt(cost)} CR.`); break; }
+      state.cash -= cost;
+      state.levels[id] = s.level + 1;
+      saveState(); renderGarage();
+      toast("Chassis tuned", `${getCar(id).name} is now LV ${state.levels[id]}.`);
+      break;
+    }
+    case "upgrade-weapon": {
+      const id = state.selected;
+      const s = getStats(id);
+      if (s.weapon >= 5) { toast("Weapon maxed"); break; }
+      const cost = weaponCost(id);
+      if (state.cash < cost) { toast("Not enough cash", `Weapon upgrade costs ${fmt(cost)} CR.`); break; }
+      state.cash -= cost;
+      state.weapons[id] = s.weapon + 1;
+      saveState(); renderGarage();
+      toast("Weapon upgraded", `Weapon LV ${state.weapons[id]} / 5.`);
       break;
     }
     case "open-fuse": openFuseModal(); break;
+    case "select-fuse-base":
+      ui.fuseBase = el.dataset.car;
+      if (ui.donor === ui.fuseBase) ui.donor = null;
+      renderFuseModal();
+      break;
     case "select-donor":
       ui.donor = el.dataset.car;
       renderFuseModal();
       break;
     case "confirm-fuse": {
-      const base = getCar(state.selected);
+      const cost = 800;
+      const base = ui.fuseBase ? getCar(ui.fuseBase) : null;
       const donor = ui.donor ? getCar(ui.donor) : null;
-      const bs = getStats(base.id);
-      const cost = 500 + (bs.level - 1) * 250;
-      if (!donor || !state.owned.includes(donor.id) || donor.id === base.id) { toast("Choose a valid donor"); break; }
-      if (bs.level >= 5) { toast("Max level reached"); break; }
+      if (!base || !donor || base.id === donor.id) { toast("Choose two cars"); break; }
+      const maxed = [base.id, donor.id].every(id => getCar(id).rarity === "UNCOMMON" && (state.levels[id] || 1) >= RARITY.UNCOMMON.maxLevel);
+      if (!maxed) { toast("Not maxed", "Both cars must be maxed UNCOMMON."); break; }
       if (state.cash < cost) { toast("Not enough cash"); break; }
-      state.cash -= cost;
-      const gain = 4 + RARITY[base.rarity].order * 2;
-      const b = state.carBoosts[base.id] || { speed: 0, handling: 0, armor: 0, level: 1 };
-      b.speed += gain; b.handling += gain; b.armor += gain; b.level += 1;
-      state.carBoosts[base.id] = b;
-      state.owned = state.owned.filter(id => id !== donor.id);
-      delete state.paint[donor.id];
-      if (state.selected === donor.id) state.selected = base.id;
-      saveState(); closeModal(); renderGarage();
-      toast("Fusion complete", `${donor.name} consumed. ${base.name} +${gain} all stats.`);
-      break;
-    }
-    case "tame-boss": openTameModal(el.dataset.world, false); break;
-    case "tame-secret": openTameModal(null, true); break;
-    case "confirm-tame": {
-      const secret = el.dataset.secret === "1";
-      if (state.batteries < TAME_COST) { toast("Need 25 batteries"); break; }
-      if (secret) {
-        if (state.secretWins < 5) { toast("Signal not stable"); break; }
-        state.batteries -= TAME_COST;
-        state.secretTamed = true;
-        if (!state.owned.includes("cosmic")) state.owned.push("cosmic");
-        state.paint.cosmic = "cosmic";
-        state.selected = "cosmic";
-      } else {
-        const world = getWorld(el.dataset.world);
-        if (!state.bossDefeated[world.id]) { toast("Boss not defeated"); break; }
-        state.batteries -= TAME_COST;
-        state.bossTamed[world.id] = true;
-        if (!state.owned.includes(world.bossId)) state.owned.push(world.bossId);
-        state.paint[world.bossId] = "gloss";
-        state.selected = world.bossId;
+      const rarePool = CARS.filter(c => c.rarity === "RARE");
+      const target = rarePool.find(c => !state.owned.includes(c.id)) || pick(rarePool);
+      const wouldOwn = state.owned.filter(id => id !== base.id && id !== donor.id);
+      if (state.owned.includes(target.id) || bpCount(target.id) + 3 >= BP_NEEDED) wouldOwn.push(target.id);
+      if (!wouldOwn.some(id => carAllowedInWorld(getCar(id), currentWorld()))) {
+        toast("Fusion blocked", "Keep at least one ride legal for " + currentWorld().name + ".");
+        break;
       }
-      saveState(); closeModal(); renderEvents();
-      toast(secret ? "Cosmic Drifter tamed" : "Boss restored", "New car added to your garage.");
+      state.cash -= cost;
+      const res = addBlueprint(target.id, 3);
+      if (state.owned.includes(target.id) && !res.unlocked) state.cash += 1200;
+      [base.id, donor.id].forEach(id => {
+        state.owned = state.owned.filter(x => x !== id);
+        delete state.levels[id]; delete state.weapons[id]; delete state.paint[id];
+      });
+      if (!state.owned.includes(state.selected)) state.selected = state.owned[0];
+      saveState(); closeModal(); renderGarage();
+      toast(res.unlocked ? "RARE car built" : "RARE blueprints +3", res.unlocked ? `${target.name} joined your garage.` : `${target.name}: ${bpCount(target.id)}/${BP_NEEDED} blueprints.`);
       break;
     }
-    case "race-boss": {
+    case "restore-boss": openBossRestoreModal(el.dataset.world); break;
+    case "confirm-restore": {
       const world = getWorld(el.dataset.world);
-      const idx = WORLDS.findIndex(w => w.id === world.id);
-      if (idx >= state.unlockedWorlds) { toast("Sector locked"); break; }
-      startRace({ type: "boss", worldId: world.id });
+      const boss = getCar(world.bossId);
+      if (state.batteries < TAME_COST) { toast("Need 25 batteries"); break; }
+      if (!state.bossDefeated[world.id] || state.bossRestored[boss.id]) { toast("Cannot restore"); break; }
+      state.batteries -= TAME_COST;
+      state.bossRestored[boss.id] = true;
+      unlockCar(boss.id);
+      saveState(); closeModal(); renderGarage();
+      toast("Boss restored", `${boss.name} added. Crew bonus active.`);
       break;
     }
-    case "race-secret":
-      if (!secretUnlocked()) { toast("Signal encrypted"); break; }
-      startRace({ type: "secret", worldId: "cosmic" });
+    case "open-event-shop": openEventShop(); break;
+    case "buy-event-item": {
+      const item = EVENT_SHOP.find(x => x.id === el.dataset.item);
+      if (!item) break;
+      if (state.tokens < item.cost) { toast("Not enough tokens", `Need ${item.cost} tokens.`); break; }
+      if (item.type === "wrap") {
+        if (state.ownedFinishes.includes(item.id)) { toast("Already owned"); break; }
+        state.tokens -= item.cost;
+        state.ownedFinishes.push(item.id);
+        toast("Wrap unlocked", getFinish(item.id).name);
+      } else if (item.type === "battery") {
+        state.tokens -= item.cost; state.batteries += 5;
+        toast("Battery Cell ×5", "Added to restoration stock.");
+      } else if (item.type === "cash") {
+        state.tokens -= item.cost; state.cash += 2500;
+        toast("2,500 CR", "Credits added.");
+      } else if (item.type === "bp") {
+        const pool = CARS.filter(c => !c.boss && !c.secret && !state.owned.includes(c.id));
+        if (!pool.length) { toast("Vault complete", "No locked cars remain."); break; }
+        const car = pick(pool);
+        state.tokens -= item.cost;
+        const res = addBlueprint(car.id, 2);
+        toast(res.unlocked ? "Car built" : "Blueprints +2", res.unlocked ? `${car.name} joined your garage.` : `${car.name}: ${bpCount(car.id)}/${BP_NEEDED}.`);
+      }
+      saveState(); openEventShop();
       break;
+    }
     case "use-card":
       useCard(Number(el.dataset.index));
       break;
@@ -2009,10 +2581,12 @@ function handleAction(action, el) {
     case "race-again":
       if (ui.lastRace) {
         const cfg = { ...ui.lastRace.config };
+        if (cfg.type === "career") cfg.step = state.career[cfg.worldId] || 0;
         closeModal(); hideRace(); startRace(cfg);
       }
       break;
     case "go-events": closeModal(); hideRace(); switchTab("events"); break;
+    case "go-garage": closeModal(); hideRace(); switchTab("garage"); break;
     case "exit-race":
       if (race && race.state !== "results") {
         if (race.state !== "ending") {
@@ -2034,7 +2608,16 @@ function handleAction(action, el) {
 document.addEventListener("click", (e) => {
   const tabBtn = e.target.closest("nav [data-tab]");
   if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
-  if (e.target.matches("[data-modal-backdrop]")) { closeModal(); return; }
+  if (e.target.matches("[data-modal-backdrop]")) {
+    if (race && race.state === "results") {
+      closeModal();
+      hideRace();
+      switchTab(ui.lastRace ? ui.lastRace.returnTab : "battle");
+    } else {
+      closeModal();
+    }
+    return;
+  }
   const el = e.target.closest("[data-action]");
   if (!el) return;
   e.preventDefault();
@@ -2323,53 +2906,64 @@ function startRace(config) {
   const world = getWorld(config.worldId);
   const track = createTrack(world);
   const type = config.type;
-  const laps = 2;
   const playerCar = getCar(state.selected);
   const playerStats = getStats(playerCar.id);
   const playerPaint = getPaint(playerCar.id);
+  const secretEncounter = type === "secret" ? clamp((state.secretWins || 0) + 1, 1, 5) : 0;
+  const laps = type === "event" || type === "secret" ? 99 : 2;
   const player = {
     isPlayer: true, def: playerCar, paint: playerPaint, name: "YOU", short: "YOU",
     x: 0, y: 0, angle: 0, speed: 0, hp: 0, maxHp: 0, maxSpeed: 0, accel: 0,
     handling: playerStats.handling, armor: playerStats.armor,
+    firepower: playerStats.firepower, weapon: playerStats.weapon,
+    damageMult: 0.8 + playerStats.firepower * 0.012 + playerStats.weapon * 0.12,
     lap: 0, prevIdx: 0, pathIdx: 0, trackDist: 0, progress: 0,
-    lane: -18, finished: false, ko: false, stun: 0, shield: 0, boost: 0,
+    lane: -18, laneTarget: null, finished: false, ko: false, stun: 0, shield: 0, boost: 0,
     overcharge: 0, hitCd: 0, hitFlash: 0, offroad: false, spin: 0,
     drawW: 31, drawH: 56, cooldowns: {}, sprite: makeCarSprite(playerCar, playerPaint)
   };
-  player.maxHp = Math.round(105 + playerStats.armor * 0.2);
+  player.maxHp = Math.round(70 + playerStats.armor * 1.85);
   player.hp = player.maxHp;
-  player.maxSpeed = 208 + playerStats.speed * 1.28;
-  player.accel = 155 + playerStats.speed * 1.18;
+  player.maxSpeed = 188 + playerStats.speed * 1.16;
+  player.accel = 145 + playerStats.speed * 1.05;
   const rivals = [];
-  const bossDef = type === "boss" || type === "secret" ? getCar(world.bossId) : null;
-  const rivalCount = 3;
+  const bossDef = type === "boss" ? getCar(world.bossId) : type === "secret" ? getCar("cosmic") : null;
+  const rivalCount = type === "secret" ? 1 : 3;
   for (let i = 0; i < rivalCount; i++) {
     const def = i === 0 && bossDef ? bossDef : makeRivalCar(world, i);
-    const paint = def.boss ? (def.id === "warden" ? "neon" : "metallic") : ["gloss", "metallic", "neon", "matte"][i % 4];
-    const isBoss = !!(i === 0 && bossDef);
-    const baseStats = def.speed;
+    const paint = def.id === "cosmic" ? "chameleon" : def.boss ? "solar" : ["stock", "carbon", "toxic", "solar"][i % 4];
+    const isBoss = !!(i === 0 && bossDef) && type !== "secret";
+    const isAnomaly = type === "secret";
+    let pace;
+    if (isAnomaly) pace = playerStats.speed * (1.01 + secretEncounter * 0.018);
+    else if (isBoss) pace = def.speed * (type === "boss" ? 1.01 : 1);
+    else if (type === "career") pace = playerStats.speed * world.diff + (config.step || 0) * 0.75 + i * 1.2;
+    else if (type === "event") pace = playerStats.speed * (0.94 + i * 0.012);
+    else pace = playerStats.speed * (0.97 + i * 0.012);
     const rival = {
-      isPlayer: false, isBoss, def, paint, name: isBoss ? def.name : def.name,
-      short: isBoss ? "BOSS" : def.name,
+      isPlayer: false, isBoss, isAnomaly, def, paint, name: isAnomaly ? "ANOMALY" : def.name,
+      short: isBoss ? "BOSS" : isAnomaly ? "ANOMALY" : def.name,
       x: 0, y: 0, angle: 0, speed: 0, hp: 0, maxHp: 0,
-      maxSpeed: (205 + baseStats * 1.2) * (0.91 + world.diff * 0.055) * (isBoss ? 1.035 : (0.965 + i * 0.018)),
-      accel: 130 + baseStats,
-      handling: def.handling, armor: def.armor,
+      maxSpeed: (185 + pace * 1.16) * (isBoss ? 1.035 : 1),
+      accel: 130 + pace,
+      handling: def.handling, armor: def.armor, firepower: def.firepower || 60,
       lap: 0, prevIdx: 0, pathIdx: 0, trackDist: 0, progress: 0,
-      lane: i % 2 === 0 ? 20 : -20, skill: 0.92 + i * 0.025 + (isBoss ? 0.035 : 0),
+      lane: isAnomaly ? 0 : i % 2 === 0 ? 20 : -20,
+      skill: 0.92 + i * 0.02 + (isBoss ? 0.045 : 0),
       finished: false, ko: false, stun: 0, shield: 0, boost: 0, overcharge: 0,
-      hitCd: 0, hitFlash: 0, offroad: false, spin: 0,
+      hitCd: 0, hitFlash: 0, offroad: false, spin: 0, respawn: 0, kos: 0,
       drawW: isBoss ? 34 : 30, drawH: isBoss ? 61 : 54,
       cooldowns: {}, sprite: makeCarSprite(def, paint)
     };
-    rival.maxHp = isBoss ? (type === "secret" ? 185 : 160) : 100 + Math.round((def.armor - 55) * 0.25);
+    rival.maxHp = isAnomaly ? 999 : isBoss ? 230 : Math.round(55 + (def.armor || 60) * 1.15);
     rival.hp = rival.maxHp;
     rivals.push(rival);
   }
+  const ev = type === "event" ? EVENTS.find(e => e.id === config.eventId) || EVENTS[0] : null;
 
   race = {
     config: { ...config },
-    type, world, track, laps,
+    type, world, track, laps, ev,
     samples: track.samples,
     player, rivals, cars: [player, ...rivals],
     state: "countdown",
@@ -2386,18 +2980,32 @@ function startRace(config) {
     effects: [], particles: [], hazards: [],
     shake: 0, flash: 0, ultReady: false, ultUsed: false,
     dustTimer: 0, lastHud: 0, position: 4,
+    cam: { x: 0, y: 0, zoom: 2.5, init: false },
+    eventTimer: ev ? ev.duration : 0,
+    eventKos: 0,
+    secretTimer: type === "secret" ? 45 : 0,
+    secretEncounter,
+    secretSync: 0,
+    secretBonds: 0,
+    secretPenalty: 0,
     background: buildRaceBackground(world, track, WORLDS.indexOf(world) + 1),
-    returnTab: type === "boss" || type === "secret" ? "events" : "battle"
+    returnTab: type === "event" || type === "secret" ? "events" : "battle"
   };
   CARDS.forEach(c => { race.cooldowns[c.id] = 0; player.cooldowns[c.id] = 0; });
 
-  const grid = [
-    { car: player, idx: 8, lane: -18 },
-    { car: rivals[0], idx: 14, lane: 18 },
-    { car: rivals[1], idx: 2, lane: -18 },
-    { car: rivals[2], idx: 20, lane: 18 }
-  ];
+  const grid = type === "secret"
+    ? [
+        { car: player, idx: 6, lane: 0 },
+        { car: rivals[0], idx: 18, lane: 0 }
+      ]
+    : [
+        { car: player, idx: 8, lane: -18 },
+        { car: rivals[0], idx: 14, lane: 18 },
+        { car: rivals[1], idx: 2, lane: -18 },
+        { car: rivals[2], idx: 20, lane: 18 }
+      ];
   grid.forEach(g => {
+    if (!g.car) return;
     const s = track.samples[g.idx % track.samples.length];
     g.car.x = s.x + s.nx * g.lane;
     g.car.y = s.y + s.ny * g.lane;
@@ -2406,6 +3014,9 @@ function startRace(config) {
     g.car.pathIdx = g.idx;
     g.car.trackDist = s.s;
     g.car.lane = g.lane;
+    if (g.car.isPlayer) {
+      race.cam.x = g.car.x; race.cam.y = g.car.y; race.cam.init = true;
+    }
   });
 
   buildRaceUI();
@@ -2421,29 +3032,55 @@ function buildRaceUI() {
   const world = race.world;
   const isBoss = race.type === "boss";
   const isSecret = race.type === "secret";
-  const label = isSecret ? "COSMIC ANOMALY // ENCOUNTER " + (state.secretWins + 1) : isBoss ? "BOSS DUEL // " + getCar(world.bossId).name : "QUICK RACE // " + world.name;
+  const isEvent = race.type === "event";
+  const isCareer = race.type === "career";
+  const label = isSecret ? "COSMIC ANOMALY // ENCOUNTER " + race.secretEncounter + " / 5"
+    : isEvent ? "KNOCKOUT EVENT // " + race.ev.name.toUpperCase()
+    : isBoss ? "BOSS DUEL // " + getCar(world.bossId).name
+    : isCareer ? "CAREER // " + world.name
+    : "QUICK BATTLE // " + world.name;
   const deck = state.deck.map((id, i) => {
     const c = getCard(id);
     return `<button class="race-card" data-action="use-card" data-index="${i}" style="--card-color:${c.color}">
       <span class="rc-icon">${iconHTML(c.icon, "icon")}</span>
-      <span><b>${c.name}</b><span>${c.type}</span></span><span class="key">${i + 1}</span>
+      <span><b>${c.name}</b><span>${c.cat}</span></span><span class="key">${i + 1}</span>
     </button>`;
   }).join("");
   const manual = state.mode === "manual";
+  const topRight = isEvent
+    ? `<div class="race-lap"><b id="raceTimer">${race.ev.duration}</b><span><span class="pos" id="raceKos">0</span> KO</span></div>`
+    : isSecret
+      ? `<div class="race-lap"><b id="raceTimer">${race.secretTimer}</b><span>SECONDS</span></div>`
+      : `<div class="race-lap"><b><span id="raceLap">1</span><span style="color:var(--dim);font-size:10px">/${race.laps}</span></b><span><span class="pos" id="racePos">P4</span> · <span id="raceTime">0:00</span></span></div>`;
+  const objective = isSecret
+    ? `<div class="race-objective sync">
+        <div class="obj-label"><span>TAME SYNC // ENCOUNTER ${race.secretEncounter} / 5</span><b id="syncPct">0%</b></div>
+        <div class="obj-track"><div class="obj-fill" id="syncFill"></div></div>
+        <div class="sync-bonds" id="syncBonds">${[0,1,2,3,4].map(i => `<i class="${i < race.secretBonds ? "on" : ""}"></i>`).join("")}</div>
+      </div>`
+    : isEvent
+      ? `<div class="race-objective">
+          <div class="obj-label"><span>NO CHECKPOINTS // 0 HP ENDS RUN</span><b id="eventKos">0 KO</b></div>
+          <div class="obj-track"><div class="obj-fill event" id="eventFill" style="width:100%"></div></div>
+        </div>`
+      : `<div class="race-objective">
+          <div class="obj-label"><span>${isBoss ? "BOSS HP" : "PACK POSITION"}</span><b id="objectiveText">${isBoss ? getCar(world.bossId).name : "P1"}</b></div>
+          <div class="obj-track"><div class="obj-fill" id="objectiveFill" style="width:100%"></div></div>
+        </div>`;
   document.getElementById("raceScreen").innerHTML = `
     <div class="race-top">
       <div class="row" style="gap:5px">
         <button class="race-exit" data-action="exit-race" aria-label="Exit race">×</button>
         <button class="race-exit" data-action="pause-race" aria-label="Pause race" style="font-size:11px;letter-spacing:1px">II</button>
       </div>
-      <div class="race-event"><b>${label}</b><span>${world.name} · ${race.laps} LAPS · NIGHT DIRT</span></div>
-      <div class="race-lap"><b><span id="raceLap">1</span><span style="color:var(--dim);font-size:10px">/${race.laps}</span></b><span><span class="pos" id="racePos">P4</span> · <span id="raceTime">0:00</span></span></div>
+      <div class="race-event"><b>${label}</b><span>${world.name} · ${isEvent ? "TIMED KO" : isSecret ? "ENCOUNTER " + race.secretEncounter + "/5" : race.laps + " LAPS"} · NIGHT DIRT</span></div>
+      ${topRight}
     </div>
     <div class="race-canvas-wrap">
       <canvas id="raceCanvas" width="720" height="960"></canvas>
       <div class="canvas-hud">
         <span class="canvas-badge live">LIVE</span>
-        <span class="canvas-badge ${manual ? "" : "auto"}">${manual ? "MANUAL" : "AUTOPILOT"}</span>
+        <span class="canvas-badge ${manual ? "" : "auto"}">${manual ? "MANUAL · TAP LANE" : "AUTOPILOT"}</span>
       </div>
       <div class="race-countdown" id="raceCountdown"><b>3</b><span>HOLD THE LINE</span></div>
       <div class="race-flash" id="raceFlash"></div>
@@ -2458,6 +3095,7 @@ function buildRaceUI() {
           <div class="boost-line"><span class="status-dot" id="boostDot"></span><span class="status-dot" id="shieldDot"></span></div>
         </div>
       </div>
+      ${objective}
       <div class="ultimate-row">
         <div class="ult-meter">
           <div class="ult-label"><span>ULTIMATE // MID-RACE 50%</span><b id="ultPct">0%</b></div>
@@ -2468,8 +3106,8 @@ function buildRaceUI() {
       <div class="race-cards">${deck}</div>
       <div class="manual-pad ${manual ? "" : "hidden"}">
         <div class="drive-pad">
-          <button class="drive-btn" data-drive="left" aria-label="Steer left">◀</button>
-          <button class="drive-btn" data-drive="right" aria-label="Steer right">▶</button>
+          <button class="drive-btn" data-drive="left" aria-label="Lane left">◀</button>
+          <button class="drive-btn" data-drive="right" aria-label="Lane right">▶</button>
         </div>
         <div class="drive-pad">
           <button class="drive-btn gas" data-drive="up" aria-label="Accelerate">▲</button>
@@ -2478,6 +3116,27 @@ function buildRaceUI() {
       </div>
     </div>`;
   hydrateIcons(document.getElementById("raceScreen"));
+  attachCanvasTap();
+}
+
+function attachCanvasTap() {
+  const canvas = document.getElementById("raceCanvas");
+  if (!canvas) return;
+  canvas.addEventListener("pointerdown", (e) => {
+    if (!race || race.state !== "running" || state.mode !== "manual") return;
+    const rect = canvas.getBoundingClientRect();
+    const sx = (e.clientX - rect.left) / rect.width * 720;
+    const sy = (e.clientY - rect.top) / rect.height * 960;
+    const p = race.player;
+    const z = race.cam.zoom;
+    const wx = p.x + (480 - sy) / z;
+    const wy = p.y + (sx - 360) / z;
+    const near = nearestTrackPoint(race.track, wx, wy);
+    const s = near.sample;
+    const off = (wx - s.x) * s.nx + (wy - s.y) * s.ny;
+    p.laneTarget = clamp(off, -race.track.width * 0.38, race.track.width * 0.38);
+    spawnRing(wx, wy, "#38bdf8", 18, 0.4);
+  });
 }
 
 function attachDriveControls() {
@@ -2517,20 +3176,78 @@ function raceLoop(now) {
     race.elapsed += dt;
     updatePlayer(dt);
     if (race.state === "running") race.rivals.forEach(r => updateRival(r, dt));
-    if (race.state === "running") updateCollisions(dt);
+    if (race.state === "running") updateEventRespawns(dt);
+    if (race.state === "running" && race.type !== "secret") updateCollisions(dt);
     if (race.state === "running") updateHazards(dt);
+    if (race.state === "running" && race.type === "secret") updateSecret(dt);
+    if (race.state === "running" && race.type === "event") {
+      race.eventTimer = Math.max(0, race.eventTimer - dt);
+      if (race.eventTimer <= 0) endRace("event-end");
+    }
+    if (race.state === "running" && race.type === "secret") {
+      race.secretTimer = Math.max(0, race.secretTimer - dt);
+      if (race.secretTimer <= 0) endRace("secret-fail");
+    }
     updateEffects(dt);
     updateParticles(dt);
     updateUltimate();
     updateHUD();
     updateCountdownDOM(now);
-    if (race.state === "running" && race.player.finished) endRace("finish");
     if (race.state === "running" && race.player.hp <= 0 && !race.player.ko) knockoutCar(race.player);
+    if (race.state === "running" && race.player.finished && race.type !== "event" && race.type !== "secret") endRace("finish");
+    if (race.state === "running" && race.type !== "event" && race.type !== "secret" && race.rivals.every(r => r.ko)) endRace("wipeout");
   } else if (race.state === "paused") {
     updateCountdownDOM(now);
   }
   drawRace(now);
   if (race && race.state !== "results") race.raf = requestAnimationFrame(raceLoop);
+}
+
+function updateEventRespawns(dt) {
+  if (race.type !== "event") return;
+  race.rivals.forEach((r, i) => {
+    if (!r.ko || r.respawn <= 0) return;
+    r.respawn -= dt;
+    if (r.respawn <= 0) {
+      const idx = (race.player.pathIdx + 22 + i * 8) % race.samples.length;
+      const s = race.samples[idx];
+      r.ko = false;
+      r.finished = false;
+      r.hp = r.maxHp;
+      r.x = s.x + s.nx * (i % 2 ? 18 : -18);
+      r.y = s.y + s.ny * (i % 2 ? 18 : -18);
+      r.angle = s.angle;
+      r.prevIdx = idx;
+      r.pathIdx = idx;
+      r.speed = 60;
+      r.stun = 0;
+      r.spin = 0;
+      r.hitCd = 1;
+      spawnRing(r.x, r.y, race.ev.color, 40, 0.5);
+    }
+  });
+}
+
+function updateSecret(dt) {
+  const p = race.player;
+  const anomaly = race.rivals[0];
+  if (!anomaly || !p || p.ko) return;
+  const dist = Math.hypot(anomaly.x - p.x, anomaly.y - p.y);
+  const behind = p.trackDist <= anomaly.trackDist + 4;
+  const close = dist < 165;
+  if (race.secretPenalty > 0) race.secretPenalty -= dt;
+  if (close && behind && race.secretPenalty <= 0) {
+    race.secretSync = clamp(race.secretSync + dt * 13, 0, 100);
+  } else {
+    race.secretSync = clamp(race.secretSync - dt * 10, 0, 100);
+  }
+  const bonds = Math.floor(race.secretSync / 20);
+  if (bonds > race.secretBonds) {
+    race.secretBonds = bonds;
+    spawnText(p.x, p.y - 32, "SYNC " + bonds + " / 5", "#e9d5ff", 1.2);
+    spawnRing(p.x, p.y, "#a855f7", 55, 0.6);
+  }
+  if (race.secretSync >= 99.5) endRace("secret-win");
 }
 
 function curveFactor(car) {
@@ -2561,30 +3278,33 @@ function updatePlayer(dt) {
   const input = race.input;
   const nearBefore = nearestTrackPoint(race.track, p.x, p.y);
   const onRoad = nearBefore.dist < race.track.width * 0.53;
-  const speedRatio = clamp(p.speed / 130, 0.18, 1.25);
   let steer = 0;
   let maxSpeed = p.maxSpeed;
   if (p.boost > 0) maxSpeed *= 1.31;
   if (p.overcharge > 0) maxSpeed *= 1.17;
+  const N = race.samples.length;
+  const look = Math.round(7 + p.speed / 62);
 
   if (state.mode === "auto") {
-    const N = race.samples.length;
-    const look = Math.round(7 + p.speed / 62);
     const target = race.samples[(p.pathIdx + look) % N];
     const desired = Math.atan2(target.y - p.y, target.x - p.x);
     steer = clamp(normAngle(desired - p.angle) * 2.4, -1, 1);
-    let targetSpeed = maxSpeed * curveFactor(p) * (p.stun > 0 ? 0.28 : 1) * (onRoad ? 1 : 0.44);
+    const targetSpeed = maxSpeed * curveFactor(p) * (p.stun > 0 ? 0.28 : 1) * (onRoad ? 1 : 0.44);
     p.speed += (targetSpeed - p.speed) * clamp(dt * 2.7, 0, 1);
   } else {
-    if (input.left) steer -= 1;
-    if (input.right) steer += 1;
-    let throttle = input.up ? 1 : 0;
-    if (input.brake) throttle = 0;
-    if (throttle) p.speed += p.accel * dt;
-    else p.speed -= p.speed * 0.45 * dt;
-    if (input.down || input.brake) p.speed -= 430 * dt;
-    if (p.stun > 0) p.speed *= (1 - 1.8 * dt);
-    p.speed = clamp(p.speed, 0, maxSpeed);
+    const base = race.samples[(p.pathIdx + look) % N];
+    if (p.laneTarget == null) p.laneTarget = p.lane;
+    const maxLane = race.track.width * 0.38;
+    if (input.left) p.laneTarget = clamp(p.laneTarget - 62 * dt, -maxLane, maxLane);
+    if (input.right) p.laneTarget = clamp(p.laneTarget + 62 * dt, -maxLane, maxLane);
+    const tx = base.x + base.nx * p.laneTarget;
+    const ty = base.y + base.ny * p.laneTarget;
+    const desired = Math.atan2(ty - p.y, tx - p.x);
+    steer = clamp(normAngle(desired - p.angle) * 2.5, -1, 1);
+    let targetSpeed = maxSpeed * curveFactor(p) * (p.stun > 0 ? 0.28 : 1) * (onRoad ? 1 : 0.44);
+    if (input.brake || input.down) targetSpeed *= 0.3;
+    if (input.up) targetSpeed *= 1.04;
+    p.speed += (targetSpeed - p.speed) * clamp(dt * 2.7, 0, 1);
   }
 
   const turnRate = (1.9 + p.handling * 0.012) * clamp(0.3 + p.speed / 190, 0.28, 1.12) * (p.stun > 0 ? 0.34 : 1);
@@ -2614,7 +3334,8 @@ function updateRival(car, dt) {
   const N = race.samples.length;
   const look = Math.round(7 + car.speed / 68);
   const base = race.samples[(car.pathIdx + look) % N];
-  const lane = car.lane + Math.sin(race.elapsed * 0.8 + car.pathIdx * 0.08) * 4;
+  const isAnomaly = !!car.isAnomaly;
+  const lane = isAnomaly ? 0 : car.lane + Math.sin(race.elapsed * 0.8 + car.pathIdx * 0.08) * 4;
   const tx = base.x + base.nx * lane;
   const ty = base.y + base.ny * lane;
   const desired = Math.atan2(ty - car.y, tx - car.x);
@@ -2625,7 +3346,11 @@ function updateRival(car, dt) {
   let targetSpeed = car.maxSpeed * car.skill * curveFactor(car) * (car.stun > 0 ? 0.3 : 1) * (car.offroad ? 0.56 : 1);
   if (car.boost > 0) targetSpeed *= 1.18;
   if (car.overcharge > 0) targetSpeed *= 1.12;
-  if (!car.isBoss) {
+  if (isAnomaly) {
+    const gap = race.player.trackDist - car.trackDist;
+    if (gap > 60) targetSpeed *= 0.94;
+    else if (gap < -60) targetSpeed *= 1.05;
+  } else if (!car.isBoss) {
     const diff = race.player.progress - car.progress;
     if (diff > 0.035) targetSpeed *= 1.025;
     else if (diff < -0.04) targetSpeed *= 0.985;
@@ -2649,14 +3374,14 @@ function updateProgress(car, near) {
   car.prevIdx = near.i;
   car.pathIdx = near.i;
   car.trackDist = car.lap * race.track.length + near.sample.s;
-  car.progress = clamp(car.trackDist / (race.track.length * race.laps), 0, 1);
+  car.progress = clamp(car.trackDist / (race.track.length * Math.max(1, race.laps)), 0, 1);
   if (car.isPlayer && car.lap > prevLap) {
     const lapTime = race.elapsed - race.lapStart;
     if (lapTime > 2) race.lapTimes.push(lapTime);
     race.lapStart = race.elapsed;
     spawnText(car.x, car.y - 30, "LAP " + Math.min(car.lap, race.laps), "#fbbf24", 0.9);
   }
-  if (car.lap >= race.laps && !car.finished) finishCar(car);
+  if (race.type !== "event" && race.type !== "secret" && car.lap >= race.laps && !car.finished) finishCar(car);
 }
 
 function finishCar(car) {
@@ -2714,6 +3439,7 @@ function updateCollisions(dt) {
 
 function damageCar(car, amount, source) {
   if (!car || car.ko) return;
+  if (race.type === "secret") return;
   if (car.shield > 0) {
     if (car.isPlayer) spawnText(car.x, car.y - 28, "BLOCKED", "#86efac", 0.7);
     return;
@@ -2739,10 +3465,24 @@ function knockoutCar(car) {
     race.flash = 0.8;
     race.shake = 22;
     endRace("ko");
+    return;
   }
+  if (race.type === "event") {
+    race.eventKos += 1;
+    car.kos = (car.kos || 0) + 1;
+    car.respawn = 2.4;
+    spawnText(car.x, car.y - 46, "+1 KO", "#fbbf24", 1.1);
+    return;
+  }
+  if (car.isBoss) {
+    endRace("bossko");
+    return;
+  }
+  if (race.rivals.every(r => r.ko)) endRace("wipeout");
 }
 
 function updateHazards(dt) {
+  if (race.type === "secret") return;
   race.hazards.forEach(h => h.life -= dt);
   race.hazards = race.hazards.filter(h => h.life > 0);
   race.rivals.forEach(r => {
@@ -2801,9 +3541,12 @@ function updateParticles(dt) {
 
 function updateUltimate() {
   if (!race || race.player.ko) return;
-  const charge = race.ultUsed ? 0 : clamp(race.player.progress * 200, 0, 100);
+  let charge;
+  if (race.type === "secret") charge = 0;
+  else if (race.type === "event") charge = race.ultUsed ? 0 : clamp(race.elapsed / race.ev.duration * 100, 0, 100);
+  else charge = race.ultUsed ? 0 : clamp(race.player.progress * 200, 0, 100);
   race.ultCharge = charge;
-  const ready = charge >= 99.5 && !race.ultUsed && race.state === "running";
+  const ready = charge >= 99.5 && !race.ultUsed && race.state === "running" && race.type !== "secret";
   if (ready && !race.ultReady) {
     race.ultReady = true;
     spawnText(race.player.x, race.player.y - 34, "ULTIMATE READY", "#fbbf24", 1.4);
@@ -2822,6 +3565,15 @@ function useCard(index) {
   race.cooldowns[id] = def.cooldown;
   const p = race.player;
   const rivals = race.rivals.filter(r => !r.ko && !r.finished);
+  if (race.type === "secret" && def.cat === "Attack") {
+    race.secretSync = 0;
+    race.secretBonds = 0;
+    race.secretPenalty = 2.4;
+    race.flash = 0.35;
+    spawnText(p.x, p.y - 34, "BONDS BROKEN", "#f87171", 1.3);
+    updateHUD();
+    return;
+  }
   switch (id) {
     case "nitro":
       p.boost = 2.4;
@@ -2830,19 +3582,27 @@ function useCard(index) {
       spawnText(p.x, p.y - 30, "NITRO", "#fbbf24", 0.9);
       break;
     case "repair":
-      p.hp = Math.min(p.maxHp, p.hp + 30);
+      p.hp = Math.min(p.maxHp, p.hp + 30 + p.armor * 0.12);
       spawnRing(p.x, p.y, "#22c55e", 52, 0.65);
-      spawnText(p.x, p.y - 30, "+30 HP", "#86efac", 0.9);
+      spawnText(p.x, p.y - 30, "+REPAIR", "#86efac", 0.9);
       break;
     case "shield":
       p.shield = 6;
       spawnRing(p.x, p.y, "#38bdf8", 48, 0.7);
       spawnText(p.x, p.y - 30, "AEGIS", "#7dd3fc", 0.9);
       break;
+    case "slipstream":
+      p.boost = 3;
+      p.shield = Math.max(p.shield, 2);
+      p.speed += 55;
+      spawnRing(p.x, p.y, "#38bdf8", 58, 0.6);
+      spawnText(p.x, p.y - 30, "SLIPSTREAM", "#7dd3fc", 0.9);
+      break;
     case "emp":
       rivals.forEach(r => {
         r.stun = 2.4;
         r.speed *= 0.55;
+        damageCar(r, 6 + p.firepower * 0.22, p);
         spawnRing(r.x, r.y, "#a855f7", 32, 0.65);
       });
       spawnRing(p.x, p.y, "#a855f7", 260, 0.8);
@@ -2856,16 +3616,31 @@ function useCard(index) {
         if (d < best) { best = d; target = r; }
       });
       if (target) {
-        const a = Math.atan2(target.y - p.y, target.x - p.x);
         target.speed *= 0.5;
         target.stun = 0.8;
         target.angle += rand(-0.3, 0.3);
-        damageCar(target, 28);
+        damageCar(target, (16 + p.firepower * 0.55) * p.damageMult, p);
         p.speed += 42;
         spawnSparks(target.x, target.y, 16);
         spawnRing(target.x, target.y, "#ef4444", 45, 0.55);
         spawnText(target.x, target.y - 30, "RAMMED", "#fca5a5", 0.9);
         race.shake = Math.min(24, race.shake + 8);
+      } else {
+        spawnText(p.x, p.y - 30, "NO TARGET", "#94a3b8", 0.7);
+      }
+      break;
+    }
+    case "missile": {
+      const target = rivals.slice().sort((a, b) => b.trackDist - a.trackDist)[0];
+      if (target) {
+        race.effects.push({ type: "lightning", target, life: 0.7, maxLife: 0.7, seed: Math.random() * 100 });
+        damageCar(target, (22 + p.firepower * 0.7) * p.damageMult, p);
+        target.stun = Math.max(target.stun, 1.1);
+        target.speed *= 0.62;
+        spawnSparks(target.x, target.y, 14);
+        spawnRing(target.x, target.y, "#f97316", 40, 0.6);
+        spawnText(target.x, target.y - 30, "MISSILE HIT", "#fdba74", 0.9);
+        race.shake = Math.min(22, race.shake + 6);
       } else {
         spawnText(p.x, p.y - 30, "NO TARGET", "#94a3b8", 0.7);
       }
@@ -2901,10 +3676,17 @@ function useCard(index) {
 
 function fireUltimate() {
   if (!race || race.state !== "running" || !race.ultReady || race.ultUsed) return;
+  const p = race.player;
+  if (race.type === "secret") {
+    race.secretSync = 0;
+    race.secretBonds = 0;
+    race.secretPenalty = 2.4;
+    spawnText(p.x, p.y - 34, "PEACEFUL RUN BROKEN", "#f87171", 1.3);
+    return;
+  }
   race.ultUsed = true;
   race.ultReady = false;
   race.ultCharge = 0;
-  const p = race.player;
   p.boost = Math.max(p.boost, 1.2);
   p.shield = Math.max(p.shield, 1.2);
   race.flash = 0.7;
@@ -2914,7 +3696,7 @@ function fireUltimate() {
   race.rivals.forEach(r => {
     if (r.ko || r.finished) return;
     race.effects.push({ type: "lightning", target: r, life: 0.9, maxLife: 0.9, seed: Math.random() * 100 });
-    damageCar(r, 44, p);
+    damageCar(r, (32 + p.firepower * 0.8) * p.damageMult, p);
     r.stun = 2.5;
     r.speed *= 0.32;
     spawnRing(r.x, r.y, "#fbbf24", 42, 0.7);
@@ -2952,6 +3734,8 @@ function updateHUD() {
   const lapEl = document.getElementById("raceLap");
   const posEl = document.getElementById("racePos");
   const timeEl = document.getElementById("raceTime");
+  const timerEl = document.getElementById("raceTimer");
+  const kosEl = document.getElementById("raceKos");
   const hpFill = document.getElementById("raceHpFill");
   const hpText = document.getElementById("raceHpText");
   const speedEl = document.getElementById("raceSpeed");
@@ -2962,14 +3746,38 @@ function updateHUD() {
   if (lapEl) lapEl.textContent = Math.min(race.laps, p.lap + 1);
   if (posEl) posEl.textContent = "P" + getPosition();
   if (timeEl) timeEl.textContent = formatTime(race.elapsed);
+  if (timerEl) timerEl.textContent = Math.ceil(race.type === "secret" ? race.secretTimer : race.eventTimer);
+  if (kosEl) kosEl.textContent = race.eventKos;
   if (hpFill) hpFill.style.width = clamp(p.hp / p.maxHp * 100, 0, 100) + "%";
   if (hpText) hpText.textContent = Math.max(0, Math.round(p.hp)) + " / " + p.maxHp;
   if (speedEl) speedEl.textContent = Math.round(p.speed * 0.54);
   if (ultFill) ultFill.style.width = (race.ultCharge || 0) + "%";
-  if (ultPct) ultPct.textContent = race.ultUsed ? "USED" : Math.round(race.ultCharge || 0) + "%";
+  if (ultPct) ultPct.textContent = race.type === "secret" ? "PEACEFUL" : race.ultUsed ? "USED" : Math.round(race.ultCharge || 0) + "%";
   if (ultBtn) {
     ultBtn.classList.toggle("ready", !!race.ultReady);
-    if (ultState) ultState.textContent = race.ultUsed ? "SPENT" : race.ultReady ? "READY" : "LOCKED";
+    if (ultState) ultState.textContent = race.type === "secret" ? "PEACE" : race.ultUsed ? "SPENT" : race.ultReady ? "READY" : "LOCKED";
+  }
+  const eventKosEl = document.getElementById("eventKos");
+  if (eventKosEl) eventKosEl.textContent = race.eventKos + " KO";
+  const eventFill = document.getElementById("eventFill");
+  if (eventFill && race.ev) eventFill.style.width = clamp(race.eventTimer / race.ev.duration * 100, 0, 100) + "%";
+  const syncPct = document.getElementById("syncPct");
+  if (syncPct) syncPct.textContent = Math.round(race.secretSync) + "%";
+  const syncFill = document.getElementById("syncFill");
+  if (syncFill) syncFill.style.width = race.secretSync + "%";
+  const syncBonds = document.getElementById("syncBonds");
+  if (syncBonds) syncBonds.innerHTML = [0,1,2,3,4].map(i => `<i class="${i < race.secretBonds ? "on" : ""}"></i>`).join("");
+  const objectiveText = document.getElementById("objectiveText");
+  const objectiveFill = document.getElementById("objectiveFill");
+  if (objectiveText && objectiveFill) {
+    if (race.type === "boss" && race.rivals[0]) {
+      const boss = race.rivals[0];
+      objectiveText.textContent = boss.def.name + " // " + Math.max(0, Math.round(boss.hp)) + " HP";
+      objectiveFill.style.width = clamp(boss.hp / boss.maxHp * 100, 0, 100) + "%";
+    } else {
+      objectiveText.textContent = "P" + getPosition();
+      objectiveFill.style.width = clamp(100 - (getPosition() - 1) * 12, 10, 100) + "%";
+    }
   }
   const boostDot = document.getElementById("boostDot");
   const shieldDot = document.getElementById("shieldDot");
@@ -2989,12 +3797,25 @@ function drawRace(now) {
   const ctx = canvas.getContext("2d");
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, 720, 960);
+  ctx.fillStyle = "#05080c";
+  ctx.fillRect(0, 0, 720, 960);
+  const cam = race.cam;
+  const p = race.player;
+  const lead = 34 + Math.min(60, p.speed * 0.06);
+  const tx = p.x + Math.cos(p.angle) * lead;
+  const ty = p.y + Math.sin(p.angle) * lead;
+  if (!cam.init) { cam.x = tx; cam.y = ty; cam.init = true; }
+  cam.x += (tx - cam.x) * 0.14;
+  cam.y += (ty - cam.y) * 0.14;
   ctx.save();
-  // Portrait presentation: rotate the landscape circuit 90° so it fills a phone screen.
-  ctx.translate(360, 480);
+  const shx = race.shake > 0.2 ? rand(-race.shake, race.shake) * 0.4 : 0;
+  const shy = race.shake > 0.2 ? rand(-race.shake, race.shake) * 0.4 : 0;
+  ctx.translate(360 + shx, 480 + shy);
   ctx.rotate(-Math.PI / 2);
-  ctx.translate(-480, -360);
-  if (race.shake > 0.2) ctx.translate(rand(-race.shake, race.shake), rand(-race.shake, race.shake));
+  ctx.scale(cam.zoom, cam.zoom);
+  ctx.translate(-cam.x, -cam.y);
+  ctx.fillStyle = race.world.theme.ground1;
+  ctx.fillRect(-500, -500, 1960, 1720);
   ctx.drawImage(race.background, 0, 0);
 
   race.hazards.forEach(h => {
@@ -3011,37 +3832,38 @@ function drawRace(now) {
     ctx.stroke();
   });
 
-  race.cars.forEach(car => { if (!car.ko) drawHeadlights(ctx, car, car.isPlayer ? 1 : 0.16); });
+  race.cars.forEach(car => { if (!car.ko) drawHeadlights(ctx, car, car.isPlayer ? 1 : car.isAnomaly ? 0.45 : 0.16); });
   drawParticles(ctx, "dust");
   race.cars.filter(c => !c.isPlayer).forEach(car => drawRaceCar(ctx, car));
   drawRaceCar(ctx, race.player);
   drawEffects(ctx);
   drawParticles(ctx, "spark");
+  ctx.restore();
 
-  const vignette = ctx.createRadialGradient(480, 360, 240, 480, 360, 620);
+  const vignette = ctx.createRadialGradient(360, 480, 200, 360, 480, 580);
   vignette.addColorStop(0, "rgba(0,0,0,0)");
-  vignette.addColorStop(0.72, "rgba(0,0,0,.08)");
-  vignette.addColorStop(1, "rgba(0,0,0,.5)");
+  vignette.addColorStop(0.7, "rgba(0,0,0,.1)");
+  vignette.addColorStop(1, "rgba(0,0,0,.55)");
   ctx.fillStyle = vignette;
-  ctx.fillRect(0, 0, 960, 720);
+  ctx.fillRect(0, 0, 720, 960);
 
   if (race.flash > 0.01) {
     ctx.fillStyle = `rgba(255,250,230,${race.flash * 0.42})`;
-    ctx.fillRect(0, 0, 960, 720);
+    ctx.fillRect(0, 0, 720, 960);
   }
 
   if (race.state === "countdown") {
     const pulse = 0.5 + Math.sin(now / 180) * 0.5;
     ctx.strokeStyle = `rgba(245,158,11,${0.08 + pulse * 0.08})`;
     ctx.lineWidth = 18;
-    ctx.strokeRect(9, 9, 942, 702);
+    ctx.strokeRect(9, 9, 702, 942);
   }
-  ctx.restore();
   drawScreenLabels(ctx);
 }
 
 function worldToScreen(x, y) {
-  return { x: y, y: 960 - x };
+  const cam = race.cam;
+  return { x: 360 + cam.zoom * (y - cam.y), y: 480 - cam.zoom * (x - cam.x) };
 }
 
 function drawScreenLabels(ctx) {
@@ -3069,33 +3891,33 @@ function drawScreenLabels(ctx) {
     ctx.textAlign = "center";
     ctx.shadowColor = "rgba(0,0,0,.9)";
     ctx.shadowBlur = 5;
-    ctx.fillText("YOU", s.x, s.y - 34);
+    ctx.fillText("YOU", s.x, s.y - 44);
     ctx.beginPath();
-    ctx.moveTo(s.x, s.y - 29);
-    ctx.lineTo(s.x - 4, s.y - 23);
-    ctx.lineTo(s.x + 4, s.y - 23);
+    ctx.moveTo(s.x, s.y - 39);
+    ctx.lineTo(s.x - 4, s.y - 33);
+    ctx.lineTo(s.x + 4, s.y - 33);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
   }
   race.cars.forEach(car => {
-    if (car.ko || (!car.isPlayer && !car.isBoss)) return;
+    if (car.ko || (!car.isPlayer && !car.isBoss && !car.isAnomaly)) return;
     const s = worldToScreen(car.x, car.y);
-    const w = car.isBoss ? 46 : 34;
+    const w = car.isBoss || car.isAnomaly ? 46 : 34;
     const hp = clamp(car.hp / car.maxHp, 0, 1);
-    const y = car.isPlayer ? s.y - 18 : s.y - 26;
+    const y = car.isPlayer ? s.y - 22 : s.y - 32;
     ctx.save();
     ctx.fillStyle = "rgba(2,6,10,.72)";
     ctx.fillRect(s.x - w / 2, y, w, 4);
-    ctx.fillStyle = hp > 0.55 ? "#22c55e" : hp > 0.25 ? "#f59e0b" : "#ef4444";
+    ctx.fillStyle = car.isAnomaly ? "#a855f7" : hp > 0.55 ? "#22c55e" : hp > 0.25 ? "#f59e0b" : "#ef4444";
     ctx.fillRect(s.x - w / 2, y, w * hp, 4);
-    if (car.isBoss) {
-      ctx.fillStyle = "#fbbf24";
+    if (car.isBoss || car.isAnomaly) {
+      ctx.fillStyle = car.isAnomaly ? "#e9d5ff" : "#fbbf24";
       ctx.font = "900 8px Arial";
       ctx.textAlign = "center";
       ctx.shadowColor = "rgba(0,0,0,.9)";
       ctx.shadowBlur = 4;
-      ctx.fillText("BOSS", s.x, y - 4);
+      ctx.fillText(car.isAnomaly ? "ANOMALY" : "BOSS", s.x, y - 4);
     }
     ctx.restore();
   });
@@ -3275,28 +4097,53 @@ function endRace(reason) {
   race.state = "results";
   const type = race.type;
   const world = race.world;
-  let position = reason === "ko" ? 1 + race.rivals.filter(r => !r.ko).length : getPosition();
-  if (reason === "abandon") position = 0;
-  let cash = 0, batteries = 0;
-  let firstClear = false, nextWorld = null, secretStabilized = false;
+  const victoryReasons = ["wipeout", "bossko", "secret-win", "event-end"];
+  let position = reason === "abandon" ? 0
+    : victoryReasons.includes(reason) ? 1
+    : reason === "ko" || reason === "secret-fail" ? 0
+    : getPosition();
+  const won = (reason === "finish" && position === 1) || victoryReasons.includes(reason);
+  let cash = 0, batteries = 0, tokens = 0;
+  let firstClear = false, nextWorld = null, ladderCleared = false, tamed = false, secretStabilized = false;
+  let multiplier = 1 + Math.min(1, state.quickStreak * 0.1);
 
   if (reason !== "abandon") {
     state.races += 1;
+    if (won) state.wins += 1;
     if (reason === "finish") {
-      if (position === 1) state.wins += 1;
       const best = race.lapTimes.length ? Math.min(...race.lapTimes) : null;
       if (best && (!state.bestLap || best < state.bestLap)) state.bestLap = best;
     }
-    if (type === "quick") {
-      const table = [0, Math.round(world.reward * 1.05), Math.round(world.reward * 0.52), Math.round(world.reward * 0.27), Math.round(world.reward * 0.14)];
-      cash = reason === "ko" ? 70 : table[clamp(position, 0, 4)];
-      batteries = position === 1 ? 2 : 0;
+    if (type === "career") {
+      const step = state.career[world.id] || 0;
+      if (won) {
+        state.career[world.id] = Math.min(world.ladder, step + 1);
+        ladderCleared = state.career[world.id] >= world.ladder;
+        cash = Math.round(world.reward * (0.6 + step * 0.07));
+        tokens = 1 + (step % 3 === 0 ? 1 : 0);
+        batteries = step % 4 === 3 ? 2 : 0;
+      } else {
+        cash = 60;
+      }
+    } else if (type === "quick") {
+      if (won) {
+        state.quickStreak += 1;
+        multiplier = 1 + Math.min(1, state.quickStreak * 0.1);
+        cash = Math.round(world.reward * multiplier);
+        tokens = 1 + Math.floor(state.quickStreak / 5);
+        batteries = 1;
+      } else {
+        state.quickStreak = 0;
+        multiplier = 1;
+        cash = 80;
+      }
     } else if (type === "boss") {
-      if (position === 1 && reason === "finish") {
-        cash = world.reward;
-        batteries = world.batteries;
+      if (won) {
         firstClear = !state.bossDefeated[world.id];
         state.bossDefeated[world.id] = true;
+        cash = Math.round(world.reward * 1.6);
+        batteries = world.batteries;
+        tokens = world.tokens;
         const idx = WORLDS.findIndex(w => w.id === world.id);
         if (idx + 1 < WORLDS.length) {
           const before = state.unlockedWorlds;
@@ -3304,33 +4151,58 @@ function endRace(reason) {
           if (state.unlockedWorlds > before) nextWorld = WORLDS[idx + 1];
         }
       } else {
-        cash = Math.round(world.reward * 0.24);
+        cash = 100;
       }
     } else if (type === "secret") {
-      if (position === 1 && reason === "finish") {
-        cash = 650;
+      if (reason === "secret-win") {
+        state.secretWins = clamp((state.secretWins || 0) + 1, 0, 5);
+        secretStabilized = state.secretWins >= 5;
+        cash = 260 + state.secretWins * 60;
         batteries = 5;
-        if (state.secretWins < 5) {
-          state.secretWins += 1;
-          if (state.secretWins === 5) secretStabilized = true;
-        }
-      } else {
-        cash = 150;
+        tokens = 3 + state.secretWins;
+      } else if (reason === "secret-fail") {
+        cash = 40;
+      }
+    } else if (type === "event") {
+      if (reason === "event-end") {
+        tokens = race.ev.tokenBase + race.eventKos * race.ev.tokenPerKo;
+        cash = race.ev.cash + race.eventKos * 60;
+        const prev = state.eventBest[race.ev.id] || 0;
+        if (race.eventKos > prev) state.eventBest[race.ev.id] = race.eventKos;
       }
     }
   }
 
   state.cash += cash;
   state.batteries += batteries;
+  state.tokens += tokens;
   state.totalEarned += cash;
   saveState();
 
+  const ko = reason === "ko";
   const result = {
-    reason, position, cash, batteries, firstClear, nextWorld, secretStabilized,
-    title: reason === "abandon" ? "RUN ABANDONED" : reason === "ko" ? "KNOCKED OUT" : position === 1 ? "VICTORY" : "RACE COMPLETE",
-    subtitle: reason === "abandon" ? "No purse awarded." : reason === "ko" ? "0 HP // instant knockout. The chassis is done." : position === 1 ? "The night belongs to you." : "Finish P1 to take the full purse.",
-    place: reason === "abandon" ? "—" : reason === "ko" ? "KO" : position,
-    suffix: reason === "abandon" || reason === "ko" ? "" : ordinal(position)
+    reason, position, cash, batteries, tokens, firstClear, nextWorld, ladderCleared, tamed, secretStabilized,
+    secretWins: state.secretWins || 0,
+    multiplier, kos: race.eventKos, quickStreak: state.quickStreak, eventName: race.ev ? race.ev.name : "",
+    title: reason === "abandon" ? "RUN ABANDONED"
+      : ko ? "KNOCKED OUT"
+      : reason === "secret-win" ? (secretStabilized ? "SIGNAL STABILIZED" : "ENCOUNTER CLEARED")
+      : reason === "secret-fail" ? "SIGNAL LOST"
+      : reason === "event-end" ? "EVENT COMPLETE"
+      : reason === "wipeout" ? "KNOCKOUT VICTORY"
+      : reason === "bossko" ? "BOSS KNOCKED OUT"
+      : position === 1 ? "VICTORY" : "RACE COMPLETE",
+    subtitle: reason === "abandon" ? "No purse awarded."
+      : ko ? "0 HP // the run ends immediately. No checkpoints."
+      : reason === "secret-win" ? (secretStabilized ? "Five encounters survived. The anomaly is ready to tame." : "Tame Sync complete. The signal grows stronger.")
+      : reason === "secret-fail" ? "The sync meter emptied before the timer. Draft closer behind the anomaly."
+      : reason === "event-end" ? `${race.eventKos} knockouts before the clock died.`
+      : reason === "wipeout" ? "Every rival is scrap. That is a knockout victory."
+      : reason === "bossko" ? "The world boss hit 0 HP. Sector broken."
+      : position === 1 ? "The night belongs to you."
+      : "Finish P1 to take the full purse.",
+    place: reason === "abandon" ? "—" : ko ? "KO" : reason === "secret-win" ? "SYNC" : reason === "secret-fail" ? "FAIL" : reason === "event-end" ? race.eventKos : position,
+    suffix: ["abandon", "ko", "secret-win", "secret-fail", "event-end"].includes(reason) ? "" : ordinal(position)
   };
   race.result = result;
   ui.lastRace = { config: { ...race.config }, returnTab: race.returnTab };
@@ -3341,34 +4213,58 @@ function showResults(result) {
   const world = race ? race.world : currentWorld();
   let banner = "";
   if (result.reason === "abandon") {
-    banner = `<div class="unlock-banner amber">The run was abandoned. No cash or batteries earned.</div>`;
+    banner = `<div class="unlock-banner amber">The run was abandoned. No cash, batteries or tokens earned.</div>`;
   } else if (result.reason === "ko") {
-    banner = `<div class="unlock-banner" style="border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.07);color:#fca5a5">Instant knockout at 0 HP. Try a repair card or shield next run.</div>`;
-  } else if (race && race.type === "boss") {
-    if (result.position === 1) {
-      banner = result.firstClear
-        ? `<div class="unlock-banner">${iconHTML("check", "icon")} Sector boss defeated. ${result.nextWorld ? result.nextWorld.name + " unlocked." : "Campaign complete."} Restoration available in Events.</div>`
-        : `<div class="unlock-banner">Sector defended. Boss restoration remains available in Events.</div>`;
+    banner = `<div class="unlock-banner" style="border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.07);color:#fca5a5">Instant knockout at 0 HP. The run is over — no checkpoint saves.</div>`;
+  } else if (race && race.type === "career") {
+    if (result.reason === "finish" && result.position === 1) {
+      banner = result.ladderCleared
+        ? `<div class="unlock-banner">${iconHTML("check", "icon")} Ladder cleared. The ${world.name} world boss is now unlocked.</div>`
+        : `<div class="unlock-banner">${iconHTML("check", "icon")} Career race won. Ladder advanced to ${state.career[world.id]}/${world.ladder}.</div>`;
+    } else if (result.reason === "wipeout") {
+      banner = `<div class="unlock-banner">${iconHTML("check", "icon")} Knockout victory. Ladder advanced to ${state.career[world.id]}/${world.ladder}.</div>`;
     } else {
-      banner = `<div class="unlock-banner amber">Boss escaped. Finish P1 to break the sector and unlock its car.</div>`;
+      banner = `<div class="unlock-banner amber">Race lost. The ladder did not advance.</div>`;
+    }
+  } else if (race && race.type === "quick") {
+    if (result.reason === "finish" && result.position === 1) {
+      banner = `<div class="unlock-banner">${iconHTML("check", "icon")} Quick win. Win streak ${result.quickStreak} — CR multiplier now ${result.multiplier.toFixed(1)}×.</div>`;
+    } else {
+      banner = `<div class="unlock-banner amber">Win streak reset. Quick Battle rivals scale to your PR.</div>`;
+    }
+  } else if (race && race.type === "boss") {
+    if (result.firstClear) {
+      banner = `<div class="unlock-banner">${iconHTML("check", "icon")} Sector boss defeated. ${result.nextWorld ? result.nextWorld.name + " unlocked." : "Campaign complete."} Restore the wreck in Garage → Boss Bay.</div>`;
+    } else if (result.reason === "bossko" || (result.reason === "finish" && result.position === 1)) {
+      banner = `<div class="unlock-banner">Sector defended. Boss restoration remains available in Garage → Boss Bay.</div>`;
+    } else {
+      banner = `<div class="unlock-banner amber">Boss escaped. Finish P1 or knock the boss to 0 HP.</div>`;
     }
   } else if (race && race.type === "secret") {
-    if (result.position === 1) {
+    if (result.reason === "secret-win") {
       banner = result.secretStabilized
-        ? `<div class="unlock-banner" style="border-color:rgba(168,85,247,.35);background:rgba(168,85,247,.09);color:#e9d5ff">${iconHTML("spark", "icon")} Cosmic signal stabilized. Tame the COMMON anomaly in Events.</div>`
-        : `<div class="unlock-banner" style="border-color:rgba(168,85,247,.3);background:rgba(168,85,247,.07);color:#e9d5ff">Encounter ${state.secretWins}/5 survived. The signal grows stronger.</div>`;
+        ? `<div class="unlock-banner" style="border-color:rgba(168,85,247,.35);background:rgba(168,85,247,.09);color:#e9d5ff">${iconHTML("spark", "icon")} Five encounters survived. The signal is stable — tame the COMMON Cosmic Drifter in Events for 25 batteries.</div>`
+        : `<div class="unlock-banner" style="border-color:rgba(168,85,247,.3);background:rgba(168,85,247,.07);color:#e9d5ff">Encounter ${result.secretWins}/5 survived. The signal grows stronger.</div>`;
     } else {
-      banner = `<div class="unlock-banner amber">Signal lost. Encounter progress was not advanced.</div>`;
+      banner = `<div class="unlock-banner amber">Signal lost. Draft close behind the anomaly without attacking to fill the sync meter before time runs out.</div>`;
     }
-  } else if (result.position === 1) {
-    banner = `<div class="unlock-banner">${iconHTML("check", "icon")} Quick race won. Purse and battery cells added.</div>`;
+  } else if (race && race.type === "event") {
+    if (result.reason === "event-end") {
+      banner = `<div class="unlock-banner">${iconHTML("check", "icon")} ${result.eventName} survived. ${result.kos} knockouts converted into tokens.</div>`;
+    } else {
+      banner = `<div class="unlock-banner amber">Run ended at 0 HP. No checkpoint, no reward.</div>`;
+    }
   }
 
   const placeHTML = result.reason === "abandon"
     ? `<div class="result-place" style="font-size:48px">—</div>`
     : result.reason === "ko"
       ? `<div class="result-place" style="color:#ef4444;font-size:54px">KO</div>`
-      : `<div class="result-place">${result.place}<small>${result.suffix}</small></div>`;
+      : result.reason === "secret-win"
+        ? `<div class="result-place" style="color:#d8b4fe;font-size:40px">SYNC</div>`
+        : result.reason === "secret-fail"
+          ? `<div class="result-place" style="color:#f87171;font-size:40px">FAIL</div>`
+          : `<div class="result-place">${result.place}<small>${result.suffix}</small></div>`;
 
   openModal(`
     <div class="modal-head"><div><div class="eyebrow ${result.reason === "ko" ? "purple" : ""}">${race ? race.type.toUpperCase() : "RACE"} // ${world.name}</div><h2>Race Report</h2></div><button class="modal-close" data-action="close-results">×</button></div>
@@ -3379,16 +4275,17 @@ function showResults(result) {
         <div class="result-sub">${result.subtitle}</div>
       </div>
       <div class="result-rewards">
-        <div class="reward"><b>${fmt(result.cash)}</b><span>Cash</span></div>
+        <div class="reward"><b>${fmt(result.cash)}</b><span>Credits</span></div>
         <div class="reward"><b>${result.batteries > 0 ? "+" + result.batteries : "0"}</b><span>Batteries</span></div>
-        <div class="reward"><b>${race && race.lapTimes.length ? Math.min(...race.lapTimes).toFixed(1) + "s" : "—"}</b><span>Best Lap</span></div>
+        <div class="reward"><b>${result.tokens > 0 ? "+" + result.tokens : "0"}</b><span>Tokens</span></div>
       </div>
       ${banner}
       <div class="modal-actions">
         <button class="btn ghost" data-action="close-results">RETURN</button>
         ${result.reason !== "abandon" ? `<button class="btn primary" data-action="race-again">RACE AGAIN</button>` : `<button class="btn primary" data-action="go-events">EVENTS</button>`}
       </div>
-      ${(race && (race.type === "boss" || race.type === "secret")) ? `<button class="btn ghost wide" style="margin-top:7px" data-action="go-events">OPEN CAMPAIGN EVENTS</button>` : ""}
+      ${(race && race.type === "boss") ? `<button class="btn ghost wide" style="margin-top:7px" data-action="go-garage">OPEN BOSS BAY</button>` : ""}
+      ${(race && (race.type === "event" || race.type === "secret")) ? `<button class="btn ghost wide" style="margin-top:7px" data-action="go-events">OPEN EVENT HUB</button>` : ""}
     </div>`);
   hydrateIcons(document.getElementById("modalRoot"));
 }
@@ -3426,6 +4323,19 @@ function renderPause(show) {
     existing.remove();
   }
 }
+
+/* ---------- Live pack rotation ---------- */
+setInterval(() => {
+  if (ui.tab !== "shop") return;
+  const timer = document.getElementById("packTimer");
+  if (timer) {
+    const left = packSecondsLeft();
+    timer.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+  }
+  if (ui.packRot && packRotation() !== ui.packRot && !document.querySelector(".modal")) {
+    renderShop();
+  }
+}, 1000);
 
 /* ---------- Boot ---------- */
 hydrateIcons(document);
