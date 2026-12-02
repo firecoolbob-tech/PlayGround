@@ -1,0 +1,3437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#080b11" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b11'/%3E%3Cpath d='M32 8l20 11v26L32 56 12 45V19z' fill='none' stroke='%23f59e0b' stroke-width='3'/%3E%3Cpath d='M20 34h8l-4 9h12l-4-9h12' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<title>Motorcard Showdown — Night Dirt Circuit</title>
+<style>
+  :root {
+    --bg: #080b11;
+    --panel: #111722;
+    --panel-2: #18202e;
+    --panel-3: #202a3b;
+    --border: #29354a;
+    --border-soft: rgba(148, 163, 184, 0.14);
+    --accent: #f59e0b;
+    --accent-2: #fbbf24;
+    --accent-glow: rgba(245, 158, 11, 0.32);
+    --cyan: #38bdf8;
+    --green: #22c55e;
+    --red: #ef4444;
+    --purple: #a855f7;
+    --text: #f1f5f9;
+    --muted: #8b9bb1;
+    --dim: #59677c;
+    --radius: 18px;
+    --display: "Arial Black", "Arial Narrow", "Segoe UI", sans-serif;
+    --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { background: #05070b; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(245,158,11,.10), transparent 30%),
+      radial-gradient(circle at 88% 80%, rgba(56,189,248,.07), transparent 32%),
+      #05070b;
+    color: var(--text);
+    font-family: var(--body);
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select { font: inherit; }
+  button { color: inherit; }
+  button:disabled { cursor: not-allowed; }
+  #app {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    background:
+      linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.015) 1px, transparent 1px),
+      var(--bg);
+    background-size: 26px 26px;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--border-soft);
+    border-right: 1px solid var(--border-soft);
+    position: relative;
+    isolation: isolate;
+  }
+  #app::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 0%, transparent 45%, rgba(0,0,0,.24));
+    z-index: 0;
+  }
+  header {
+    background: linear-gradient(180deg, rgba(23,30,43,.98), rgba(11,15,23,.98));
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(14px);
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    left: 14px; right: 14px; bottom: -1px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245,158,11,.45), transparent);
+    opacity: .7;
+  }
+  .brand { min-width: 0; }
+  .brand-kicker {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 8px; font-weight: 900; letter-spacing: 2.1px;
+    color: var(--muted); text-transform: uppercase; margin-bottom: 2px;
+  }
+  .brand-kicker::before {
+    content: ""; width: 12px; height: 2px; background: var(--accent); border-radius: 2px;
+    box-shadow: 0 0 8px var(--accent);
+  }
+  .brand-title {
+    font-family: var(--display);
+    font-size: 15px; font-weight: 900; letter-spacing: -.4px;
+    white-space: nowrap;
+  }
+  .brand-title em { color: var(--accent); font-style: normal; }
+  .currencies { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+  .pill {
+    min-height: 26px;
+    background: linear-gradient(180deg, #1d2737, #141b27);
+    border: 1px solid var(--border);
+    padding: 4px 8px 4px 6px;
+    border-radius: 999px;
+    font-size: 11px; font-weight: 900;
+    display: inline-flex; align-items: center; gap: 5px;
+    font-variant-numeric: tabular-nums;
+    box-shadow: inset 0 1px rgba(255,255,255,.04);
+  }
+  .pill .icon { width: 14px; height: 14px; }
+  .pill.cash { color: #fde68a; }
+  .pill.batt { color: #7dd3fc; }
+  .pill .plus { color: var(--muted); font-size: 10px; margin-left: 1px; }
+  .icon { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+  main {
+    flex: 1;
+    padding: 13px 12px calc(88px + env(safe-area-inset-bottom));
+    position: relative;
+    z-index: 1;
+  }
+  .screen { animation: screenIn .28s ease both; }
+  @keyframes screenIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+  nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 480px;
+    background: rgba(10,14,21,.96);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    z-index: 45;
+    padding-bottom: env(safe-area-inset-bottom);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 -14px 34px rgba(0,0,0,.38);
+  }
+  nav button {
+    background: none; border: none; color: var(--dim);
+    padding: 9px 4px 8px;
+    font-size: 9px; font-weight: 900; letter-spacing: .8px; text-transform: uppercase;
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    border-top: 2px solid transparent;
+    transition: color .18s, background .18s;
+    position: relative;
+  }
+  nav button .icon { width: 20px; height: 20px; }
+  nav button.active { color: var(--accent); border-top-color: var(--accent); background: rgba(245,158,11,.07); }
+  nav button.active::after {
+    content: ""; position: absolute; top: 2px; width: 26px; height: 18px;
+    background: var(--accent); filter: blur(18px); opacity: .22; border-radius: 50%;
+  }
+  .section-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 10px; margin: 2px 2px 11px;
+  }
+  .eyebrow {
+    font-size: 9px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); display: flex; align-items: center; gap: 6px;
+  }
+  .eyebrow::before { content: ""; width: 16px; height: 1px; background: var(--accent); }
+  .eyebrow.cyan { color: var(--cyan); }
+  .eyebrow.cyan::before { background: var(--cyan); }
+  .eyebrow.purple { color: #d8b4fe; }
+  .eyebrow.purple::before { background: var(--purple); }
+  h1, h2, h3, .display {
+    font-family: var(--display);
+    font-weight: 900; letter-spacing: -.7px; line-height: 1;
+  }
+  h1 { font-size: 27px; text-transform: uppercase; }
+  h2 { font-size: 20px; text-transform: uppercase; }
+  h3 { font-size: 15px; text-transform: uppercase; letter-spacing: -.2px; }
+  .sub { color: var(--muted); font-size: 11px; line-height: 1.5; }
+  .muted { color: var(--muted); }
+  .dim { color: var(--dim); }
+  .accent { color: var(--accent); }
+  .cyan { color: var(--cyan); }
+  .green { color: var(--green); }
+  .red { color: var(--red); }
+  .purple { color: var(--purple); }
+  .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-variant-numeric: tabular-nums; }
+  .card {
+    background: linear-gradient(155deg, rgba(27,36,52,.96), rgba(15,21,31,.98));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: inset 0 1px rgba(255,255,255,.035), 0 10px 26px rgba(0,0,0,.16);
+  }
+  .panel {
+    background: linear-gradient(150deg, rgba(24,32,46,.95), rgba(12,17,26,.98));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: inset 0 1px rgba(255,255,255,.035);
+  }
+  .panel + .panel { margin-top: 10px; }
+  .hr { height: 1px; background: var(--border-soft); margin: 12px 0; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 7px; border-radius: 5px;
+    background: rgba(148,163,184,.1); border: 1px solid rgba(148,163,184,.14);
+    font-size: 8px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: var(--muted);
+  }
+  .tag .icon { width: 9px; height: 9px; }
+  .btn .icon { width: 12px; height: 12px; }
+  .unlock-banner .icon { width: 11px; height: 11px; }
+  .tag.amber { background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.28); color: #fcd34d; }
+  .tag.green { background: rgba(34,197,94,.12); border-color: rgba(34,197,94,.25); color: #86efac; }
+  .tag.cyan { background: rgba(56,189,248,.12); border-color: rgba(56,189,248,.25); color: #7dd3fc; }
+  .tag.red { background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.25); color: #fca5a5; }
+  .tag.purple { background: rgba(168,85,247,.14); border-color: rgba(168,85,247,.3); color: #d8b4fe; }
+  .btn {
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, #253146, #17202e);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 10px 13px;
+    font-size: 10px; font-weight: 900; letter-spacing: .8px; text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    box-shadow: inset 0 1px rgba(255,255,255,.06), 0 3px 8px rgba(0,0,0,.2);
+    transition: transform .12s, filter .18s, background .18s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn:hover { filter: brightness(1.12); }
+  .btn.primary {
+    background: linear-gradient(110deg, #f59e0b, #fbbf24 62%, #fcd34d);
+    border-color: #fbbf24; color: #1a1204;
+    box-shadow: 0 6px 22px rgba(245,158,11,.25), inset 0 1px rgba(255,255,255,.35);
+  }
+  .btn.ghost { background: rgba(255,255,255,.025); border-color: var(--border); }
+  .btn.danger { background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.3); color: #fca5a5; }
+  .btn.wide { width: 100%; }
+  .btn.sm { padding: 7px 10px; font-size: 9px; border-radius: 9px; }
+  .btn.lg { padding: 14px 16px; font-size: 12px; border-radius: 13px; }
+  .btn:disabled { opacity: .38; filter: grayscale(.6); }
+  .icon-btn {
+    width: 34px; height: 34px; padding: 0; border-radius: 10px;
+    background: rgba(255,255,255,.035); border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .rarity {
+    font-size: 8px; font-weight: 950; letter-spacing: 1.3px; text-transform: uppercase;
+    padding: 3px 7px; border-radius: 4px; display: inline-flex; align-items: center;
+  }
+  .rarity.COMMON { color: #cbd5e1; background: rgba(148,163,184,.14); border: 1px solid rgba(148,163,184,.2); }
+  .rarity.UNCOMMON { color: #86efac; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.24); }
+  .rarity.RARE { color: #7dd3fc; background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.26); }
+  .rarity.EPIC { color: #d8b4fe; background: rgba(168,85,247,.14); border: 1px solid rgba(168,85,247,.28); }
+  .rarity.LEGENDARY { color: #fcd34d; background: rgba(245,158,11,.14); border: 1px solid rgba(245,158,11,.3); }
+  .bar-track {
+    height: 7px; background: #0a0f17; border-radius: 99px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.04);
+  }
+  .bar-fill {
+    height: 100%; border-radius: inherit;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    box-shadow: 0 0 10px rgba(245,158,11,.35);
+    transition: width .4s cubic-bezier(.2,.8,.2,1);
+  }
+  .stat-row { display: grid; grid-template-columns: 62px 1fr 34px; align-items: center; gap: 7px; margin-top: 8px; }
+  .stat-label { font-size: 8px; letter-spacing: 1px; font-weight: 900; color: var(--muted); text-transform: uppercase; }
+  .stat-val { font-size: 9px; color: var(--muted); text-align: right; font-weight: 800; }
+  .stat-row .bar-fill { background: linear-gradient(90deg, #38bdf8, #22d3ee); box-shadow: 0 0 9px rgba(56,189,248,.25); }
+  .stat-row:nth-child(1) .bar-fill { background: linear-gradient(90deg, #f59e0b, #fcd34d); box-shadow: 0 0 9px rgba(245,158,11,.25); }
+  .stat-row:nth-child(2) .bar-fill { background: linear-gradient(90deg, #22c55e, #86efac); box-shadow: 0 0 9px rgba(34,197,94,.22); }
+  .stat-row:nth-child(3) .bar-fill { background: linear-gradient(90deg, #38bdf8, #22d3ee); box-shadow: 0 0 9px rgba(56,189,248,.25); }
+  .seg {
+    display: grid; grid-template-columns: 1fr 1fr; padding: 3px; gap: 3px;
+    background: #0a0f17; border: 1px solid var(--border); border-radius: 11px;
+  }
+  .seg button {
+    border: none; background: transparent; border-radius: 8px;
+    padding: 8px 6px; color: var(--dim); font-size: 9px; font-weight: 900;
+    letter-spacing: .7px; text-transform: uppercase; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .seg button.active { background: linear-gradient(180deg, #2a3549, #1a2433); color: var(--accent); box-shadow: inset 0 1px rgba(255,255,255,.07); }
+  .seg button .icon { width: 13px; height: 13px; }
+  .notice {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 9px 10px; border-radius: 10px;
+    background: rgba(56,189,248,.06); border: 1px solid rgba(56,189,248,.16);
+    font-size: 9px; line-height: 1.45; color: #a5c6d8;
+  }
+  .notice .icon { color: var(--cyan); width: 14px; height: 14px; margin-top: 1px; }
+  .notice.amber { background: rgba(245,158,11,.06); border-color: rgba(245,158,11,.16); color: #d8c29b; }
+  .notice.amber .icon { color: var(--accent); }
+  .toast-root {
+    position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%);
+    width: min(430px, calc(100% - 28px)); z-index: 150;
+    display: flex; flex-direction: column; gap: 7px; pointer-events: none;
+  }
+  .toast {
+    background: linear-gradient(120deg, rgba(31,41,58,.98), rgba(17,23,34,.98));
+    border: 1px solid rgba(245,158,11,.3);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px; padding: 9px 12px;
+    font-size: 10px; font-weight: 700; color: var(--text);
+    box-shadow: 0 10px 28px rgba(0,0,0,.5);
+    animation: toastIn .25s ease both;
+  }
+  .toast .sub { font-size: 9px; margin-top: 2px; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+  .hidden { display: none !important; }
+  .fade-out { animation: fadeOut .25s ease forwards !important; }
+  @keyframes fadeOut { to { opacity: 0; transform: translateY(6px); } }
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
+  @keyframes pulseGlow { 0%,100% { opacity: .4; transform: scale(.96); } 50% { opacity: .9; transform: scale(1.04); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- Battle ---------- */
+  .track-hero {
+    position: relative; overflow: hidden; border-radius: 20px;
+    border: 1px solid #314158;
+    min-height: 238px;
+    background:
+      radial-gradient(circle at 78% 22%, rgba(56,189,248,.15), transparent 30%),
+      radial-gradient(circle at 22% 76%, rgba(245,158,11,.15), transparent 34%),
+      linear-gradient(150deg, #0d1820, #080d14 62%, #11131b);
+    box-shadow: 0 18px 40px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.04);
+  }
+  .track-hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 45%, rgba(255,255,255,.035) 46%, transparent 47%);
+  }
+  .track-hero .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .track-hero .hero-top {
+    position: absolute; top: 12px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: flex-start; z-index: 2;
+  }
+  .hero-world { display: flex; flex-direction: column; gap: 4px; }
+  .hero-world .eyebrow { margin-bottom: 1px; }
+  .hero-world strong { font-family: var(--display); font-size: 22px; text-transform: uppercase; letter-spacing: -.7px; text-shadow: 0 2px 16px #000; }
+  .live-dot {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 8px; font-weight: 900; letter-spacing: 1.1px; color: #fca5a5;
+    background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.25);
+    border-radius: 99px; padding: 4px 7px;
+  }
+  .live-dot::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red); animation: pulseGlow 1.2s infinite; }
+  .hero-car {
+    position: absolute; right: 8px; bottom: -5px; width: 124px; height: 214px;
+    filter: drop-shadow(0 18px 24px rgba(0,0,0,.6));
+    transform: rotate(-10deg); z-index: 2; pointer-events: none;
+    animation: float 5s ease-in-out infinite;
+  }
+  .hero-car svg { width: 100%; height: 100%; }
+  .hero-bottom {
+    position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 3;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
+  }
+  .hero-facts { display: flex; flex-wrap: wrap; gap: 5px; max-width: 230px; }
+  .fact {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 8px; font-weight: 900; letter-spacing: .5px;
+    background: rgba(7,11,17,.74); border: 1px solid rgba(148,163,184,.18);
+    padding: 4px 6px; border-radius: 5px; color: #cbd5e1; backdrop-filter: blur(6px);
+  }
+  .fact .icon { width: 10px; height: 10px; color: var(--accent); }
+  .hero-boss {
+    text-align: right; font-size: 8px; line-height: 1.35; color: var(--muted);
+    background: rgba(7,11,17,.72); border: 1px solid rgba(148,163,184,.18);
+    padding: 5px 7px; border-radius: 7px; backdrop-filter: blur(6px);
+  }
+  .hero-boss b { display: block; font-size: 9px; color: var(--text); letter-spacing: .5px; text-transform: uppercase; }
+  .race-setup { margin-top: 10px; display: grid; gap: 10px; }
+  .setup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .setup-title { font-size: 9px; font-weight: 900; letter-spacing: 1.6px; color: var(--muted); text-transform: uppercase; }
+  .mode-note { font-size: 8px; color: var(--dim); letter-spacing: .3px; }
+  .deck-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .deck-card {
+    position: relative; border: 1px solid var(--border); border-radius: 10px;
+    background: linear-gradient(155deg, rgba(35,46,64,.8), rgba(12,17,25,.9));
+    padding: 8px 7px; min-height: 58px;
+    display: flex; flex-direction: column; gap: 4px; overflow: hidden;
+  }
+  .deck-card::after {
+    content: ""; position: absolute; width: 34px; height: 34px; right: -11px; top: -10px;
+    border-radius: 50%; background: var(--card-color, #38bdf8); opacity: .16; filter: blur(9px);
+  }
+  .deck-card .card-icon { color: var(--card-color, var(--cyan)); width: 17px; height: 17px; }
+  .deck-card .card-name { font-size: 8px; font-weight: 900; letter-spacing: .3px; text-transform: uppercase; line-height: 1.15; }
+  .deck-card .card-type { font-size: 7px; color: var(--dim); letter-spacing: .5px; text-transform: uppercase; }
+  .deck-card.empty { align-items: center; justify-content: center; color: var(--dim); border-style: dashed; font-size: 8px; }
+  .start-run {
+    width: 100%; border: none; border-radius: 14px; cursor: pointer;
+    background: linear-gradient(100deg, #f59e0b, #fbbf24 55%, #fde68a);
+    color: #1a1204; padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 10px 30px rgba(245,158,11,.2), inset 0 1px rgba(255,255,255,.4);
+    transition: transform .14s, filter .18s;
+    position: relative; overflow: hidden;
+  }
+  .start-run::after {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(115deg, transparent 0 12px, rgba(255,255,255,.15) 12px 14px);
+    opacity: .25; pointer-events: none;
+  }
+  .start-run:active { transform: scale(.985); }
+  .start-run:hover { filter: brightness(1.04); }
+  .start-run .start-left { text-align: left; position: relative; z-index: 1; }
+  .start-run .start-kicker { font-size: 8px; letter-spacing: 1.4px; font-weight: 950; opacity: .66; display: block; }
+  .start-run .start-title { font-family: var(--display); font-size: 19px; letter-spacing: -.5px; text-transform: uppercase; display: block; }
+  .start-run .start-arrow {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: #14100a; color: #fbbf24; display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0; position: relative; z-index: 1;
+  }
+  .career-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
+  .career-stat {
+    background: rgba(17,23,34,.8); border: 1px solid var(--border-soft);
+    border-radius: 11px; padding: 9px 8px; text-align: center;
+  }
+  .career-stat b { display: block; font-family: var(--display); font-size: 16px; color: var(--text); letter-spacing: -.3px; }
+  .career-stat span { display: block; margin-top: 2px; font-size: 7px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); font-weight: 900; }
+
+  /* ---------- Shop ---------- */
+  .shop-crate {
+    position: relative; overflow: hidden; border-radius: 18px;
+    border: 1px solid rgba(56,189,248,.25);
+    background:
+      radial-gradient(circle at 84% 40%, rgba(56,189,248,.2), transparent 36%),
+      radial-gradient(circle at 18% 90%, rgba(168,85,247,.16), transparent 38%),
+      linear-gradient(135deg, #0d1a24, #0c101b 58%, #171126);
+    padding: 14px; min-height: 136px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .shop-crate::before {
+    content: "SUPPLY DROP"; position: absolute; right: -10px; top: 44px;
+    transform: rotate(90deg); font-size: 7px; letter-spacing: 3px; color: rgba(125,211,252,.35); font-weight: 900;
+  }
+  .crate-copy { position: relative; z-index: 2; max-width: 230px; }
+  .crate-copy h3 { font-size: 20px; margin: 4px 0 5px; }
+  .crate-copy p { font-size: 9px; line-height: 1.45; color: var(--muted); margin-bottom: 9px; }
+  .crate-art { width: 100px; height: 100px; flex-shrink: 0; position: relative; z-index: 2; }
+  .crate-art svg { width: 100%; height: 100%; filter: drop-shadow(0 10px 18px rgba(56,189,248,.2)); }
+  .crate-glow { position: absolute; width: 90px; height: 90px; right: 14px; top: 22px; border-radius: 50%; background: rgba(56,189,248,.25); filter: blur(24px); animation: pulseGlow 2.4s infinite; }
+  .shop-title { display: flex; align-items: center; justify-content: space-between; margin: 15px 2px 8px; }
+  .shop-title h2 { font-size: 17px; }
+  .shop-title span { font-size: 8px; color: var(--dim); font-weight: 900; letter-spacing: 1px; }
+  .car-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .car-tile {
+    position: relative; overflow: hidden; border-radius: 15px;
+    border: 1px solid var(--border);
+    background: linear-gradient(160deg, #17202e, #0d131d);
+    padding: 9px; display: flex; flex-direction: column; min-height: 218px;
+  }
+  .car-tile::before {
+    content: ""; position: absolute; width: 90px; height: 90px; left: 50%; top: 32px;
+    transform: translateX(-50%); border-radius: 50%; background: var(--car-glow, #38bdf8); filter: blur(32px); opacity: .17;
+  }
+  .car-tile .tile-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; position: relative; z-index: 1; }
+  .car-tile .car-mini { width: 70px; height: 118px; margin: 3px auto 2px; position: relative; z-index: 1; filter: drop-shadow(0 9px 12px rgba(0,0,0,.42)); }
+  .car-tile .car-mini svg { width: 100%; height: 100%; }
+  .car-tile .tile-name { font-family: var(--display); font-size: 12px; line-height: 1.05; text-transform: uppercase; letter-spacing: -.2px; position: relative; z-index: 1; }
+  .car-tile .tile-sub { font-size: 7px; color: var(--dim); letter-spacing: .9px; margin-top: 2px; text-transform: uppercase; font-weight: 900; }
+  .car-tile .tile-bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 5px; position: relative; z-index: 1; }
+  .car-tile .price { display: flex; align-items: center; gap: 3px; color: #fde68a; font-size: 10px; font-weight: 900; }
+  .car-tile .price .icon { width: 11px; height: 11px; }
+  .car-tile .buy-btn { padding: 6px 8px; border-radius: 7px; font-size: 8px; }
+  .battery-pack {
+    margin-top: 10px; display: flex; align-items: center; gap: 10px;
+    border: 1px solid rgba(56,189,248,.18); border-radius: 15px;
+    background: linear-gradient(120deg, rgba(56,189,248,.09), rgba(13,19,29,.9));
+    padding: 11px;
+  }
+  .battery-pack .big-icon {
+    width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(56,189,248,.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,.25);
+  }
+  .battery-pack .big-icon .icon { width: 23px; height: 23px; }
+  .battery-pack .pack-copy { flex: 1; }
+  .battery-pack b { font-size: 11px; display: block; }
+  .battery-pack span { font-size: 8px; color: var(--muted); display: block; margin-top: 2px; }
+
+  /* ---------- Garage ---------- */
+  .garage-stage {
+    position: relative; height: 265px; border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(ellipse at 50% 48%, rgba(245,158,11,.14), transparent 30%),
+      radial-gradient(ellipse at 50% 60%, rgba(56,189,248,.08), transparent 48%),
+      linear-gradient(180deg, #111923, #080c12);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .garage-stage::before {
+    content: ""; position: absolute; width: 230px; height: 230px; left: 50%; top: 47%;
+    transform: translate(-50%,-50%); border-radius: 50%;
+    border: 1px solid rgba(245,158,11,.16);
+    box-shadow: 0 0 0 22px rgba(245,158,11,.035), 0 0 0 52px rgba(56,189,248,.02);
+  }
+  .garage-stage::after {
+    content: ""; position: absolute; width: 160px; height: 28px; left: 50%; bottom: 31px;
+    transform: translateX(-50%); background: rgba(0,0,0,.55); filter: blur(13px); border-radius: 50%;
+  }
+  .garage-car { width: 128px; height: 230px; position: relative; z-index: 2; filter: drop-shadow(0 20px 20px rgba(0,0,0,.5)); animation: float 5s ease-in-out infinite; }
+  .garage-car svg { width: 100%; height: 100%; }
+  .garage-stage .stage-top {
+    position: absolute; left: 12px; right: 12px; top: 11px; z-index: 3;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+  }
+  .garage-stage .stage-name { font-family: var(--display); font-size: 19px; text-transform: uppercase; letter-spacing: -.5px; margin-top: 2px; }
+  .stage-power { text-align: right; }
+  .stage-power b { display: block; font-family: var(--display); font-size: 22px; color: var(--accent); line-height: 1; }
+  .stage-power span { font-size: 7px; color: var(--dim); letter-spacing: 1px; font-weight: 900; }
+  .garage-stage .stage-bottom {
+    position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 3;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .car-selector { display: flex; gap: 7px; overflow-x: auto; padding: 8px 1px 5px; scrollbar-width: none; }
+  .car-selector::-webkit-scrollbar { display: none; }
+  .car-chip {
+    width: 58px; min-width: 58px; height: 77px; border-radius: 10px;
+    border: 1px solid var(--border); background: linear-gradient(160deg, #1b2433, #0c121b);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    cursor: pointer; position: relative; overflow: hidden;
+  }
+  .car-chip.active { border-color: var(--accent); background: linear-gradient(160deg, rgba(245,158,11,.16), #111822); box-shadow: 0 0 0 1px rgba(245,158,11,.15); }
+  .car-chip svg { width: 30px; height: 51px; }
+  .car-chip span { font-size: 6px; letter-spacing: .3px; font-weight: 900; color: var(--muted); text-transform: uppercase; max-width: 54px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .car-chip.active span { color: var(--accent); }
+  .garage-tabs { display: flex; gap: 6px; margin: 9px 0; }
+  .garage-tabs button {
+    flex: 1; padding: 8px 4px; border-radius: 8px; border: 1px solid var(--border);
+    background: rgba(255,255,255,.025); color: var(--dim); font-size: 8px; font-weight: 900;
+    letter-spacing: .8px; text-transform: uppercase; cursor: pointer;
+  }
+  .garage-tabs button.active { color: var(--accent); border-color: rgba(245,158,11,.35); background: rgba(245,158,11,.08); }
+  .finish-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .finish-row::-webkit-scrollbar { display: none; }
+  .finish-swatch {
+    width: 54px; min-width: 54px; border-radius: 9px; border: 1px solid var(--border);
+    background: #0b111a; padding: 5px; cursor: pointer; position: relative;
+    display: flex; flex-direction: column; gap: 4px; align-items: center;
+  }
+  .finish-swatch.active { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(245,158,11,.2); }
+  .finish-swatch.locked { opacity: .52; }
+  .swatch { width: 100%; height: 23px; border-radius: 5px; border: 1px solid rgba(255,255,255,.12); }
+  .finish-swatch span { font-size: 6px; color: var(--muted); font-weight: 900; letter-spacing: .4px; text-transform: uppercase; }
+  .finish-swatch .lock { position: absolute; right: 3px; top: 3px; font-size: 8px; }
+  .garage-stat-panel { margin-top: 9px; }
+  .deck-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+  .deck-slot {
+    min-height: 64px; border: 1px solid var(--border); border-radius: 9px;
+    background: #0b111a; padding: 7px 5px; display: flex; flex-direction: column; gap: 3px; align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .deck-slot .card-icon { width: 17px; height: 17px; color: var(--card-color, var(--cyan)); }
+  .deck-slot b { font-size: 7px; letter-spacing: .3px; text-transform: uppercase; }
+  .deck-slot span { font-size: 6px; color: var(--dim); text-transform: uppercase; letter-spacing: .4px; }
+  .fuse-row { display: flex; align-items: center; gap: 9px; margin-top: 10px; padding: 10px; border: 1px dashed rgba(168,85,247,.25); border-radius: 12px; background: rgba(168,85,247,.05); }
+  .fuse-icon { width: 38px; height: 38px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: rgba(168,85,247,.12); color: #d8b4fe; }
+  .fuse-icon .icon { width: 21px; height: 21px; }
+  .fuse-row .fuse-copy { flex: 1; }
+  .fuse-row b { font-size: 10px; display: block; }
+  .fuse-row span { display: block; font-size: 8px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
+  /* ---------- Events ---------- */
+  .campaign-progress {
+    display: flex; align-items: center; gap: 7px; margin-bottom: 10px;
+    padding: 9px 10px; border-radius: 11px; border: 1px solid var(--border);
+    background: rgba(17,23,34,.8);
+  }
+  .campaign-progress .nodes { display: flex; gap: 4px; flex: 1; }
+  .campaign-progress .node { height: 4px; flex: 1; border-radius: 99px; background: #263247; }
+  .campaign-progress .node.done { background: var(--accent); box-shadow: 0 0 8px rgba(245,158,11,.45); }
+  .campaign-progress .node.current { background: #64748b; }
+  .campaign-progress span { font-size: 8px; font-weight: 900; letter-spacing: .8px; color: var(--muted); }
+  .world-card {
+    position: relative; overflow: hidden; border-radius: 17px; border: 1px solid var(--border);
+    background: linear-gradient(145deg, #17202e, #0b1019); margin-bottom: 9px;
+    min-height: 152px; padding: 12px;
+  }
+  .world-card::before {
+    content: ""; position: absolute; right: -36px; top: -40px; width: 160px; height: 160px; border-radius: 50%;
+    background: var(--world-color, #f59e0b); opacity: .08; filter: blur(22px);
+  }
+  .world-card.locked { filter: saturate(.25); opacity: .7; }
+  .world-card.cleared { border-color: rgba(34,197,94,.22); }
+  .world-card .world-map { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; pointer-events: none; }
+  .world-card .world-content { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 8px; }
+  .world-info { max-width: 66%; }
+  .world-num { font-size: 8px; font-weight: 900; letter-spacing: 1.8px; color: var(--world-color, var(--accent)); text-transform: uppercase; }
+  .world-name { font-family: var(--display); font-size: 18px; text-transform: uppercase; letter-spacing: -.5px; margin: 3px 0 4px; }
+  .world-desc { font-size: 8px; line-height: 1.4; color: var(--muted); min-height: 22px; }
+  .world-status { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .world-boss { width: 72px; min-width: 72px; height: 116px; position: relative; }
+  .world-boss svg { width: 100%; height: 100%; filter: drop-shadow(0 8px 12px rgba(0,0,0,.4)); }
+  .world-actions { position: relative; z-index: 2; display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .world-actions .btn { flex: 1; min-width: 90px; }
+  .secret-card {
+    position: relative; overflow: hidden; margin-top: 12px; border-radius: 17px;
+    border: 1px solid rgba(168,85,247,.32);
+    background:
+      radial-gradient(circle at 80% 20%, rgba(56,189,248,.16), transparent 30%),
+      radial-gradient(circle at 15% 85%, rgba(168,85,247,.24), transparent 36%),
+      linear-gradient(135deg, #120e24, #0b0d18 58%, #16102b);
+    padding: 13px;
+  }
+  .secret-card.locked { opacity: .68; border-color: rgba(148,163,184,.18); }
+  .secret-card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .4;
+    background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(168,85,247,.04) 3px 4px);
+  }
+  .secret-card .secret-glitch {
+    position: absolute; right: 14px; top: 16px; font-family: var(--display); font-size: 35px;
+    color: rgba(168,85,247,.16); letter-spacing: 2px; transform: rotate(-7deg); pointer-events: none;
+  }
+  .secret-card h3 { font-size: 19px; margin: 3px 0 4px; }
+  .secret-card p { font-size: 8px; color: var(--muted); line-height: 1.45; max-width: 290px; }
+  .secret-nodes { display: flex; gap: 5px; margin: 9px 0; }
+  .secret-node {
+    flex: 1; height: 24px; border-radius: 6px; border: 1px solid rgba(168,85,247,.22);
+    display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 900;
+    color: var(--dim); background: rgba(168,85,247,.05);
+  }
+  .secret-node.done { background: rgba(34,197,94,.14); border-color: rgba(34,197,94,.32); color: #86efac; }
+  .secret-node.current { background: rgba(168,85,247,.18); border-color: rgba(168,85,247,.45); color: #e9d5ff; box-shadow: 0 0 14px rgba(168,85,247,.16); }
+  .secret-bottom { display: flex; gap: 7px; align-items: center; margin-top: 4px; }
+  .secret-bottom .btn { flex: 1; }
+  .cosmic-orb {
+    width: 58px; height: 58px; border-radius: 50%; margin-left: auto; position: relative;
+    background: radial-gradient(circle at 35% 30%, #e0f2fe, #67e8f9 10%, #7c3aed 42%, #170d2d 74%);
+    box-shadow: 0 0 25px rgba(168,85,247,.5), inset -8px -10px 20px rgba(0,0,0,.5);
+    animation: float 5s ease-in-out infinite;
+  }
+  .cosmic-orb::before { content: ""; position: absolute; width: 74px; height: 17px; left: -8px; top: 24px; border-radius: 50%; border: 1px solid rgba(103,232,249,.55); transform: rotate(-20deg); }
+
+  /* ---------- Modal ---------- */
+  .modal-root { position: relative; z-index: 120; }
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 120; background: rgba(2,4,8,.8);
+    display: flex; align-items: flex-end; justify-content: center;
+    padding: 10px; backdrop-filter: blur(5px);
+    animation: backdropIn .2s ease both;
+  }
+  @keyframes backdropIn { from { opacity: 0; } }
+  .modal {
+    width: 100%; max-width: 456px; max-height: 91dvh; overflow-y: auto;
+    border-radius: 22px; border: 1px solid #344257;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(245,158,11,.06), transparent 32%),
+      linear-gradient(165deg, #192230, #0c111a 64%);
+    box-shadow: 0 24px 80px rgba(0,0,0,.7), inset 0 1px rgba(255,255,255,.06);
+    animation: modalUp .28s cubic-bezier(.2,.8,.2,1) both;
+    padding-bottom: env(safe-area-inset-bottom);
+    position: relative;
+  }
+  @keyframes modalUp { from { opacity: 0; transform: translateY(26px) scale(.985); } }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 15px 0; }
+  .modal-head h2 { font-size: 19px; }
+  .modal-body { padding: 12px 15px 15px; }
+  .modal-close {
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
+    background: rgba(255,255,255,.04); color: var(--muted); cursor: pointer; font-size: 16px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .modal-car-stage {
+    height: 175px; border-radius: 14px; position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 55%, rgba(245,158,11,.12), transparent 42%), #0b1018;
+    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+  }
+  .modal-car-stage::before {
+    content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%;
+    border: 1px solid rgba(245,158,11,.13); box-shadow: 0 0 0 20px rgba(56,189,248,.025);
+  }
+  .modal-car-stage .car-big { width: 86px; height: 154px; z-index: 1; filter: drop-shadow(0 12px 14px rgba(0,0,0,.5)); }
+  .modal-car-stage .car-big svg { width: 100%; height: 100%; }
+  .modal-actions { display: flex; gap: 7px; margin-top: 12px; }
+  .modal-actions .btn { flex: 1; }
+  .confirm-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-soft); font-size: 10px; }
+  .confirm-row:last-child { border-bottom: none; }
+  .confirm-row span { color: var(--muted); }
+  .confirm-row b { font-weight: 900; }
+  .cost-line { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 17px; font-weight: 950; color: #7dd3fc; padding: 8px 0; }
+  .cost-line .icon { width: 19px; height: 19px; }
+  .cost-line.no { color: var(--red); }
+
+  /* Crate reveal */
+  .crate-stage { min-height: 292px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+  .crate-box { width: 150px; height: 150px; position: relative; z-index: 2; transition: transform .5s, opacity .3s; }
+  .crate-box svg { width: 100%; height: 100%; filter: drop-shadow(0 15px 24px rgba(56,189,248,.25)); }
+  .crate-stage.opening .crate-box { animation: crateShake .5s ease-in-out infinite; }
+  .crate-stage.revealed .crate-box { opacity: 0; transform: scale(.55) translateY(30px); pointer-events: none; position: absolute; }
+  @keyframes crateShake { 0%,100% { transform: rotate(-3deg) translateY(0); } 25% { transform: rotate(3deg) translateY(-4px); } 50% { transform: rotate(-2deg) translateY(2px); } 75% { transform: rotate(2deg) translateY(-2px); } }
+  .crate-rings { position: absolute; width: 180px; height: 180px; border-radius: 50%; border: 1px solid rgba(56,189,248,.2); animation: spin 9s linear infinite; }
+  .crate-rings::before, .crate-rings::after { content: ""; position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #7dd3fc; box-shadow: 0 0 12px #38bdf8; }
+  .crate-rings::before { top: -3px; left: 50%; }
+  .crate-rings::after { bottom: 10px; left: 14px; background: #d8b4fe; box-shadow: 0 0 12px #a855f7; }
+  .crate-hint { font-size: 9px; letter-spacing: 1.8px; color: var(--muted); text-transform: uppercase; font-weight: 900; margin-top: 10px; }
+  .blueprint-wrap { width: 100%; display: none; align-items: center; flex-direction: column; position: relative; z-index: 3; }
+  .crate-stage.revealed .blueprint-wrap { display: flex; animation: revealCard .55s cubic-bezier(.2,.9,.2,1) both; }
+  @keyframes revealCard { from { opacity: 0; transform: perspective(700px) rotateY(75deg) scale(.75); } to { opacity: 1; transform: perspective(700px) rotateY(0) scale(1); } }
+  .blueprint-card {
+    width: 210px; border-radius: 13px; padding: 10px; position: relative; overflow: hidden;
+    background:
+      linear-gradient(rgba(56,189,248,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,.06) 1px, transparent 1px),
+      linear-gradient(145deg, #0c2130, #0a111c 60%, #11182b);
+    background-size: 12px 12px, 12px 12px, 100% 100%;
+    border: 1px solid rgba(56,189,248,.45);
+    box-shadow: 0 0 32px rgba(56,189,248,.16);
+  }
+  .blueprint-card::before {
+    content: "BLUEPRINT"; position: absolute; right: 8px; top: 8px; font-size: 6px; font-weight: 900;
+    letter-spacing: 1.5px; color: rgba(125,211,252,.6); border: 1px solid rgba(125,211,252,.3); padding: 2px 4px;
+  }
+  .blueprint-card .bp-car { width: 80px; height: 140px; margin: 2px auto 0; filter: drop-shadow(0 8px 14px rgba(0,0,0,.4)); }
+  .blueprint-card .bp-car svg { width: 100%; height: 100%; }
+  .blueprint-card .bp-name { font-family: var(--display); text-align: center; font-size: 14px; text-transform: uppercase; margin-top: -2px; }
+  .blueprint-card .bp-meta { text-align: center; margin-top: 3px; }
+  .blueprint-card .bp-status { margin-top: 7px; text-align: center; font-size: 8px; font-weight: 900; letter-spacing: 1px; color: #86efac; text-transform: uppercase; border-top: 1px dashed rgba(125,211,252,.2); padding-top: 6px; }
+  .crate-result-copy { text-align: center; margin-top: 9px; }
+  .crate-result-copy b { display: block; font-family: var(--display); font-size: 16px; text-transform: uppercase; letter-spacing: -.2px; }
+  .crate-result-copy span { display: block; font-size: 9px; color: var(--muted); margin-top: 2px; }
+  .crate-rays { position: absolute; width: 230px; height: 230px; border-radius: 50%; background: conic-gradient(from 0deg, transparent, rgba(56,189,248,.18), transparent 30%, rgba(168,85,247,.14), transparent 65%); animation: spin 7s linear infinite; filter: blur(2px); }
+
+  /* Deck picker */
+  .deck-picker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+  .deck-pick {
+    border: 1px solid var(--border); border-radius: 10px; padding: 9px;
+    background: #0c121c; cursor: pointer; position: relative; text-align: left;
+    display: flex; gap: 8px; align-items: center;
+  }
+  .deck-pick.selected { border-color: var(--card-color, var(--cyan)); background: color-mix(in srgb, var(--card-color, #38bdf8) 9%, #0c121c); box-shadow: inset 0 0 16px rgba(56,189,248,.06); }
+  .deck-pick .pick-icon { width: 29px; height: 29px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: rgba(56,189,248,.09); color: var(--card-color, var(--cyan)); flex-shrink: 0; }
+  .deck-pick .pick-icon .icon { width: 17px; height: 17px; }
+  .deck-pick b { display: block; font-size: 9px; letter-spacing: .2px; text-transform: uppercase; }
+  .deck-pick span { display: block; font-size: 7px; color: var(--dim); margin-top: 2px; }
+  .deck-pick .check { position: absolute; right: 7px; top: 6px; color: var(--card-color, var(--cyan)); font-size: 10px; font-weight: 900; }
+  .deck-count { font-size: 8px; color: var(--muted); font-weight: 900; letter-spacing: .8px; }
+
+  /* Fuse */
+  .fuse-stage { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 8px 0; }
+  .fuse-unit { width: 92px; height: 124px; border: 1px solid var(--border); border-radius: 11px; background: #0b111a; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .fuse-unit svg { width: 47px; height: 84px; }
+  .fuse-unit .unit-label { position: absolute; bottom: 3px; left: 0; right: 0; text-align: center; font-size: 6px; font-weight: 900; letter-spacing: .4px; color: var(--muted); text-transform: uppercase; }
+  .fuse-beam { font-family: var(--display); font-size: 24px; color: var(--purple); text-shadow: 0 0 16px rgba(168,85,247,.5); }
+  .donor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .donor-card { border: 1px solid var(--border); border-radius: 9px; padding: 6px; background: #0b111a; cursor: pointer; display: flex; align-items: center; gap: 7px; }
+  .donor-card.selected { border-color: var(--purple); background: rgba(168,85,247,.08); }
+  .donor-card svg { width: 25px; height: 43px; flex-shrink: 0; }
+  .donor-card b { display: block; font-size: 8px; text-transform: uppercase; }
+  .donor-card span { display: block; font-size: 6px; color: var(--dim); margin-top: 1px; }
+
+  /* Results */
+  .result-hero { text-align: center; padding: 5px 0 12px; position: relative; }
+  .result-place { font-family: var(--display); font-size: 66px; line-height: .9; letter-spacing: -5px; color: var(--accent); text-shadow: 0 0 30px rgba(245,158,11,.25); }
+  .result-place small { font-size: 18px; letter-spacing: 0; vertical-align: top; margin-left: 2px; color: var(--muted); }
+  .result-title { font-family: var(--display); font-size: 20px; text-transform: uppercase; margin-top: 7px; }
+  .result-sub { font-size: 9px; color: var(--muted); margin-top: 3px; }
+  .result-rewards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+  .reward { background: #0b111a; border: 1px solid var(--border); border-radius: 9px; padding: 8px 4px; text-align: center; }
+  .reward b { display: block; font-family: var(--display); font-size: 14px; }
+  .reward span { display: block; font-size: 6px; color: var(--dim); font-weight: 900; letter-spacing: .8px; text-transform: uppercase; margin-top: 2px; }
+  .unlock-banner { margin-top: 9px; padding: 9px; border-radius: 9px; border: 1px solid rgba(34,197,94,.25); background: rgba(34,197,94,.07); text-align: center; font-size: 9px; color: #86efac; font-weight: 800; }
+  .unlock-banner.amber { border-color: rgba(245,158,11,.25); background: rgba(245,158,11,.07); color: #fcd34d; }
+
+  /* ---------- Race ---------- */
+  .race-screen {
+    position: fixed; inset: 0; z-index: 80; width: 100%; max-width: 480px;
+    margin: 0 auto; background: #05080c; display: none;
+    flex-direction: column; height: 100dvh; overflow: hidden;
+    box-shadow: 0 0 80px rgba(0,0,0,.9);
+  }
+  .race-screen.active { display: flex; animation: raceIn .35s ease both; }
+  @keyframes raceIn { from { opacity: 0; transform: scale(1.03); } }
+  .race-top {
+    flex: none; min-height: 47px; padding: 8px 10px calc(8px + env(safe-area-inset-top)) 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(21,28,40,.98), rgba(8,12,18,.98));
+    position: relative; z-index: 3;
+  }
+  .race-exit {
+    width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+    background: rgba(255,255,255,.03); color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1;
+  }
+  .race-event { flex: 1; min-width: 0; }
+  .race-event b { display: block; font-family: var(--display); font-size: 11px; letter-spacing: -.1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .race-event span { display: block; font-size: 7px; letter-spacing: 1.2px; color: var(--muted); font-weight: 900; text-transform: uppercase; margin-top: 1px; }
+  .race-lap { text-align: right; }
+  .race-lap b { display: block; font-family: var(--display); font-size: 15px; line-height: 1; }
+  .race-lap span { display: block; font-size: 7px; color: var(--muted); font-weight: 900; letter-spacing: 1px; }
+  .race-lap .pos { color: var(--accent); }
+  .race-canvas-wrap {
+    flex: 1; min-height: 170px; position: relative; overflow: hidden;
+    background: #05080c; display: flex; align-items: center; justify-content: center;
+  }
+  #raceCanvas { width: 100%; height: 100%; display: block; object-fit: contain; touch-action: none; }
+  .canvas-hud {
+    position: absolute; left: 9px; top: 8px; display: flex; flex-direction: column; gap: 4px;
+    pointer-events: none; z-index: 2;
+  }
+  .canvas-badge {
+    font-size: 7px; font-weight: 900; letter-spacing: 1.2px; color: var(--muted);
+    background: rgba(5,8,12,.66); border: 1px solid rgba(148,163,184,.16);
+    border-radius: 4px; padding: 3px 5px; backdrop-filter: blur(4px); display: inline-flex; align-items: center; gap: 4px; width: max-content;
+  }
+  .canvas-badge.live { color: #fca5a5; }
+  .canvas-badge.live::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--red); box-shadow: 0 0 6px var(--red); }
+  .canvas-badge.auto { color: #86efac; }
+  .race-bottom {
+    flex: none; background: linear-gradient(180deg, #0a0f17, #060a10);
+    border-top: 1px solid var(--border); padding: 7px 9px calc(7px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 6px; position: relative; z-index: 3;
+  }
+  .dash-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+  .hp-wrap { min-width: 0; }
+  .hp-label { display: flex; justify-content: space-between; align-items: center; font-size: 7px; letter-spacing: .9px; font-weight: 900; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; }
+  .hp-label b { color: var(--text); font-size: 8px; }
+  .hp-track { height: 8px; background: #120b0d; border-radius: 99px; border: 1px solid rgba(239,68,68,.2); overflow: hidden; position: relative; }
+  .hp-fill { height: 100%; background: linear-gradient(90deg, #dc2626, #ef4444 55%, #f87171); border-radius: inherit; transition: width .2s; box-shadow: 0 0 8px rgba(239,68,68,.3); }
+  .speed-box { text-align: right; min-width: 66px; }
+  .speed-box b { font-family: var(--display); font-size: 22px; letter-spacing: -1px; line-height: .9; }
+  .speed-box span { font-size: 7px; color: var(--dim); font-weight: 900; letter-spacing: 1px; }
+  .boost-line { display: flex; align-items: center; gap: 5px; margin-top: 2px; justify-content: flex-end; }
+  .status-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--dim); }
+  .status-dot.on { background: var(--cyan); box-shadow: 0 0 7px var(--cyan); }
+  .status-dot.shield { background: #86efac; box-shadow: 0 0 7px #22c55e; }
+  .ultimate-row { display: flex; align-items: center; gap: 7px; }
+  .ult-meter { flex: 1; min-width: 0; }
+  .ult-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; font-size: 6px; font-weight: 900; letter-spacing: 1.1px; color: var(--dim); text-transform: uppercase; }
+  .ult-label b { color: var(--accent); }
+  .ult-track { height: 7px; background: #0a0e15; border: 1px solid rgba(245,158,11,.18); border-radius: 99px; overflow: hidden; position: relative; }
+  .ult-track::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.35); }
+  .ult-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #b45309, #f59e0b, #fde68a); border-radius: inherit; box-shadow: 0 0 12px rgba(245,158,11,.4); transition: width .25s; }
+  .ult-btn {
+    border: 1px solid rgba(245,158,11,.25); background: rgba(245,158,11,.06); color: var(--dim);
+    min-width: 80px; border-radius: 8px; padding: 6px 7px; cursor: not-allowed;
+    font-size: 7px; font-weight: 950; letter-spacing: .7px; text-transform: uppercase; text-align: center;
+    transition: all .25s; line-height: 1.2;
+  }
+  .ult-btn.ready {
+    color: #1a1204; cursor: pointer;
+    background: linear-gradient(100deg, #f59e0b, #fde68a);
+    border-color: #fbbf24; box-shadow: 0 0 18px rgba(245,158,11,.35);
+    animation: ultPulse 1s ease-in-out infinite;
+  }
+  @keyframes ultPulse { 50% { box-shadow: 0 0 28px rgba(245,158,11,.6); filter: brightness(1.1); } }
+  .race-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .race-card {
+    position: relative; border: 1px solid var(--border); border-radius: 9px;
+    background: linear-gradient(160deg, #1b2638, #0b111a); padding: 6px;
+    min-height: 50px; cursor: pointer; overflow: hidden; text-align: left;
+    display: flex; gap: 5px; align-items: center; transition: transform .12s, border-color .15s;
+  }
+  .race-card:active { transform: scale(.96); }
+  .race-card .rc-icon { width: 25px; height: 25px; border-radius: 7px; display: flex; align-items: center; justify-content: center; background: rgba(56,189,248,.09); color: var(--card-color, var(--cyan)); flex-shrink: 0; }
+  .race-card .rc-icon .icon { width: 14px; height: 14px; }
+  .race-card b { display: block; font-size: 7px; line-height: 1.1; letter-spacing: .1px; text-transform: uppercase; }
+  .race-card span { display: block; margin-top: 2px; font-size: 6px; color: var(--dim); letter-spacing: .3px; text-transform: uppercase; }
+  .race-card .key { position: absolute; right: 3px; top: 2px; font-size: 6px; color: var(--dim); }
+  .race-card.cooling { opacity: .44; cursor: not-allowed; }
+  .race-card.cooling::after {
+    content: attr(data-cd); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(4,7,11,.55); font-family: var(--display); font-size: 17px; color: #cbd5e1; letter-spacing: -.5px;
+  }
+  .race-card.flash { animation: cardFlash .3s; }
+  @keyframes cardFlash { 50% { border-color: #fde68a; box-shadow: 0 0 20px rgba(245,158,11,.3); } }
+  .manual-pad { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; height: 76px; }
+  .drive-pad { display: flex; gap: 5px; }
+  .drive-btn {
+    flex: 1; border: 1px solid var(--border); border-radius: 12px; background: linear-gradient(180deg, rgba(37,49,70,.7), rgba(14,20,30,.9));
+    color: #cbd5e1; font-size: 21px; cursor: pointer; user-select: none; touch-action: none;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 1px rgba(255,255,255,.04);
+  }
+  .drive-btn:active, .drive-btn.held { background: rgba(245,158,11,.13); border-color: rgba(245,158,11,.35); color: var(--accent); }
+  .drive-btn.gas { color: #86efac; }
+  .drive-btn.brake { color: #fca5a5; }
+  .race-countdown {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    pointer-events: none; z-index: 5;
+  }
+  .race-countdown b { font-family: var(--display); font-size: 80px; line-height: 1; color: var(--accent); text-shadow: 0 0 35px rgba(245,158,11,.45), 0 4px 0 rgba(0,0,0,.3); animation: countPop .4s ease both; }
+  .race-countdown span { font-size: 9px; font-weight: 900; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-top: 3px; }
+  @keyframes countPop { from { opacity: 0; transform: scale(1.5); } }
+  .race-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 4; }
+  .race-flash.on { animation: flashOut .5s ease-out; }
+  @keyframes flashOut { 0% { opacity: .75; } 100% { opacity: 0; } }
+  .pause-overlay { position: absolute; inset: 0; z-index: 7; background: rgba(3,6,10,.82); backdrop-filter: blur(4px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .pause-overlay h2 { font-size: 26px; }
+  .race-paused { filter: blur(1px); }
+
+  @media (max-width: 370px) {
+    h1 { font-size: 24px; }
+    header { padding-left: 10px; padding-right: 10px; }
+    .brand-title { font-size: 13px; letter-spacing: -.6px; }
+    .brand-kicker { font-size: 7px; letter-spacing: 1.5px; }
+    .pill { padding: 4px 6px; font-size: 10px; gap: 4px; }
+    .pill .icon { width: 12px; height: 12px; }
+    .hero-car { width: 112px; height: 195px; }
+    .track-hero { min-height: 226px; }
+    .car-tile { min-height: 208px; }
+    .race-card b { font-size: 6px; }
+    .race-card .rc-icon { width: 21px; height: 21px; }
+    .manual-pad { height: 66px; }
+    .race-bottom { gap: 5px; }
+  }
+  @media (max-height: 700px) {
+    .race-canvas-wrap { min-height: 140px; }
+    .manual-pad { height: 62px; }
+    .race-bottom { padding-top: 5px; gap: 4px; }
+    .race-card { min-height: 43px; }
+    .race-top { min-height: 41px; padding-top: 5px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <div class="brand-kicker">Night Dirt // Season 01</div>
+      <div class="brand-title">MOTORCARD <em>SHOWDOWN</em></div>
+    </div>
+    <div class="currencies">
+      <div class="pill cash" title="Cash"><span class="icon" data-icon="coin"></span><span id="cashVal">0</span></div>
+      <div class="pill batt" title="Batteries"><span class="icon" data-icon="battery"></span><span id="battVal">0</span></div>
+    </div>
+  </header>
+  <main id="main"></main>
+  <nav id="nav">
+    <button data-tab="battle" class="active"><span class="icon" data-icon="flag"></span>Battle</button>
+    <button data-tab="shop"><span class="icon" data-icon="shop"></span>Car Shop</button>
+    <button data-tab="garage"><span class="icon" data-icon="wrench"></span>Garage</button>
+    <button data-tab="events"><span class="icon" data-icon="crown"></span>Events</button>
+  </nav>
+</div>
+<div id="modalRoot"></div>
+<div id="raceScreen" class="race-screen"></div>
+<div id="toastRoot" class="toast-root"></div>
+<script>
+"use strict";
+
+/* ============================================================
+   MOTORCARD SHOWDOWN — single-file night dirt racing RPG
+   ============================================================ */
+
+const SAVE_KEY = "motorcard_showdown_v1";
+const TAME_COST = 25;
+
+const RARITY = {
+  COMMON:    { cap: 100, color: "#cbd5e1", glow: "rgba(148,163,184,.2)", order: 1 },
+  UNCOMMON:  { cap: 112, color: "#86efac", glow: "rgba(34,197,94,.2)",  order: 2 },
+  RARE:      { cap: 126, color: "#7dd3fc", glow: "rgba(56,189,248,.2)", order: 3 },
+  EPIC:      { cap: 144, color: "#d8b4fe", glow: "rgba(168,85,247,.2)", order: 4 },
+  LEGENDARY: { cap: 166, color: "#fcd34d", glow: "rgba(245,158,11,.22)", order: 5 }
+};
+
+const CARS = [
+  { id: "rookie", name: "Rookie GT", rarity: "COMMON", price: 0, speed: 58, handling: 62, armor: 55,
+    color: "#dbe4f0", accent: "#f59e0b", tag: "STARTER", desc: "A scrappy street build with more heart than horsepower." },
+  { id: "dust", name: "Dust Devil", rarity: "UNCOMMON", price: 900, speed: 66, handling: 65, armor: 61,
+    color: "#eab308", accent: "#1e293b", tag: "RALLY", desc: "A lightweight rally frame tuned for loose corners." },
+  { id: "rustreaper", name: "Rust Reaper", rarity: "UNCOMMON", price: 1600, speed: 71, handling: 59, armor: 76,
+    color: "#b45309", accent: "#fef3c7", tag: "BRAWLER", desc: "Salvaged armor plates and a very long grudge." },
+  { id: "specter", name: "Neon Specter", rarity: "RARE", price: 3000, speed: 79, handling: 81, armor: 64,
+    color: "#22d3ee", accent: "#a855f7", tag: "TECH", desc: "Street legal? No. Beautiful? Absolutely." },
+  { id: "viper", name: "Cinder Viper", rarity: "RARE", price: 4200, speed: 84, handling: 75, armor: 72,
+    color: "#ef4444", accent: "#fbbf24", tag: "STRIKER", desc: "A flame-cut wedge with a dangerously short fuse." },
+  { id: "mirage", name: "Apex Mirage", rarity: "EPIC", price: 6500, speed: 89, handling: 86, armor: 78,
+    color: "#a855f7", accent: "#38bdf8", tag: "PROTOTYPE", desc: "A prototype that whispers instead of roars." },
+  { id: "warden", name: "Hollow Warden", rarity: "EPIC", price: null, speed: 85, handling: 79, armor: 90,
+    color: "#10b981", accent: "#f59e0b", tag: "BOSS", boss: true, world: "neon", desc: "Guardian of the first gate. Its headlights never blink." },
+  { id: "quarryking", name: "Quarry King", rarity: "EPIC", price: null, speed: 87, handling: 76, armor: 96,
+    color: "#d97706", accent: "#111827", tag: "BOSS", boss: true, world: "rust", desc: "Built from the bones of every challenger before you." },
+  { id: "cinderlord", name: "Cinder Lord", rarity: "LEGENDARY", price: null, speed: 93, handling: 83, armor: 88,
+    color: "#dc2626", accent: "#fde68a", tag: "BOSS", boss: true, world: "cinder", desc: "The ridge burns wherever its tires touch down." },
+  { id: "voidvane", name: "Void Vane", rarity: "LEGENDARY", price: null, speed: 97, handling: 91, armor: 87,
+    color: "#7c3aed", accent: "#22d3ee", tag: "BOSS", boss: true, world: "cosmic", desc: "It arrived with the last meteor and never left." },
+  { id: "cosmic", name: "Cosmic Drifter", rarity: "COMMON", price: null, speed: 90, handling: 93, armor: 71,
+    color: "#312e81", accent: "#67e8f9", tag: "SECRET", secret: true, desc: "A COMMON signal from somewhere that should not exist." }
+];
+
+const WORLDS = [
+  {
+    id: "neon", num: 1, name: "Neon Hollow", bossId: "warden", color: "#34d399",
+    subtitle: "SECTOR 01 // WET DIRT",
+    desc: "Rain-slick dirt beneath a dead neon skyline.",
+    rivals: ["Vex", "Mara", "Rook"],
+    diff: 0.88, reward: 480, batteries: 8,
+    theme: { ground1: "#071210", ground2: "#0b1b18", dirt: "#3d342e", dirt2: "#2b2521", edge: "#75604e", glow: "#34d399", fog: "rgba(16,185,129,.13)", marker: "#7dd3fc" },
+    points: [[140,360],[160,215],[300,125],[470,145],[535,255],[655,225],[800,285],[840,405],[780,545],[610,600],[465,545],[340,605],[175,565],[88,455]]
+  },
+  {
+    id: "rust", num: 2, name: "Rustveil Quarry", bossId: "quarryking", color: "#f59e0b",
+    subtitle: "SECTOR 02 // OPEN PIT",
+    desc: "Crushed ore, blind crests and a king who owns every inch.",
+    rivals: ["Grit", "Hex", "Talon"],
+    diff: 0.94, reward: 680, batteries: 7,
+    theme: { ground1: "#140e08", ground2: "#1b130c", dirt: "#4b382a", dirt2: "#32251c", edge: "#8b6949", glow: "#f59e0b", fog: "rgba(245,158,11,.12)", marker: "#fcd34d" },
+    points: [[135,355],[140,205],[280,115],[445,125],[550,205],[660,175],[815,250],[855,400],[785,545],[600,610],[450,545],[325,615],[165,570],[75,445]]
+  },
+  {
+    id: "cinder", num: 3, name: "Cinder Ridge", bossId: "cinderlord", color: "#ef4444",
+    subtitle: "SECTOR 03 // ACTIVE BURN",
+    desc: "A black-glass ridge that glows red through the cracks.",
+    rivals: ["Ash", "Pyre", "Scorn"],
+    diff: 1.00, reward: 920, batteries: 8,
+    theme: { ground1: "#160b0a", ground2: "#1d0d0b", dirt: "#442b25", dirt2: "#2d1b18", edge: "#7e4c3e", glow: "#ef4444", fog: "rgba(239,68,68,.12)", marker: "#fca5a5" },
+    points: [[145,365],[175,205],[330,115],[500,135],[585,235],[705,200],[835,310],[825,465],[700,575],[530,555],[390,615],[220,575],[90,470]]
+  },
+  {
+    id: "cosmic", num: 4, name: "Cosmic Dunes", bossId: "voidvane", color: "#a855f7",
+    subtitle: "SECTOR 04 // OFF-GRID",
+    desc: "Glass dunes under a sky that is definitely not ours.",
+    rivals: ["Null", "Echo-9", "Orbit"],
+    diff: 1.07, reward: 1250, batteries: 10,
+    theme: { ground1: "#0b0820", ground2: "#100b29", dirt: "#332b4a", dirt2: "#211b34", edge: "#63558b", glow: "#a855f7", fog: "rgba(168,85,247,.13)", marker: "#67e8f9" },
+    points: [[130,375],[165,210],[315,115],[505,120],[620,195],[760,205],[860,340],[825,495],[690,595],[515,560],[365,620],[190,580],[70,465]]
+  }
+];
+
+const FINISHES = [
+  { id: "gloss", name: "Gloss", cost: 0, swatch: "linear-gradient(135deg,#f8fafc,#64748b)", desc: "Factory clear coat." },
+  { id: "matte", name: "Matte", cost: 180, swatch: "linear-gradient(135deg,#64748b,#1e293b)", desc: "Flat, stealthy, mean." },
+  { id: "metallic", name: "Metallic", cost: 350, swatch: "linear-gradient(135deg,#e2e8f0,#94a3b8 45%,#f8fafc 70%,#475569)", desc: "Flake-heavy show finish." },
+  { id: "chrome", name: "Chrome", cost: 650, swatch: "linear-gradient(135deg,#f8fafc,#94a3b8 35%,#fff 50%,#475569 80%,#e2e8f0)", desc: "Mirror polish. Zero subtlety." },
+  { id: "neon", name: "Neon", cost: 900, swatch: "linear-gradient(135deg,#22d3ee,#a855f7)", desc: "Reactive glow-in-the-dark paint." },
+  { id: "cosmic", name: "Cosmic", cost: 1200, swatch: "radial-gradient(circle at 30% 30%,#e0f2fe,#7c3aed 35%,#170d2d 72%)", desc: "Bottled starlight. Secret reward.", req: "secret" }
+];
+
+const CARDS = [
+  { id: "nitro", name: "Nitro Burst", type: "Speed", icon: "flame", color: "#f59e0b", cooldown: 10, desc: "Huge speed surge for 2.2s." },
+  { id: "repair", name: "Field Repair", type: "Support", icon: "wrench", color: "#22c55e", cooldown: 18, desc: "Restore 30 HP mid-race." },
+  { id: "shield", name: "Aegis Plate", type: "Defense", icon: "shield", color: "#38bdf8", cooldown: 17, desc: "Block all damage for 6s." },
+  { id: "emp", name: "EMP Pulse", type: "Control", icon: "zap", color: "#a855f7", cooldown: 15, desc: "Stun every rival for 2.4s." },
+  { id: "ram", name: "Ram Plate", type: "Attack", icon: "target", color: "#ef4444", cooldown: 13, desc: "Smash the nearest rival for 28 damage." },
+  { id: "slick", name: "Oil Slick", type: "Trap", icon: "drop", color: "#94a3b8", cooldown: 14, desc: "Drop a hazard behind you." },
+  { id: "smoke", name: "Smoke Screen", type: "Control", icon: "cloud", color: "#cbd5e1", cooldown: 12, desc: "Blind and slow rivals behind you." },
+  { id: "surge", name: "Overcharge", type: "Speed", icon: "gauge", color: "#67e8f9", cooldown: 20, desc: "Top speed +18% for 4s." }
+];
+
+const DEFAULT_STATE = {
+  cash: 2400,
+  batteries: 18,
+  owned: ["rookie"],
+  selected: "rookie",
+  paint: { rookie: "gloss" },
+  ownedFinishes: ["gloss"],
+  carBoosts: {},
+  deck: ["nitro", "repair", "shield"],
+  mode: "auto",
+  unlockedWorlds: 1,
+  bossDefeated: {},
+  bossTamed: {},
+  secretWins: 0,
+  secretTamed: false,
+  wins: 0,
+  races: 0,
+  crateOpens: 0,
+  bestLap: null,
+  totalEarned: 0
+};
+
+let state = loadState();
+let ui = { tab: "battle", donor: null, deckDraft: null, lastRace: null };
+let race = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return structuredClone(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    const merged = Object.assign(structuredClone(DEFAULT_STATE), parsed || {});
+    merged.owned = Array.isArray(merged.owned) && merged.owned.length ? merged.owned : ["rookie"];
+    merged.deck = Array.isArray(merged.deck) ? merged.deck.filter(id => CARDS.some(c => c.id === id)).slice(0, 3) : ["nitro", "repair", "shield"];
+    while (merged.deck.length < 3) {
+      const fallback = CARDS.find(c => !merged.deck.includes(c.id));
+      merged.deck.push(fallback ? fallback.id : "nitro");
+    }
+    if (!merged.owned.includes(merged.selected)) merged.selected = merged.owned[0];
+    return merged;
+  } catch (err) {
+    console.warn("Save could not be loaded", err);
+    return structuredClone(DEFAULT_STATE);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+  } catch (err) {
+    console.warn("Save could not be written", err);
+  }
+  updateHeader();
+}
+
+function getCar(id) { return CARS.find(c => c.id === id) || CARS[0]; }
+function getWorld(id) { return WORLDS.find(w => w.id === id) || WORLDS[0]; }
+function getFinish(id) { return FINISHES.find(f => f.id === id) || FINISHES[0]; }
+function getPaint(carId) { return state.paint[carId] || "gloss"; }
+function getCard(id) { return CARDS.find(c => c.id === id) || CARDS[0]; }
+function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+function rand(min, max) { return min + Math.random() * (max - min); }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function normAngle(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
+function uid(prefix = "u") { return prefix + Math.random().toString(36).slice(2, 9); }
+
+function getStats(carId) {
+  const car = getCar(carId);
+  const b = state.carBoosts[carId] || {};
+  return {
+    speed: car.speed + (b.speed || 0),
+    handling: car.handling + (b.handling || 0),
+    armor: car.armor + (b.armor || 0),
+    level: b.level || 1
+  };
+}
+
+function powerScore(carId) {
+  const s = getStats(carId);
+  return Math.round(s.speed * 0.42 + s.handling * 0.33 + s.armor * 0.25 + (s.level - 1) * 4);
+}
+
+function rarityCap(rarity) { return RARITY[rarity] ? RARITY[rarity].cap : 100; }
+function currentWorld() { return WORLDS[Math.min(WORLDS.length - 1, state.unlockedWorlds - 1)]; }
+function allBossesDefeated() { return WORLDS.every(w => !!state.bossDefeated[w.id]); }
+function secretUnlocked() { return allBossesDefeated(); }
+function finishUnlocked(f) {
+  if (!f.req) return state.ownedFinishes.includes(f.id);
+  if (f.req === "secret") return !!state.secretTamed;
+  return state.ownedFinishes.includes(f.id);
+}
+
+/* ---------- Icons ---------- */
+const ICON_PATHS = {
+  coin: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.8 9.2c-.5-.8-1.5-1.2-2.8-1.2-1.7 0-2.8.8-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.4-1.2 2.2-3 2.2-1.5 0-2.6-.5-3.2-1.5"/>',
+  battery: '<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M7 12h3l-2 3h4l-2-3h3"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  shop: '<path d="M4 10v10h16V10M3 10l2-6h14l2 6"/><path d="M3 10c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0M9 20v-5h6v5"/>',
+  wrench: '<path d="M14.5 6.5a4.5 4.5 0 0 0-6 6L3 18l3 3 5.5-5.5a4.5 4.5 0 0 0 6-6l-2.8 2.8-3-3z"/>',
+  crown: '<path d="M3 8l4 3 5-6 5 6 4-3-2 11H5L3 8z"/><path d="M5 22h14"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  chevron: '<path d="M9 5l7 7-7 7"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  check: '<path d="M5 12l5 5L20 6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 10-13h-7l1-7z"/>',
+  flame: '<path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-8-1 2-2 3-4 4 0-3-1-6-3-8 0 5-4 7-4 12 0 4 3 7 7 7z"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/>',
+  zap: '<path d="M13 2L4 14h7l-1 8 10-13h-7l1-7z"/>',
+  target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+  drop: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+  cloud: '<path d="M6 18h11a4 4 0 0 0 .7-7.9A6 6 0 0 0 6.2 9 4.5 4.5 0 0 0 6 18z"/>',
+  gauge: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.5"/>',
+  users: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5M17 5a3 3 0 0 1 0 6M18 20c0-2-.7-3.5-2-4.5"/>',
+  spark: '<path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6L12 2z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  car: '<path d="M4 15l2-6h12l2 6v4H4v-4z"/><circle cx="7.5" cy="19" r="2"/><circle cx="16.5" cy="19" r="2"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>'
+};
+
+function iconHTML(name, cls = "icon") {
+  const body = ICON_PATHS[name] || ICON_PATHS.info;
+  return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+}
+
+function hydrateIcons(root = document) {
+  root.querySelectorAll("[data-icon]").forEach(el => {
+    if (el.dataset.hydrated) return;
+    el.innerHTML = iconHTML(el.dataset.icon, "icon");
+    el.dataset.hydrated = "1";
+  });
+}
+
+function updateHeader() {
+  const cashEl = document.getElementById("cashVal");
+  const battEl = document.getElementById("battVal");
+  if (cashEl) cashEl.textContent = fmt(state.cash);
+  if (battEl) battEl.textContent = fmt(state.batteries);
+}
+
+/* ---------- Color + car art ---------- */
+function hexToRgb(hex) {
+  let h = String(hex || "#94a3b8").replace("#", "");
+  if (h.length === 3) h = h.split("").map(c => c + c).join("");
+  const n = parseInt(h, 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+function shade(hex, amt) {
+  const c = hexToRgb(hex);
+  const f = v => clamp(Math.round(v + amt), 0, 255);
+  return `rgb(${f(c.r)},${f(c.g)},${f(c.b)})`;
+}
+function rgba(hex, alpha) {
+  const c = hexToRgb(hex);
+  return `rgba(${c.r},${c.g},${c.b},${alpha})`;
+}
+
+const BODY_PATH = "M100 11 C122 11 137 24 141 48 L146 78 C149 89 154 100 155 118 L155 247 C155 276 146 294 133 312 L129 335 C127 345 119 351 108 351 L92 351 C81 351 73 345 71 335 L67 312 C54 294 45 276 45 247 L45 118 C46 100 51 89 54 78 L59 48 C63 24 78 11 100 11 Z";
+const GLASS_PATH = "M69 94 C80 78 120 78 131 94 L126 139 C109 147 91 147 74 139 Z";
+const ROOF_PATH = "M77 141 C89 149 111 149 123 141 L121 222 C110 229 90 229 79 222 Z";
+
+function carSVG(car, opts = {}) {
+  const paint = opts.paint || getPaint(car.id);
+  const finish = getFinish(paint);
+  const id = uid("car");
+  const color = car.color || "#94a3b8";
+  const accent = car.accent || "#f59e0b";
+  const dark = shade(color, -58);
+  const mid = shade(color, -16);
+  const light = shade(color, 38);
+  let stops = "";
+  let extra = "";
+  let bodyFilter = "";
+  if (finish.id === "matte") {
+    stops = `<stop offset="0" stop-color="${mid}"/><stop offset=".55" stop-color="${color}"/><stop offset="1" stop-color="${dark}"/>`;
+  } else if (finish.id === "metallic") {
+    stops = `<stop offset="0" stop-color="${light}"/><stop offset=".23" stop-color="${color}"/><stop offset=".47" stop-color="${shade(color, 66)}"/><stop offset=".68" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/>`;
+  } else if (finish.id === "chrome") {
+    stops = `<stop offset="0" stop-color="#f8fafc"/><stop offset=".25" stop-color="#cbd5e1"/><stop offset=".45" stop-color="#f8fafc"/><stop offset=".64" stop-color="#64748b"/><stop offset=".84" stop-color="#e2e8f0"/><stop offset="1" stop-color="#475569"/>`;
+  } else if (finish.id === "neon") {
+    stops = `<stop offset="0" stop-color="${shade(color, 72)}"/><stop offset=".34" stop-color="${color}"/><stop offset=".72" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/>`;
+    bodyFilter = ` filter="url(#${id}-glow)"`;
+  } else if (finish.id === "cosmic") {
+    stops = `<stop offset="0" stop-color="#4c1d95"/><stop offset=".36" stop-color="#1e1b4b"/><stop offset=".68" stop-color="#0f172a"/><stop offset="1" stop-color="#2e1065"/>`;
+    extra = `<g clip-path="url(#${id}-clip)" opacity=".95">
+      <circle cx="64" cy="64" r="1.3" fill="#fff"/><circle cx="133" cy="52" r="1" fill="#67e8f9"/>
+      <circle cx="76" cy="188" r="1.1" fill="#e9d5ff"/><circle cx="128" cy="236" r="1.4" fill="#fff"/>
+      <circle cx="58" cy="265" r=".9" fill="#67e8f9"/><circle cx="146" cy="158" r="1" fill="#fff"/>
+      <circle cx="94" cy="300" r="1.2" fill="#c4b5fd"/><circle cx="112" cy="32" r=".8" fill="#fff"/>
+    </g>`;
+  } else {
+    stops = `<stop offset="0" stop-color="${light}"/><stop offset=".4" stop-color="${color}"/><stop offset="1" stop-color="${dark}"/>`;
+  }
+  const glowFilter = (finish.id === "neon" || finish.id === "cosmic")
+    ? `<filter id="${id}-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` : "";
+  const starfield = finish.id === "cosmic"
+    ? `<pattern id="${id}-stars" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="5" cy="8" r="1" fill="#fff" opacity=".7"/><circle cx="24" cy="27" r=".7" fill="#67e8f9" opacity=".8"/></pattern>` : "";
+  return `<svg viewBox="0 0 200 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${car.name}">
+    <defs>
+      <linearGradient id="${id}-body" x1="0" y1="0" x2=".9" y2="1">${stops}</linearGradient>
+      <linearGradient id="${id}-glass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#d6f3ff" stop-opacity=".72"/><stop offset=".35" stop-color="#172033" stop-opacity=".94"/><stop offset="1" stop-color="#020617" stop-opacity=".98"/>
+      </linearGradient>
+      <linearGradient id="${id}-wheel" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#020617"/><stop offset=".5" stop-color="#334155"/><stop offset="1" stop-color="#020617"/>
+      </linearGradient>
+      <linearGradient id="${id}-rim" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e2e8f0"/><stop offset=".5" stop-color="#64748b"/><stop offset="1" stop-color="#cbd5e1"/>
+      </linearGradient>
+      <radialGradient id="${id}-shine" cx=".32" cy=".2" r=".8">
+        <stop offset="0" stop-color="#fff" stop-opacity="${finish.id === "matte" ? ".16" : ".45"}"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/>
+      </radialGradient>
+      <clipPath id="${id}-clip"><path d="${BODY_PATH}"/></clipPath>
+      ${glowFilter}${starfield}
+    </defs>
+    <ellipse cx="100" cy="337" rx="69" ry="15" fill="#000" opacity=".32"/>
+    <g>
+      <rect x="17" y="70" width="30" height="66" rx="13" fill="#020617" stroke="#334155" stroke-width="2"/>
+      <rect x="153" y="70" width="30" height="66" rx="13" fill="#020617" stroke="#334155" stroke-width="2"/>
+      <rect x="17" y="245" width="30" height="69" rx="13" fill="#020617" stroke="#334155" stroke-width="2"/>
+      <rect x="153" y="245" width="30" height="69" rx="13" fill="#020617" stroke="#334155" stroke-width="2"/>
+      <rect x="22" y="80" width="20" height="47" rx="9" fill="url(#${id}-wheel)"/>
+      <rect x="158" y="80" width="20" height="47" rx="9" fill="url(#${id}-wheel)"/>
+      <rect x="22" y="256" width="20" height="48" rx="9" fill="url(#${id}-wheel)"/>
+      <rect x="158" y="256" width="20" height="48" rx="9" fill="url(#${id}-wheel)"/>
+      <g fill="url(#${id}-rim)" opacity=".9">
+        <circle cx="32" cy="103" r="6"/><circle cx="168" cy="103" r="6"/>
+        <circle cx="32" cy="280" r="6"/><circle cx="168" cy="280" r="6"/>
+      </g>
+      <path d="M54 78 C58 57 70 43 86 35 L62 116 C52 103 50 91 54 78Z" fill="${accent}" opacity=".82"/>
+      <path d="M146 78 C142 57 130 43 114 35 L138 116 C148 103 150 91 146 78Z" fill="${accent}" opacity=".82"/>
+      <path d="${BODY_PATH}" fill="url(#${id}-body)" stroke="${rgba("#ffffff", .18)}" stroke-width="1.4"${bodyFilter}/>
+      <path d="${BODY_PATH}" fill="url(#${id}-shine)"/>
+      ${finish.id === "cosmic" ? `<rect x="45" y="11" width="110" height="340" fill="url(#${id}-stars)" clip-path="url(#${id}-clip)" opacity=".8"/>` : ""}
+      <g clip-path="url(#${id}-clip)">
+        <path d="M100 12 L100 352" stroke="${accent}" stroke-width="13" opacity=".7"/>
+        <path d="M89 12 L89 352" stroke="#f8fafc" stroke-width="2" opacity=".33"/>
+        <path d="M111 12 L111 352" stroke="#020617" stroke-width="2" opacity=".28"/>
+        <path d="M45 165 C70 151 130 151 155 165 L155 177 C130 163 70 163 45 177Z" fill="#020617" opacity=".27"/>
+      </g>
+      <path d="${GLASS_PATH}" fill="url(#${id}-glass)" stroke="${rgba("#e0f2fe", .25)}" stroke-width="1.2"/>
+      <path d="M82 87 C92 82 108 82 118 87" stroke="#f8fafc" stroke-width="1.2" opacity=".55" fill="none"/>
+      <path d="${ROOF_PATH}" fill="${shade(color, -38)}" stroke="${rgba("#ffffff", .12)}" stroke-width="1"/>
+      <path d="M87 153 C96 157 104 157 113 153 L112 210 C104 214 96 214 88 210Z" fill="${accent}" opacity=".15"/>
+      <path d="M64 69 C78 61 88 58 96 58 L94 75 C82 76 72 79 64 84Z" fill="#020617" opacity=".5"/>
+      <path d="M136 69 C122 61 112 58 104 58 L106 75 C118 76 128 79 136 84Z" fill="#020617" opacity=".5"/>
+      <path d="M69 52 C79 46 89 43 96 43 L94 55 C84 56 75 59 68 63Z" fill="#fef3c7" opacity=".92"/>
+      <path d="M131 52 C121 46 111 43 104 43 L106 55 C116 56 125 59 132 63Z" fill="#fef3c7" opacity=".92"/>
+      <path d="M70 51 C78 47 86 44 92 44" stroke="#fff" stroke-width="1.2" opacity=".75" fill="none"/>
+      <path d="M130 51 C122 47 114 44 108 44" stroke="#fff" stroke-width="1.2" opacity=".75" fill="none"/>
+      <path d="M68 319 C78 325 88 328 96 328 L94 337 C84 336 75 333 68 329Z" fill="#ef4444" opacity=".92"/>
+      <path d="M132 319 C122 325 112 328 104 328 L106 337 C116 336 125 333 132 329Z" fill="#ef4444" opacity=".92"/>
+      <path d="M47 113 L56 104 L57 129 L47 138Z" fill="${shade(color, -30)}"/>
+      <path d="M153 113 L144 104 L143 129 L153 138Z" fill="${shade(color, -30)}"/>
+      <path d="M62 308 L138 308" stroke="#020617" stroke-width="7" opacity=".7"/>
+      <path d="M44 326 L156 326" stroke="#020617" stroke-width="7" stroke-linecap="round"/>
+      <path d="M48 321 L152 321" stroke="${accent}" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+      <rect x="88" y="318" width="24" height="8" rx="2" fill="${accent}"/>
+      <circle cx="100" cy="198" r="14" fill="#f8fafc" opacity=".92"/>
+      <text x="100" y="202" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="10" fill="#0f172a" font-weight="900">07</text>
+      <path d="M60 285 C78 293 122 293 140 285" stroke="#020617" stroke-width="2" opacity=".4" fill="none"/>
+      <path d="M55 92 C66 85 78 81 89 80" stroke="#fff" stroke-width="2" opacity=".18" fill="none"/>
+      ${extra}
+    </g>
+  </svg>`;
+}
+
+/* ---------- Shared UI builders ---------- */
+function statBarsHTML(carId) {
+  const car = getCar(carId);
+  const s = getStats(carId);
+  const cap = rarityCap(car.rarity);
+  const row = (label, val, extra = "") => `<div class="stat-row"><span class="stat-label">${label}</span><div class="bar-track"><div class="bar-fill" style="width:${clamp(val / cap * 100, 3, 100)}%${extra}"></div></div><span class="stat-val">${Math.round(val)}<small>/${cap}</small></span></div>`;
+  return `${row("Top Speed", s.speed)}${row("Handling", s.handling)}${row("Armor", s.armor)}`;
+}
+
+function deckCardHTML(cardId) {
+  const c = getCard(cardId);
+  return `<div class="deck-card" style="--card-color:${c.color}">
+    ${iconHTML(c.icon, "card-icon")}
+    <div class="card-name">${c.name}</div>
+    <div class="card-type">${c.type} // ${c.cooldown}s</div>
+  </div>`;
+}
+
+function smoothPath(points) {
+  if (!points.length) return "";
+  const n = points.length;
+  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const start = mid(points[n - 1], points[0]);
+  let d = `M${start[0].toFixed(1)},${start[1].toFixed(1)}`;
+  for (let i = 0; i < n; i++) {
+    const p = points[i];
+    const m = mid(p, points[(i + 1) % n]);
+    d += ` Q${p[0]},${p[1]} ${m[0].toFixed(1)},${m[1].toFixed(1)}`;
+  }
+  return d + "Z";
+}
+
+function trackMapSVG(world, opts = {}) {
+  const d = smoothPath(world.points);
+  const gid = uid("map");
+  const glow = world.theme.glow;
+  return `<svg class="map-svg" viewBox="0 0 960 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="${gid}-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${world.theme.ground1}"/><stop offset="1" stop-color="${world.theme.ground2}"/></linearGradient>
+      <filter id="${gid}-blur"><feGaussianBlur stdDeviation="9"/></filter>
+      <filter id="${gid}-soft"><feGaussianBlur stdDeviation="2.2"/></filter>
+    </defs>
+    <rect width="960" height="720" fill="url(#${gid}-bg)"/>
+    <g opacity=".28" stroke="${world.theme.marker}" stroke-width="1">
+      <path d="M0 120H960M0 240H960M0 360H960M0 480H960M0 600H960M120 0V720M240 0V720M360 0V720M480 0V720M600 0V720M720 0V720M840 0V720" opacity=".16"/>
+    </g>
+    <g opacity=".22" fill="${glow}">
+      <circle cx="105" cy="105" r="2"/><circle cx="850" cy="140" r="1.5"/><circle cx="770" cy="640" r="2"/><circle cx="180" cy="620" r="1.4"/><circle cx="500" cy="70" r="1.2"/>
+    </g>
+    <path d="${d}" fill="none" stroke="${glow}" stroke-width="92" opacity=".18" filter="url(#${gid}-blur)"/>
+    <path d="${d}" fill="none" stroke="${world.theme.edge}" stroke-width="72" stroke-linejoin="round"/>
+    <path d="${d}" fill="none" stroke="${world.theme.dirt}" stroke-width="58" stroke-linejoin="round"/>
+    <path d="${d}" fill="none" stroke="${world.theme.dirt2}" stroke-width="2" stroke-dasharray="7 15" opacity=".8"/>
+    <path d="${d}" fill="none" stroke="${rgba(glow, .72)}" stroke-width="1.5" stroke-dasharray="2 24" opacity=".8" filter="url(#${gid}-soft)"/>
+    <g transform="translate(140 360) rotate(-5)">
+      <rect x="-30" y="-34" width="60" height="68" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
+      <path d="M-30 -11H30M-30 11H30M-10 -34V-11M10 -34V-11M-10 11V34M10 11V34" stroke="#fff" stroke-width="2" opacity=".65"/>
+    </g>
+    <circle cx="660" cy="232" r="4" fill="${glow}"><animate attributeName="opacity" values=".35;1;.35" dur="2s" repeatCount="indefinite"/></circle>
+    <circle cx="790" cy="545" r="3" fill="${world.theme.marker}" opacity=".8"/>
+    ${opts.hero ? `<circle cx="660" cy="232" r="14" fill="none" stroke="${glow}" stroke-width="1" opacity=".4"/>` : ""}
+  </svg>`;
+}
+
+function carTileHTML(car) {
+  const owned = state.owned.includes(car.id);
+  return `<div class="car-tile" style="--car-glow:${car.color}">
+    <div class="tile-top"><span class="rarity ${car.rarity}">${car.rarity}</span>${owned ? `<span class="tag green">${iconHTML("check", "icon")} OWNED</span>` : `<span class="tag">${car.tag}</span>`}</div>
+    <div class="car-mini">${carSVG(car)}</div>
+    <div class="tile-name">${car.name}</div>
+    <div class="tile-sub">${car.desc.slice(0, 37)}${car.desc.length > 37 ? "…" : ""}</div>
+    <div class="tile-bottom">
+      <span class="price">${owned ? `<span class="tag green">READY</span>` : `${iconHTML("coin", "icon")} ${fmt(car.price)}`}</span>
+      ${owned
+        ? `<button class="btn sm buy-btn ${state.selected === car.id ? "primary" : "ghost"}" data-action="equip-car" data-car="${car.id}">${state.selected === car.id ? "ACTIVE" : "EQUIP"}</button>`
+        : `<button class="btn sm primary buy-btn" data-action="buy-car" data-car="${car.id}">BUY</button>`}
+    </div>
+  </div>`;
+}
+
+function renderBattle() {
+  const world = currentWorld();
+  const car = getCar(state.selected);
+  const boss = getCar(world.bossId);
+  const bossBeaten = !!state.bossDefeated[world.id];
+  const deck = state.deck.map(deckCardHTML).join("");
+  const bossLabel = bossBeaten ? "SECTOR CLEARED" : `BOSS: ${boss.name}`;
+  document.getElementById("main").innerHTML = `<div class="screen">
+    <div class="section-head">
+      <div><div class="eyebrow">Night Dirt Circuit</div><h1>Battle</h1></div>
+      <span class="tag amber">${iconHTML("bolt", "icon")} LIVE BUILD</span>
+    </div>
+    <div class="track-hero">
+      ${trackMapSVG(world, { hero: true })}
+      <div class="hero-top">
+        <div class="hero-world">
+          <div class="eyebrow">${world.subtitle}</div>
+          <strong>${world.name}</strong>
+        </div>
+        <span class="live-dot">NIGHT RUN</span>
+      </div>
+      <div class="hero-car">${carSVG(car)}</div>
+      <div class="hero-bottom">
+        <div class="hero-facts">
+          <span class="fact">${iconHTML("flag", "icon")} 2 LAPS</span>
+          <span class="fact">${iconHTML("users", "icon")} 3 RIVALS</span>
+          <span class="fact">${iconHTML("spark", "icon")} ULT @ 50%</span>
+        </div>
+        <div class="hero-boss"><b>${bossLabel}</b>${bossBeaten ? "Next sector unlocked" : `Purse ${fmt(world.reward)} cash`}</div>
+      </div>
+    </div>
+
+    <div class="race-setup">
+      <div class="panel">
+        <div class="setup-head">
+          <span class="setup-title">Driver Mode</span>
+          <span class="mode-note">${state.mode === "auto" ? "AI steers. You fight." : "Full throttle. Full control."}</span>
+        </div>
+        <div class="seg" style="margin-top:8px">
+          <button data-action="set-mode" data-mode="auto" class="${state.mode === "auto" ? "active" : ""}">${iconHTML("gauge", "icon")} AUTO</button>
+          <button data-action="set-mode" data-mode="manual" class="${state.mode === "manual" ? "active" : ""}">${iconHTML("car", "icon")} MANUAL</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="setup-head">
+          <span class="setup-title">Action Deck // 3 Slots</span>
+          <button class="btn sm ghost" data-action="open-deck">EDIT DECK</button>
+        </div>
+        <div class="deck-strip" style="margin-top:8px">${deck}</div>
+        <div class="notice amber" style="margin-top:8px">${iconHTML("bolt", "icon")}<span>Tap cards mid-race. The <b>Ultimate</b> unlocks automatically at <b>50% race distance</b>.</span></div>
+      </div>
+
+      <button class="start-run" data-action="start-quick">
+        <span class="start-left"><span class="start-kicker">QUICK RACE // ${world.name.toUpperCase()}</span><span class="start-title">START NIGHT RUN</span></span>
+        <span class="start-arrow">${iconHTML("arrow", "icon")}</span>
+      </button>
+    </div>
+
+    <div class="career-strip">
+      <div class="career-stat"><b>${state.wins}</b><span>Wins</span></div>
+      <div class="career-stat"><b>${state.races}</b><span>Races</span></div>
+      <div class="career-stat"><b>${state.bestLap ? state.bestLap.toFixed(1) + "s" : "—"}</b><span>Best Lap</span></div>
+    </div>
+    <div class="notice" style="margin-top:10px">${iconHTML("info", "icon")}<span>Current ride: <b>${car.name}</b> · ${powerScore(car.id)} power. Boss duels and restoration live in <b>Events</b>.</span></div>
+  </div>`;
+  hydrateIcons(document.getElementById("main"));
+}
+
+function renderShop() {
+  const buyable = CARS.filter(c => !c.boss && !c.secret);
+  document.getElementById("main").innerHTML = `<div class="screen">
+    <div class="section-head">
+      <div><div class="eyebrow cyan">Black Market</div><h1>Car Shop</h1></div>
+      <span class="tag cyan">${iconHTML("coin", "icon")} ${fmt(state.cash)}</span>
+    </div>
+
+    <div class="shop-crate">
+      <div class="crate-glow"></div>
+      <div class="crate-copy">
+        <div class="eyebrow cyan">Mystery Supply Crate</div>
+        <h3>Blueprint Drop</h3>
+        <p>One sealed crate. One randomized car blueprint with a full visual reveal. Duplicates convert to cash.</p>
+        <button class="btn sm primary" data-action="open-crate">${iconHTML("coin", "icon")} OPEN · 650</button>
+      </div>
+      <div class="crate-art">${crateSVG()}</div>
+    </div>
+
+    <div class="shop-title"><h2>Street Roster</h2><span>${buyable.filter(c => state.owned.includes(c.id)).length}/${buyable.length} OWNED</span></div>
+    <div class="car-grid">${buyable.map(carTileHTML).join("")}</div>
+
+    <div class="battery-pack">
+      <div class="big-icon">${iconHTML("battery", "icon")}</div>
+      <div class="pack-copy"><b>Battery Cell ×5</b><span>Fuel for boss restoration and secret taming.</span></div>
+      <button class="btn sm" data-action="buy-batteries">${iconHTML("coin", "icon")} 600</button>
+    </div>
+    <div class="notice" style="margin-top:10px">${iconHTML("info", "icon")}<span>Boss cars cannot be bought. Beat them in <b>Events</b>, then restore them for <b>25 batteries</b>.</span></div>
+  </div>`;
+  hydrateIcons(document.getElementById("main"));
+}
+
+function renderGarage() {
+  const car = getCar(state.selected);
+  const s = getStats(car.id);
+  const paint = getFinish(getPaint(car.id));
+  const ownedCars = CARS.filter(c => state.owned.includes(c.id));
+  const deck = state.deck.map(id => {
+    const c = getCard(id);
+    return `<div class="deck-slot" style="--card-color:${c.color}">${iconHTML(c.icon, "card-icon")}<b>${c.name}</b><span>${c.cooldown}s CD</span></div>`;
+  }).join("");
+  const donors = state.owned.filter(id => id !== car.id && !getCar(id).boss && !getCar(id).secret);
+  document.getElementById("main").innerHTML = `<div class="screen">
+    <div class="section-head">
+      <div><div class="eyebrow">Underground Bay</div><h1>Garage</h1></div>
+      <span class="tag purple">${iconHTML("wrench", "icon")} TUNED</span>
+    </div>
+
+    <div class="garage-stage">
+      <div class="stage-top">
+        <div><span class="rarity ${car.rarity}">${car.rarity}</span><div class="stage-name">${car.name}</div></div>
+        <div class="stage-power"><b>${powerScore(car.id)}</b><span>POWER</span></div>
+      </div>
+      <div class="garage-car">${carSVG(car)}</div>
+      <div class="stage-bottom">
+        <span class="tag amber">${paint.name} FINISH</span>
+        <span class="tag">LV ${s.level} // ${car.tag}</span>
+      </div>
+    </div>
+
+    <div class="car-selector">
+      ${ownedCars.map(c => `<button class="car-chip ${c.id === car.id ? "active" : ""}" data-action="select-car" data-car="${c.id}">${carSVG(c)}<span>${c.name}</span></button>`).join("")}
+    </div>
+
+    <div class="panel garage-stat-panel">
+      <div class="between"><span class="setup-title">Rarity-Scaled Stats</span><span class="tag ${car.rarity === "COMMON" ? "" : "cyan"}">${car.rarity} CAP ${rarityCap(car.rarity)}</span></div>
+      ${statBarsHTML(car.id)}
+      <div class="sub" style="font-size:8px;margin-top:8px">Bars are proportional to this car's rarity cap. Fusion adds permanent stat points.</div>
+    </div>
+
+    <div class="panel">
+      <div class="between"><span class="setup-title">Paint Finish</span><span class="tag amber">${paint.name}</span></div>
+      <div class="finish-row" style="margin-top:8px">
+        ${FINISHES.map(f => {
+          const unlocked = finishUnlocked(f);
+          const active = getPaint(car.id) === f.id;
+          return `<button class="finish-swatch ${active ? "active" : ""} ${unlocked ? "" : "locked"}" data-action="paint" data-finish="${f.id}">
+            <div class="swatch" style="background:${f.swatch}"></div><span>${f.name}</span>
+            ${unlocked ? (active ? `<span class="tag amber" style="font-size:5px;padding:1px 3px;position:absolute;right:2px;top:2px">ON</span>` : "") : `<span class="lock">${iconHTML("lock", "icon")}</span>`}
+          </button>`;
+        }).join("")}
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="between"><span class="setup-title">Action Deck</span><button class="btn sm ghost" data-action="open-deck">EDIT</button></div>
+      <div class="deck-slots">${deck}</div>
+    </div>
+
+    <div class="fuse-row">
+      <div class="fuse-icon">${iconHTML("spark", "icon")}</div>
+      <div class="fuse-copy"><b>Fuse Machine</b><span>Consume a spare car to permanently add stats to ${car.name}.</span></div>
+      <button class="btn sm" data-action="open-fuse" ${donors.length ? "" : "disabled"}>FUSE</button>
+    </div>
+    ${donors.length ? "" : `<div class="notice" style="margin-top:8px">${iconHTML("info", "icon")}<span>You need a second non-boss car to use the Fuse Machine. Buy or win one first.</span></div>`}
+  </div>`;
+  hydrateIcons(document.getElementById("main"));
+}
+
+function renderEvents() {
+  const cleared = WORLDS.filter(w => state.bossDefeated[w.id]).length;
+  const secretOpen = secretUnlocked();
+  document.getElementById("main").innerHTML = `<div class="screen">
+    <div class="section-head">
+      <div><div class="eyebrow purple">Boss Campaign</div><h1>Events</h1></div>
+      <span class="tag amber">${cleared}/4 SECTORS</span>
+    </div>
+    <div class="campaign-progress">
+      <span>CAMPAIGN</span>
+      <div class="nodes">${WORLDS.map((w, i) => `<div class="node ${state.bossDefeated[w.id] ? "done" : (i === state.unlockedWorlds - 1 ? "current" : "")}"></div>`).join("")}</div>
+      <span>${cleared === 4 ? "COMPLETE" : `${cleared}/4`}</span>
+    </div>
+    ${WORLDS.map((w, i) => worldEventCardHTML(w, i)).join("")}
+    ${secretCardHTML(secretOpen)}
+    <div class="notice" style="margin-top:10px">${iconHTML("battery", "icon")}<span><b>Restoration:</b> defeat a sector boss to unlock its car, then spend <b>25 batteries</b> to tame it into your garage. Defeating a boss also unlocks the next sector.</span></div>
+  </div>`;
+  hydrateIcons(document.getElementById("main"));
+}
+
+function worldEventCardHTML(world, index) {
+  const locked = index >= state.unlockedWorlds;
+  const defeated = !!state.bossDefeated[world.id];
+  const tamed = !!state.bossTamed[world.id];
+  const boss = getCar(world.bossId);
+  const status = locked ? `<span class="tag">${iconHTML("lock", "icon")} LOCKED</span>`
+    : defeated ? `<span class="tag green">${iconHTML("check", "icon")} BOSS DEFEATED</span>`
+    : `<span class="tag red">${iconHTML("flag", "icon")} BOSS READY</span>`;
+  let actions = "";
+  if (locked) {
+    actions = `<button class="btn wide" disabled>${iconHTML("lock", "icon")} CLEAR SECTOR ${index} FIRST</button>`;
+  } else if (!defeated) {
+    actions = `<button class="btn primary" data-action="race-boss" data-world="${world.id}">${iconHTML("flag", "icon")} BOSS DUEL</button>`;
+  } else if (!tamed) {
+    actions = `<button class="btn ${state.batteries >= TAME_COST ? "primary" : "ghost"}" data-action="tame-boss" data-world="${world.id}">${iconHTML("battery", "icon")} RESTORE · ${TAME_COST}</button>
+      <button class="btn ghost" data-action="race-boss" data-world="${world.id}">REMATCH</button>`;
+  } else {
+    actions = `<button class="btn ghost" data-action="race-boss" data-world="${world.id}">${iconHTML("flag", "icon")} REMATCH</button>
+      <button class="btn ghost" data-action="select-car" data-car="${world.bossId}">${iconHTML("wrench", "icon")} EQUIP</button>`;
+  }
+  return `<div class="world-card ${locked ? "locked" : ""} ${tamed ? "cleared" : ""}" style="--world-color:${world.color}">
+    ${trackMapSVG(world)}
+    <div class="world-content">
+      <div class="world-info">
+        <div class="world-num">WORLD ${world.num} // ${world.subtitle.split("//")[1] || "NIGHT DIRT"}</div>
+        <div class="world-name">${world.name}</div>
+        <div class="world-desc">${world.desc}</div>
+        <div class="world-status">${status}${tamed ? `<span class="tag cyan">${iconHTML("check", "icon")} ALLIED</span>` : ""}</div>
+      </div>
+      <div class="world-boss">${carSVG(boss)}</div>
+    </div>
+    <div class="world-actions">${actions}</div>
+  </div>`;
+}
+
+function secretCardHTML(open) {
+  const wins = state.secretWins;
+  const tamed = !!state.secretTamed;
+  let body = "";
+  if (!open) {
+    body = `<div class="secret-bottom"><span class="sub">Clear all four sector bosses to decode the signal.</span><button class="btn wide" disabled>${iconHTML("lock", "icon")} SIGNAL ENCRYPTED</button></div>`;
+  } else if (tamed) {
+    body = `<div class="secret-bottom"><span class="tag green">${iconHTML("check", "icon")} COSMIC DRIFTER TAMED</span><button class="btn ghost" data-action="select-car" data-car="cosmic">EQUIP</button></div>`;
+  } else if (wins >= 5) {
+    body = `<div class="secret-bottom"><button class="btn primary" data-action="tame-secret">${iconHTML("battery", "icon")} TAME COMMON · 25</button></div>`;
+  } else {
+    body = `<div class="secret-bottom"><button class="btn primary" data-action="race-secret">${iconHTML("spark", "icon")} ENCOUNTER ${wins + 1} / 5</button><span class="tag purple">WIN TO ADVANCE</span></div>`;
+  }
+  return `<div class="secret-card ${open ? "" : "locked"}">
+    <div class="secret-glitch">???</div>
+    <div class="eyebrow purple">Secret Signal // Common</div>
+    <h3>Cosmic Drifter</h3>
+    <p>Five escalating encounters. A COMMON-class anomaly hiding outside the campaign. Win all five, then spend 25 batteries to tame it.</p>
+    <div class="secret-nodes">${[0,1,2,3,4].map(i => `<div class="secret-node ${i < wins ? "done" : (i === wins && open ? "current" : "")}">${i < wins ? "✓" : i + 1}</div>`).join("")}</div>
+    <div class="between"><span class="tag purple">ENCOUNTER ${wins}/5</span><div class="cosmic-orb"></div></div>
+    ${body}
+  </div>`;
+}
+
+function crateSVG() {
+  return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="crateG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1e3a4c"/><stop offset=".55" stop-color="#0e2332"/><stop offset="1" stop-color="#07131d"/></linearGradient>
+      <linearGradient id="crateEdge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+    </defs>
+    <path d="M18 39L60 17l42 22v51L60 112 18 90V39z" fill="url(#crateG)" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M18 39l42 22 42-22M60 61v51" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity=".5"/>
+    <path d="M30 44v40l18 10V54L30 44z" fill="#0b1924" stroke="#155e75" stroke-width="1"/>
+    <path d="M90 44v40L72 94V54l18-10z" fill="#0b1924" stroke="#155e75" stroke-width="1"/>
+    <rect x="48" y="62" width="24" height="19" rx="2" fill="#0f2a3a" stroke="#67e8f9" stroke-width="1.3"/>
+    <path d="M60 66v11M55 71h10" stroke="#67e8f9" stroke-width="1.5"/>
+    <path d="M30 44l30 16 30-16" fill="none" stroke="#7dd3fc" stroke-width="1" opacity=".4"/>
+    <path d="M22 37l38-20 38 20" fill="none" stroke="#67e8f9" stroke-width="1.5" opacity=".8"/>
+    <circle cx="60" cy="46" r="4" fill="#67e8f9" opacity=".8"/>
+  </svg>`;
+}
+
+function render() {
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === ui.tab));
+  if (ui.tab === "battle") renderBattle();
+  else if (ui.tab === "shop") renderShop();
+  else if (ui.tab === "garage") renderGarage();
+  else renderEvents();
+  updateHeader();
+}
+
+function switchTab(tab) {
+  if (!["battle", "shop", "garage", "events"].includes(tab)) return;
+  ui.tab = tab;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- Modals + economy actions ---------- */
+function openModal(html) {
+  const root = document.getElementById("modalRoot");
+  root.innerHTML = `<div class="modal-backdrop" data-modal-backdrop="1"><div class="modal">${html}</div></div>`;
+  document.body.style.overflow = "hidden";
+}
+function closeModal() {
+  document.getElementById("modalRoot").innerHTML = "";
+  document.body.style.overflow = "";
+}
+function toast(msg, sub = "") {
+  const root = document.getElementById("toastRoot");
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.innerHTML = `<div>${msg}</div>${sub ? `<div class="sub">${sub}</div>` : ""}`;
+  root.appendChild(el);
+  setTimeout(() => {
+    el.classList.add("fade-out");
+    setTimeout(() => el.remove(), 260);
+  }, 2900);
+}
+
+function openDeckModal() {
+  ui.deckDraft = [...state.deck];
+  renderDeckModal();
+}
+function renderDeckModal() {
+  const draft = ui.deckDraft || state.deck;
+  openModal(`
+    <div class="modal-head"><div><div class="eyebrow">Loadout</div><h2>Action Deck</h2></div><button class="modal-close" data-action="close-modal">×</button></div>
+    <div class="modal-body">
+      <div class="between"><span class="sub">Choose exactly three cards. Each has its own cooldown in a race.</span><span class="deck-count">${draft.length}/3</span></div>
+      <div class="deck-picker-grid">
+        ${CARDS.map(c => {
+          const on = draft.includes(c.id);
+          return `<button class="deck-pick ${on ? "selected" : ""}" style="--card-color:${c.color}" data-action="toggle-deck-card" data-card="${c.id}">
+            <span class="pick-icon">${iconHTML(c.icon, "icon")}</span>
+            <span><b>${c.name}</b><span>${c.desc}</span></span>
+            ${on ? `<span class="check">✓</span>` : ""}
+          </button>`;
+        }).join("")}
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" data-action="close-modal">CANCEL</button>
+        <button class="btn primary" data-action="save-deck" ${draft.length !== 3 ? "disabled" : ""}>SAVE LOADOUT</button>
+      </div>
+    </div>`);
+  hydrateIcons(document.getElementById("modalRoot"));
+}
+
+function openTameModal(worldId, secret = false) {
+  const car = secret ? getCar("cosmic") : getCar(getWorld(worldId).bossId);
+  const world = secret ? null : getWorld(worldId);
+  const enough = state.batteries >= TAME_COST;
+  openModal(`
+    <div class="modal-head"><div><div class="eyebrow ${secret ? "purple" : ""}">${secret ? "Secret Signal" : "Boss Restoration"}</div><h2>${secret ? "Tame Anomaly" : "Recruit Boss"}</h2></div><button class="modal-close" data-action="close-modal">×</button></div>
+    <div class="modal-body">
+      <div class="modal-car-stage"><div class="car-big">${carSVG(car)}</div></div>
+      <div class="between" style="margin-top:10px"><div><div style="font-family:var(--display);font-size:16px;text-transform:uppercase">${car.name}</div><span class="rarity ${car.rarity}" style="margin-top:4px">${car.rarity}</span></div><span class="tag amber">${iconHTML("spark", "icon")} ${powerScore(car.id)} PWR</span></div>
+      <div class="sub" style="margin-top:6px">${secret ? "Five encounters survived. The anomaly is stable enough to tame." : `The ${world.name} boss has been beaten. Rebuild its chassis and add it to your garage.`}</div>
+      <div class="confirm-row"><span>Restoration cost</span><b>${TAME_COST} batteries</b></div>
+      <div class="confirm-row"><span>Your batteries</span><b class="${enough ? "" : "red"}">${state.batteries}</b></div>
+      <div class="cost-line ${enough ? "" : "no"}">${iconHTML("battery", "icon")} ${TAME_COST}</div>
+      <div class="modal-actions">
+        <button class="btn ghost" data-action="close-modal">LATER</button>
+        <button class="btn primary" data-action="confirm-tame" data-secret="${secret ? "1" : "0"}" data-world="${worldId || ""}" ${enough ? "" : "disabled"}>${enough ? "TAME / RESTORE" : "NEED MORE BATTERIES"}</button>
+      </div>
+    </div>`);
+  hydrateIcons(document.getElementById("modalRoot"));
+}
+
+function openCrate() {
+  const price = 650;
+  if (state.cash < price) { toast("Not enough cash", "Win races or sell duplicate blueprints."); return; }
+  state.cash -= price;
+  state.crateOpens += 1;
+  const pool = CARS.filter(c => !c.boss && !c.secret && c.id !== "rookie");
+  const car = pick(pool);
+  const isNew = !state.owned.includes(car.id);
+  let refund = 0;
+  if (isNew) {
+    state.owned.push(car.id);
+    state.paint[car.id] = getPaint(car.id) || "gloss";
+  } else {
+    refund = 400;
+    state.cash += refund;
+  }
+  saveState();
+  openModal(`
+    <div class="modal-head"><div><div class="eyebrow cyan">Mystery Supply Crate</div><h2>Blueprint Drop</h2></div><button class="modal-close" data-action="close-modal">×</button></div>
+    <div class="modal-body">
+      <div class="crate-stage opening" id="crateStage">
+        <div class="crate-rings"></div>
+        <div class="crate-rays"></div>
+        <div class="crate-box">${crateSVG()}</div>
+        <div class="crate-hint">Decrypting blueprint…</div>
+        <div class="blueprint-wrap">
+          <div class="blueprint-card">
+            <div class="bp-car">${carSVG(car)}</div>
+            <div class="bp-name">${car.name}</div>
+            <div class="bp-meta"><span class="rarity ${car.rarity}">${car.rarity}</span></div>
+            <div class="bp-status">${isNew ? "NEW BLUEPRINT UNLOCKED" : `DUPLICATE // +${refund} CASH`}</div>
+          </div>
+          <div class="crate-result-copy"><b>${isNew ? "New car unlocked" : "Duplicate converted"}</b><span>${isNew ? `${car.name} is now in your garage.` : `The blueprint was already owned. +${fmt(refund)} cash.`}</span></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" data-action="close-modal">CLOSE</button>
+        <button class="btn primary" data-action="open-crate">OPEN ANOTHER · 650</button>
+      </div>
+    </div>`);
+  hydrateIcons(document.getElementById("modalRoot"));
+  setTimeout(() => {
+    const stage = document.getElementById("crateStage");
+    if (stage) {
+      stage.classList.remove("opening");
+      stage.classList.add("revealed");
+      const hint = stage.querySelector(".crate-hint");
+      if (hint) hint.remove();
+    }
+  }, 900);
+}
+
+function openPaintModal(finishId) {
+  const f = getFinish(finishId);
+  const car = getCar(state.selected);
+  const owned = state.ownedFinishes.includes(f.id);
+  const reqBlocked = f.req === "secret" && !state.secretTamed;
+  if (reqBlocked) { toast("Locked finish", "Tame the Cosmic Drifter to unlock Cosmic paint."); return; }
+  if (owned) {
+    state.paint[car.id] = f.id;
+    saveState();
+    closeModal();
+    renderGarage();
+    toast(`${f.name} applied`, `${car.name} is looking sharp.`);
+    return;
+  }
+  if (state.cash < f.cost) { toast("Not enough cash", `${f.name} costs ${fmt(f.cost)}.`); return; }
+  openModal(`
+    <div class="modal-head"><div><div class="eyebrow">Paint Vault</div><h2>Unlock Finish</h2></div><button class="modal-close" data-action="close-modal">×</button></div>
+    <div class="modal-body">
+      <div class="modal-car-stage"><div class="car-big">${carSVG(car, { paint: f.id })}</div></div>
+      <div class="between" style="margin-top:10px"><div><div style="font-family:var(--display);font-size:16px;text-transform:uppercase">${f.name} Finish</div><span class="sub">${f.desc}</span></div><span class="tag amber">${iconHTML("coin", "icon")} ${fmt(f.cost)}</span></div>
+      <div class="modal-actions">
+        <button class="btn ghost" data-action="close-modal">CANCEL</button>
+        <button class="btn primary" data-action="confirm-paint" data-finish="${f.id}">UNLOCK + APPLY</button>
+      </div>
+    </div>`);
+  hydrateIcons(document.getElementById("modalRoot"));
+}
+
+function openFuseModal() {
+  ui.donor = null;
+  renderFuseModal();
+}
+function renderFuseModal() {
+  const base = getCar(state.selected);
+  const bs = getStats(base.id);
+  const cost = 500 + (bs.level - 1) * 250;
+  const donors = state.owned.filter(id => id !== base.id && !getCar(id).boss && !getCar(id).secret);
+  const donor = ui.donor ? getCar(ui.donor) : null;
+  const maxed = bs.level >= 5;
+  openModal(`
+    <div class="modal-head"><div><div class="eyebrow purple">Fuse Machine</div><h2>Parts Fusion</h2></div><button class="modal-close" data-action="close-modal">×</button></div>
+    <div class="modal-body">
+      <div class="fuse-stage">
+        <div class="fuse-unit">${carSVG(base)}<div class="unit-label">${base.name}</div></div>
+        <div class="fuse-beam">+</div>
+        <div class="fuse-unit">${donor ? carSVG(donor) : `<span class="dim" style="font-size:9px;text-align:center;padding:8px">SELECT<br>DONOR</span>`}<div class="unit-label">${donor ? donor.name : "DONOR"}</div></div>
+      </div>
+      <div class="notice amber">${iconHTML("info", "icon")}<span>The donor is <b>permanently consumed</b>. The base car gains permanent stats and +1 level (max level 5).</span></div>
+      ${maxed ? `<div class="notice" style="margin-top:8px">${iconHTML("check", "icon")}<span>This car is already level 5.</span></div>` : `
+        <div class="between" style="margin-top:10px"><span class="setup-title">Choose Donor</span><span class="deck-count">${donors.length} AVAILABLE</span></div>
+        <div class="donor-grid">
+          ${donors.map(id => {
+            const c = getCar(id);
+            return `<button class="donor-card ${ui.donor === id ? "selected" : ""}" data-action="select-donor" data-car="${id}">${carSVG(c)}<span><b>${c.name}</b><span>${c.rarity} // LV ${getStats(id).level}</span></span></button>`;
+          }).join("") || `<div class="sub" style="grid-column:1/-1">No eligible donor cars.</div>`}
+        </div>
+        <div class="confirm-row"><span>Fusion cost</span><b>${iconHTML("coin", "icon")} ${fmt(cost)}</b></div>
+        <div class="confirm-row"><span>Permanent gain</span><b>+${4 + RARITY[base.rarity].order * 2} to all stats</b></div>
+        <div class="modal-actions">
+          <button class="btn ghost" data-action="close-modal">CANCEL</button>
+          <button class="btn primary" data-action="confirm-fuse" ${(!donor || state.cash < cost) ? "disabled" : ""}>FUSE PARTS</button>
+        </div>`}
+    </div>`);
+  hydrateIcons(document.getElementById("modalRoot"));
+}
+
+function handleAction(action, el) {
+  switch (action) {
+    case "close-modal": closeModal(); break;
+    case "set-mode":
+      state.mode = el.dataset.mode;
+      saveState(); renderBattle(); break;
+    case "start-quick":
+      startRace({ type: "quick", worldId: currentWorld().id });
+      break;
+    case "open-deck": openDeckModal(); break;
+    case "toggle-deck-card": {
+      const id = el.dataset.card;
+      const draft = ui.deckDraft || [];
+      if (draft.includes(id)) ui.deckDraft = draft.filter(x => x !== id);
+      else if (draft.length >= 3) { toast("Deck full", "Remove a card before adding another."); return; }
+      else ui.deckDraft = [...draft, id];
+      renderDeckModal();
+      break;
+    }
+    case "save-deck":
+      if ((ui.deckDraft || []).length === 3) {
+        state.deck = [...ui.deckDraft];
+        saveState(); closeModal(); render();
+        toast("Loadout saved", state.deck.map(id => getCard(id).name).join(" · "));
+      }
+      break;
+    case "open-crate": openCrate(); break;
+    case "buy-car": {
+      const car = getCar(el.dataset.car);
+      if (state.owned.includes(car.id)) { toast("Already owned"); break; }
+      if (state.cash < car.price) { toast("Not enough cash", `${car.name} costs ${fmt(car.price)}.`); break; }
+      state.cash -= car.price;
+      state.owned.push(car.id);
+      state.paint[car.id] = "gloss";
+      state.selected = car.id;
+      state.totalEarned += 0;
+      saveState(); renderShop();
+      toast("Car purchased", `${car.name} added to your garage.`);
+      break;
+    }
+    case "equip-car":
+    case "select-car": {
+      const id = el.dataset.car;
+      if (!state.owned.includes(id)) { toast("Not in garage"); break; }
+      state.selected = id;
+      saveState();
+      if (ui.tab === "events") renderEvents();
+      else if (ui.tab === "shop") renderShop();
+      else if (ui.tab === "garage") renderGarage();
+      else renderBattle();
+      toast("Ride equipped", getCar(id).name);
+      break;
+    }
+    case "buy-batteries":
+      if (state.cash < 600) { toast("Not enough cash"); break; }
+      state.cash -= 600; state.batteries += 5; saveState(); renderShop();
+      toast("Battery Cell ×5", "Added to restoration stock.");
+      break;
+    case "paint": openPaintModal(el.dataset.finish); break;
+    case "confirm-paint": {
+      const f = getFinish(el.dataset.finish);
+      if (state.cash < f.cost) { toast("Not enough cash"); break; }
+      state.cash -= f.cost;
+      if (!state.ownedFinishes.includes(f.id)) state.ownedFinishes.push(f.id);
+      state.paint[state.selected] = f.id;
+      saveState(); closeModal(); renderGarage();
+      toast(`${f.name} unlocked`, "Finish applied to your active car.");
+      break;
+    }
+    case "open-fuse": openFuseModal(); break;
+    case "select-donor":
+      ui.donor = el.dataset.car;
+      renderFuseModal();
+      break;
+    case "confirm-fuse": {
+      const base = getCar(state.selected);
+      const donor = ui.donor ? getCar(ui.donor) : null;
+      const bs = getStats(base.id);
+      const cost = 500 + (bs.level - 1) * 250;
+      if (!donor || !state.owned.includes(donor.id) || donor.id === base.id) { toast("Choose a valid donor"); break; }
+      if (bs.level >= 5) { toast("Max level reached"); break; }
+      if (state.cash < cost) { toast("Not enough cash"); break; }
+      state.cash -= cost;
+      const gain = 4 + RARITY[base.rarity].order * 2;
+      const b = state.carBoosts[base.id] || { speed: 0, handling: 0, armor: 0, level: 1 };
+      b.speed += gain; b.handling += gain; b.armor += gain; b.level += 1;
+      state.carBoosts[base.id] = b;
+      state.owned = state.owned.filter(id => id !== donor.id);
+      delete state.paint[donor.id];
+      if (state.selected === donor.id) state.selected = base.id;
+      saveState(); closeModal(); renderGarage();
+      toast("Fusion complete", `${donor.name} consumed. ${base.name} +${gain} all stats.`);
+      break;
+    }
+    case "tame-boss": openTameModal(el.dataset.world, false); break;
+    case "tame-secret": openTameModal(null, true); break;
+    case "confirm-tame": {
+      const secret = el.dataset.secret === "1";
+      if (state.batteries < TAME_COST) { toast("Need 25 batteries"); break; }
+      if (secret) {
+        if (state.secretWins < 5) { toast("Signal not stable"); break; }
+        state.batteries -= TAME_COST;
+        state.secretTamed = true;
+        if (!state.owned.includes("cosmic")) state.owned.push("cosmic");
+        state.paint.cosmic = "cosmic";
+        state.selected = "cosmic";
+      } else {
+        const world = getWorld(el.dataset.world);
+        if (!state.bossDefeated[world.id]) { toast("Boss not defeated"); break; }
+        state.batteries -= TAME_COST;
+        state.bossTamed[world.id] = true;
+        if (!state.owned.includes(world.bossId)) state.owned.push(world.bossId);
+        state.paint[world.bossId] = "gloss";
+        state.selected = world.bossId;
+      }
+      saveState(); closeModal(); renderEvents();
+      toast(secret ? "Cosmic Drifter tamed" : "Boss restored", "New car added to your garage.");
+      break;
+    }
+    case "race-boss": {
+      const world = getWorld(el.dataset.world);
+      const idx = WORLDS.findIndex(w => w.id === world.id);
+      if (idx >= state.unlockedWorlds) { toast("Sector locked"); break; }
+      startRace({ type: "boss", worldId: world.id });
+      break;
+    }
+    case "race-secret":
+      if (!secretUnlocked()) { toast("Signal encrypted"); break; }
+      startRace({ type: "secret", worldId: "cosmic" });
+      break;
+    case "use-card":
+      useCard(Number(el.dataset.index));
+      break;
+    case "fire-ultimate":
+      fireUltimate();
+      break;
+    case "close-results":
+      closeModal();
+      hideRace();
+      switchTab(ui.lastRace ? ui.lastRace.returnTab : "battle");
+      break;
+    case "race-again":
+      if (ui.lastRace) {
+        const cfg = { ...ui.lastRace.config };
+        closeModal(); hideRace(); startRace(cfg);
+      }
+      break;
+    case "go-events": closeModal(); hideRace(); switchTab("events"); break;
+    case "exit-race":
+      if (race && race.state !== "results") {
+        if (race.state !== "ending") {
+          race.state = "ending";
+          endRace("abandon");
+        }
+      }
+      break;
+    case "pause-race":
+      if (race && race.state === "running") { race.state = "paused"; race.last = performance.now(); renderPause(true); }
+      break;
+    case "resume-race":
+      if (race && race.state === "paused") { race.state = "running"; race.last = performance.now(); renderPause(false); }
+      break;
+    default: break;
+  }
+}
+
+document.addEventListener("click", (e) => {
+  const tabBtn = e.target.closest("nav [data-tab]");
+  if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
+  if (e.target.matches("[data-modal-backdrop]")) { closeModal(); return; }
+  const el = e.target.closest("[data-action]");
+  if (!el) return;
+  e.preventDefault();
+  handleAction(el.dataset.action, el);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (!race) return;
+  if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"].includes(e.code)) e.preventDefault();
+  if (e.code === "Escape") { if (race.state === "running") handleAction("pause-race", {}); else if (race.state === "paused") handleAction("resume-race", {}); return; }
+  if (race.state !== "running") return;
+  if (e.code === "ArrowLeft" || e.code === "KeyA") race.input.left = true;
+  if (e.code === "ArrowRight" || e.code === "KeyD") race.input.right = true;
+  if (e.code === "ArrowUp" || e.code === "KeyW") race.input.up = true;
+  if (e.code === "ArrowDown" || e.code === "KeyS") race.input.down = true;
+  if (e.code === "Space") race.input.brake = true;
+  if (e.code === "Digit1") useCard(0);
+  if (e.code === "Digit2") useCard(1);
+  if (e.code === "Digit3") useCard(2);
+  if (e.code === "KeyU") fireUltimate();
+});
+document.addEventListener("keyup", (e) => {
+  if (!race) return;
+  if (e.code === "ArrowLeft" || e.code === "KeyA") race.input.left = false;
+  if (e.code === "ArrowRight" || e.code === "KeyD") race.input.right = false;
+  if (e.code === "ArrowUp" || e.code === "KeyW") race.input.up = false;
+  if (e.code === "ArrowDown" || e.code === "KeyS") race.input.down = false;
+  if (e.code === "Space") race.input.brake = false;
+});
+
+/* ============================================================
+   TRACK + RACE ENGINE
+   ============================================================ */
+
+function seededRandom(seed) {
+  let a = seed >>> 0;
+  return function() {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function createTrack(world) {
+  const points = world.points;
+  const n = points.length;
+  const steps = 18;
+  const samples = [];
+  for (let i = 0; i < n; i++) {
+    const p0 = points[(i - 1 + n) % n];
+    const p1 = points[i];
+    const p2 = points[(i + 1) % n];
+    const p3 = points[(i + 2) % n];
+    for (let j = 0; j < steps; j++) {
+      const t = j / steps;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const x = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
+      const y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+      samples.push({ x, y, s: 0, nx: 0, ny: 0, angle: 0 });
+    }
+  }
+  let total = 0;
+  for (let i = 0; i < samples.length; i++) {
+    const p = samples[i];
+    const next = samples[(i + 1) % samples.length];
+    p.angle = Math.atan2(next.y - p.y, next.x - p.x);
+    p.nx = -Math.sin(p.angle);
+    p.ny = Math.cos(p.angle);
+    p.s = total;
+    total += Math.hypot(next.x - p.x, next.y - p.y);
+  }
+  return { samples, length: total, width: 112, world };
+}
+
+function nearestTrackPoint(track, x, y) {
+  let best = Infinity, bestI = 0;
+  const samples = track.samples;
+  for (let i = 0; i < samples.length; i++) {
+    const p = samples[i];
+    const dx = x - p.x, dy = y - p.y;
+    const d = dx * dx + dy * dy;
+    if (d < best) { best = d; bestI = i; }
+  }
+  return { i: bestI, dist: Math.sqrt(best), sample: samples[bestI] };
+}
+
+function offsetPath(samples, offset) {
+  const path = new Path2D();
+  samples.forEach((p, i) => {
+    const x = p.x + p.nx * offset;
+    const y = p.y + p.ny * offset;
+    if (i === 0) path.moveTo(x, y); else path.lineTo(x, y);
+  });
+  path.closePath();
+  return path;
+}
+
+function buildRaceBackground(world, track, seed) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 960; canvas.height = 720;
+  const ctx = canvas.getContext("2d");
+  const rng = seededRandom(seed + world.num * 733);
+  const theme = world.theme;
+  const width = track.width;
+  const samples = track.samples;
+  const mainPath = offsetPath(samples, 0);
+
+  const ground = ctx.createLinearGradient(0, 0, 960, 720);
+  ground.addColorStop(0, theme.ground1);
+  ground.addColorStop(0.52, theme.ground2);
+  ground.addColorStop(1, "#05080c");
+  ctx.fillStyle = ground;
+  ctx.fillRect(0, 0, 960, 720);
+
+  ctx.save();
+  ctx.globalAlpha = 0.32;
+  ctx.strokeStyle = rgba(theme.marker, 0.22);
+  ctx.lineWidth = 1;
+  for (let x = 0; x < 960; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 720); ctx.stroke(); }
+  for (let y = 0; y < 720; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(960, y); ctx.stroke(); }
+  ctx.restore();
+
+  for (let i = 0; i < 620; i++) {
+    const x = rng() * 960, y = rng() * 720;
+    const r = rng() * 2.2 + 0.3;
+    ctx.fillStyle = rng() < 0.25 ? rgba(theme.marker, 0.12) : `rgba(255,255,255,${rng() * 0.045})`;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  for (let i = 0; i < 16; i++) {
+    const x = rng() * 960, y = rng() * 720, rx = rng() * 105 + 35;
+    const fog = ctx.createRadialGradient(x, y, 0, x, y, rx);
+    fog.addColorStop(0, theme.fog);
+    fog.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = fog;
+    ctx.fillRect(x - rx, y - rx, rx * 2, rx * 2);
+  }
+
+  ctx.save();
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  ctx.shadowColor = theme.glow;
+  ctx.shadowBlur = 30;
+  ctx.strokeStyle = rgba(theme.glow, 0.13);
+  ctx.lineWidth = width + 84;
+  ctx.stroke(mainPath);
+  ctx.restore();
+
+  ctx.save();
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  ctx.strokeStyle = rgba(theme.edge, 0.7);
+  ctx.lineWidth = width + 31;
+  ctx.stroke(mainPath);
+  ctx.strokeStyle = "#181613";
+  ctx.lineWidth = width + 16;
+  ctx.stroke(mainPath);
+  ctx.strokeStyle = theme.dirt;
+  ctx.lineWidth = width;
+  ctx.stroke(mainPath);
+  ctx.restore();
+
+  for (let i = 0; i < samples.length; i += 1) {
+    const p = samples[i];
+    if (rng() < 0.24) {
+      const off = (rng() - 0.5) * (width - 15);
+      const x = p.x + p.nx * off + (rng() - 0.5) * 7;
+      const y = p.y + p.ny * off + (rng() - 0.5) * 7;
+      ctx.fillStyle = rng() < 0.55 ? "rgba(0,0,0,.16)" : rgba(theme.marker, 0.13);
+      ctx.beginPath(); ctx.arc(x, y, rng() * 2 + 0.5, 0, Math.PI * 2); ctx.fill();
+    }
+    if (rng() < 0.08) {
+      const off = (rng() - 0.5) * (width - 28);
+      ctx.strokeStyle = "rgba(0,0,0,.13)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(p.x + p.nx * off - p.nx * 6, p.y + p.ny * off - p.ny * 6);
+      ctx.lineTo(p.x + p.nx * off + p.nx * 7, p.y + p.ny * off + p.ny * 7);
+      ctx.stroke();
+    }
+  }
+
+  ctx.save();
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "rgba(0,0,0,.18)";
+  ctx.lineWidth = 9;
+  ctx.stroke(offsetPath(samples, -23));
+  ctx.stroke(offsetPath(samples, 23));
+  ctx.restore();
+
+  ctx.save();
+  ctx.lineJoin = "round";
+  ctx.setLineDash([2, 22]);
+  ctx.strokeStyle = rgba(theme.marker, 0.35);
+  ctx.lineWidth = 2;
+  ctx.stroke(offsetPath(samples, 0));
+  ctx.restore();
+
+  ctx.save();
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = rgba(theme.glow, 0.35);
+  ctx.lineWidth = 2;
+  ctx.stroke(offsetPath(samples, -(width / 2 - 2)));
+  ctx.strokeStyle = rgba(theme.marker, 0.22);
+  ctx.stroke(offsetPath(samples, width / 2 - 2));
+  ctx.restore();
+
+  const s0 = samples[0];
+  ctx.save();
+  ctx.translate(s0.x, s0.y);
+  ctx.rotate(s0.angle);
+  const cells = 10;
+  const cell = width / cells;
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < cells; col++) {
+      ctx.fillStyle = (row + col) % 2 ? "#e8edf4" : "#111820";
+      ctx.fillRect(-9 + row * 6, -width / 2 + col * cell, 6, cell + 0.4);
+    }
+  }
+  ctx.fillStyle = rgba(theme.marker, 0.85);
+  ctx.fillRect(-13, -width / 2, 2, width);
+  ctx.restore();
+
+  const poles = [18, 54, 91, 128, 165, 202, 235];
+  poles.forEach((idx, n) => {
+    const p = samples[idx % samples.length];
+    const side = n % 2 === 0 ? 1 : -1;
+    const px = p.x + p.nx * side * (width / 2 + 30);
+    const py = p.y + p.ny * side * (width / 2 + 30);
+    const glow = ctx.createRadialGradient(px, py, 2, px, py, 62);
+    glow.addColorStop(0, rgba(theme.glow, 0.7));
+    glow.addColorStop(0.18, rgba(theme.glow, 0.22));
+    glow.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(px, py, 62, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#10151c";
+    ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = rgba(theme.glow, 0.8);
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+  });
+
+  ctx.fillStyle = "rgba(0,0,0,.16)";
+  ctx.fillRect(0, 0, 960, 720);
+  const vignette = ctx.createRadialGradient(480, 340, 180, 480, 360, 620);
+  vignette.addColorStop(0, "rgba(0,0,0,0)");
+  vignette.addColorStop(0.7, "rgba(0,0,0,.16)");
+  vignette.addColorStop(1, "rgba(0,0,0,.55)");
+  ctx.fillStyle = vignette;
+  ctx.fillRect(0, 0, 960, 720);
+  return canvas;
+}
+
+function makeCarSprite(car, paint) {
+  const img = new Image();
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(carSVG(car, { paint }));
+  return img;
+}
+
+function makeRivalCar(world, index) {
+  const basePool = CARS.filter(c => !c.boss && !c.secret && c.id !== "rookie");
+  const base = basePool[(index + world.num) % basePool.length];
+  const palettes = [
+    { color: "#38bdf8", accent: "#f8fafc" },
+    { color: "#f97316", accent: "#111827" },
+    { color: "#a3e635", accent: "#0f172a" },
+    { color: "#f472b6", accent: "#fdf2f8" }
+  ];
+  const pal = palettes[index % palettes.length];
+  return {
+    ...base,
+    id: `rival-${world.id}-${index}`,
+    name: world.rivals[index] || `Rival ${index + 1}`,
+    color: pal.color,
+    accent: pal.accent,
+    rarity: base.rarity
+  };
+}
+
+function startRace(config) {
+  if (race && race.raf) cancelAnimationFrame(race.raf);
+  closeModal();
+  const world = getWorld(config.worldId);
+  const track = createTrack(world);
+  const type = config.type;
+  const laps = 2;
+  const playerCar = getCar(state.selected);
+  const playerStats = getStats(playerCar.id);
+  const playerPaint = getPaint(playerCar.id);
+  const player = {
+    isPlayer: true, def: playerCar, paint: playerPaint, name: "YOU", short: "YOU",
+    x: 0, y: 0, angle: 0, speed: 0, hp: 0, maxHp: 0, maxSpeed: 0, accel: 0,
+    handling: playerStats.handling, armor: playerStats.armor,
+    lap: 0, prevIdx: 0, pathIdx: 0, trackDist: 0, progress: 0,
+    lane: -18, finished: false, ko: false, stun: 0, shield: 0, boost: 0,
+    overcharge: 0, hitCd: 0, hitFlash: 0, offroad: false, spin: 0,
+    drawW: 31, drawH: 56, cooldowns: {}, sprite: makeCarSprite(playerCar, playerPaint)
+  };
+  player.maxHp = Math.round(105 + playerStats.armor * 0.2);
+  player.hp = player.maxHp;
+  player.maxSpeed = 208 + playerStats.speed * 1.28;
+  player.accel = 155 + playerStats.speed * 1.18;
+  const rivals = [];
+  const bossDef = type === "boss" || type === "secret" ? getCar(world.bossId) : null;
+  const rivalCount = 3;
+  for (let i = 0; i < rivalCount; i++) {
+    const def = i === 0 && bossDef ? bossDef : makeRivalCar(world, i);
+    const paint = def.boss ? (def.id === "warden" ? "neon" : "metallic") : ["gloss", "metallic", "neon", "matte"][i % 4];
+    const isBoss = !!(i === 0 && bossDef);
+    const baseStats = def.speed;
+    const rival = {
+      isPlayer: false, isBoss, def, paint, name: isBoss ? def.name : def.name,
+      short: isBoss ? "BOSS" : def.name,
+      x: 0, y: 0, angle: 0, speed: 0, hp: 0, maxHp: 0,
+      maxSpeed: (205 + baseStats * 1.2) * (0.91 + world.diff * 0.055) * (isBoss ? 1.035 : (0.965 + i * 0.018)),
+      accel: 130 + baseStats,
+      handling: def.handling, armor: def.armor,
+      lap: 0, prevIdx: 0, pathIdx: 0, trackDist: 0, progress: 0,
+      lane: i % 2 === 0 ? 20 : -20, skill: 0.92 + i * 0.025 + (isBoss ? 0.035 : 0),
+      finished: false, ko: false, stun: 0, shield: 0, boost: 0, overcharge: 0,
+      hitCd: 0, hitFlash: 0, offroad: false, spin: 0,
+      drawW: isBoss ? 34 : 30, drawH: isBoss ? 61 : 54,
+      cooldowns: {}, sprite: makeCarSprite(def, paint)
+    };
+    rival.maxHp = isBoss ? (type === "secret" ? 185 : 160) : 100 + Math.round((def.armor - 55) * 0.25);
+    rival.hp = rival.maxHp;
+    rivals.push(rival);
+  }
+
+  race = {
+    config: { ...config },
+    type, world, track, laps,
+    samples: track.samples,
+    player, rivals, cars: [player, ...rivals],
+    state: "countdown",
+    startAt: performance.now() + 3200,
+    startedAt: 0,
+    last: performance.now(),
+    raf: null,
+    elapsed: 0,
+    lapStart: 0,
+    lapTimes: [],
+    finishOrder: [],
+    input: { left: false, right: false, up: false, down: false, brake: false },
+    cooldowns: {},
+    effects: [], particles: [], hazards: [],
+    shake: 0, flash: 0, ultReady: false, ultUsed: false,
+    dustTimer: 0, lastHud: 0, position: 4,
+    background: buildRaceBackground(world, track, WORLDS.indexOf(world) + 1),
+    returnTab: type === "boss" || type === "secret" ? "events" : "battle"
+  };
+  CARDS.forEach(c => { race.cooldowns[c.id] = 0; player.cooldowns[c.id] = 0; });
+
+  const grid = [
+    { car: player, idx: 8, lane: -18 },
+    { car: rivals[0], idx: 14, lane: 18 },
+    { car: rivals[1], idx: 2, lane: -18 },
+    { car: rivals[2], idx: 20, lane: 18 }
+  ];
+  grid.forEach(g => {
+    const s = track.samples[g.idx % track.samples.length];
+    g.car.x = s.x + s.nx * g.lane;
+    g.car.y = s.y + s.ny * g.lane;
+    g.car.angle = s.angle;
+    g.car.prevIdx = g.idx;
+    g.car.pathIdx = g.idx;
+    g.car.trackDist = s.s;
+    g.car.lane = g.lane;
+  });
+
+  buildRaceUI();
+  document.getElementById("raceScreen").classList.add("active");
+  document.body.style.overflow = "hidden";
+  race.last = performance.now();
+  race.raf = requestAnimationFrame(raceLoop);
+  updateHUD();
+  attachDriveControls();
+}
+
+function buildRaceUI() {
+  const world = race.world;
+  const isBoss = race.type === "boss";
+  const isSecret = race.type === "secret";
+  const label = isSecret ? "COSMIC ANOMALY // ENCOUNTER " + (state.secretWins + 1) : isBoss ? "BOSS DUEL // " + getCar(world.bossId).name : "QUICK RACE // " + world.name;
+  const deck = state.deck.map((id, i) => {
+    const c = getCard(id);
+    return `<button class="race-card" data-action="use-card" data-index="${i}" style="--card-color:${c.color}">
+      <span class="rc-icon">${iconHTML(c.icon, "icon")}</span>
+      <span><b>${c.name}</b><span>${c.type}</span></span><span class="key">${i + 1}</span>
+    </button>`;
+  }).join("");
+  const manual = state.mode === "manual";
+  document.getElementById("raceScreen").innerHTML = `
+    <div class="race-top">
+      <div class="row" style="gap:5px">
+        <button class="race-exit" data-action="exit-race" aria-label="Exit race">×</button>
+        <button class="race-exit" data-action="pause-race" aria-label="Pause race" style="font-size:11px;letter-spacing:1px">II</button>
+      </div>
+      <div class="race-event"><b>${label}</b><span>${world.name} · ${race.laps} LAPS · NIGHT DIRT</span></div>
+      <div class="race-lap"><b><span id="raceLap">1</span><span style="color:var(--dim);font-size:10px">/${race.laps}</span></b><span><span class="pos" id="racePos">P4</span> · <span id="raceTime">0:00</span></span></div>
+    </div>
+    <div class="race-canvas-wrap">
+      <canvas id="raceCanvas" width="720" height="960"></canvas>
+      <div class="canvas-hud">
+        <span class="canvas-badge live">LIVE</span>
+        <span class="canvas-badge ${manual ? "" : "auto"}">${manual ? "MANUAL" : "AUTOPILOT"}</span>
+      </div>
+      <div class="race-countdown" id="raceCountdown"><b>3</b><span>HOLD THE LINE</span></div>
+      <div class="race-flash" id="raceFlash"></div>
+    </div>
+    <div class="race-bottom">
+      <div class="dash-row">
+        <div class="hp-wrap">
+          <div class="hp-label"><span>CHASSIS INTEGRITY</span><b id="raceHpText">100 / 100</b></div>
+          <div class="hp-track"><div class="hp-fill" id="raceHpFill" style="width:100%"></div></div>
+        </div>
+        <div class="speed-box"><b id="raceSpeed">0</b><span>MPH</span>
+          <div class="boost-line"><span class="status-dot" id="boostDot"></span><span class="status-dot" id="shieldDot"></span></div>
+        </div>
+      </div>
+      <div class="ultimate-row">
+        <div class="ult-meter">
+          <div class="ult-label"><span>ULTIMATE // MID-RACE 50%</span><b id="ultPct">0%</b></div>
+          <div class="ult-track"><div class="ult-fill" id="ultFill"></div></div>
+        </div>
+        <button class="ult-btn" id="ultBtn" data-action="fire-ultimate">ULTIMATE<br><span id="ultState">LOCKED</span></button>
+      </div>
+      <div class="race-cards">${deck}</div>
+      <div class="manual-pad ${manual ? "" : "hidden"}">
+        <div class="drive-pad">
+          <button class="drive-btn" data-drive="left" aria-label="Steer left">◀</button>
+          <button class="drive-btn" data-drive="right" aria-label="Steer right">▶</button>
+        </div>
+        <div class="drive-pad">
+          <button class="drive-btn gas" data-drive="up" aria-label="Accelerate">▲</button>
+          <button class="drive-btn brake" data-drive="down" aria-label="Brake">▼</button>
+        </div>
+      </div>
+    </div>`;
+  hydrateIcons(document.getElementById("raceScreen"));
+}
+
+function attachDriveControls() {
+  document.querySelectorAll("#raceScreen .drive-btn").forEach(btn => {
+    const key = btn.dataset.drive;
+    const press = e => {
+      e.preventDefault();
+      btn.classList.add("held");
+      if (race) race.input[key] = true;
+      try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+    };
+    const release = e => {
+      e.preventDefault();
+      btn.classList.remove("held");
+      if (race) race.input[key] = false;
+    };
+    btn.addEventListener("pointerdown", press);
+    btn.addEventListener("pointerup", release);
+    btn.addEventListener("pointercancel", release);
+    btn.addEventListener("pointerleave", e => { if (e.buttons === 0) release(e); });
+  });
+}
+
+function raceLoop(now) {
+  if (!race) return;
+  const dt = clamp((now - race.last) / 1000, 0, 0.033);
+  race.last = now;
+  if (race.state === "countdown") {
+    if (now >= race.startAt) {
+      race.state = "running";
+      race.startedAt = now;
+      race.goUntil = now + 850;
+      race.elapsed = 0;
+    }
+    updateCountdownDOM(now);
+  } else if (race.state === "running") {
+    race.elapsed += dt;
+    updatePlayer(dt);
+    if (race.state === "running") race.rivals.forEach(r => updateRival(r, dt));
+    if (race.state === "running") updateCollisions(dt);
+    if (race.state === "running") updateHazards(dt);
+    updateEffects(dt);
+    updateParticles(dt);
+    updateUltimate();
+    updateHUD();
+    updateCountdownDOM(now);
+    if (race.state === "running" && race.player.finished) endRace("finish");
+    if (race.state === "running" && race.player.hp <= 0 && !race.player.ko) knockoutCar(race.player);
+  } else if (race.state === "paused") {
+    updateCountdownDOM(now);
+  }
+  drawRace(now);
+  if (race && race.state !== "results") race.raf = requestAnimationFrame(raceLoop);
+}
+
+function curveFactor(car) {
+  const N = race.samples.length;
+  const a = race.samples[(car.pathIdx + 2) % N];
+  const b = race.samples[(car.pathIdx + 11) % N];
+  const turn = Math.abs(normAngle(b.angle - a.angle));
+  return clamp(1 - turn * 0.62, 0.58, 1);
+}
+
+function tickCarTimers(car, dt) {
+  car.stun = Math.max(0, car.stun - dt);
+  car.shield = Math.max(0, car.shield - dt);
+  car.boost = Math.max(0, car.boost - dt);
+  car.overcharge = Math.max(0, car.overcharge - dt);
+  car.hitCd = Math.max(0, car.hitCd - dt);
+  car.hitFlash = Math.max(0, car.hitFlash - dt);
+  car.spin = Math.max(0, car.spin - dt);
+  if (car.isPlayer) {
+    Object.keys(race.cooldowns).forEach(id => { race.cooldowns[id] = Math.max(0, race.cooldowns[id] - dt); });
+  }
+}
+
+function updatePlayer(dt) {
+  const p = race.player;
+  if (p.finished || p.ko) return;
+  tickCarTimers(p, dt);
+  const input = race.input;
+  const nearBefore = nearestTrackPoint(race.track, p.x, p.y);
+  const onRoad = nearBefore.dist < race.track.width * 0.53;
+  const speedRatio = clamp(p.speed / 130, 0.18, 1.25);
+  let steer = 0;
+  let maxSpeed = p.maxSpeed;
+  if (p.boost > 0) maxSpeed *= 1.31;
+  if (p.overcharge > 0) maxSpeed *= 1.17;
+
+  if (state.mode === "auto") {
+    const N = race.samples.length;
+    const look = Math.round(7 + p.speed / 62);
+    const target = race.samples[(p.pathIdx + look) % N];
+    const desired = Math.atan2(target.y - p.y, target.x - p.x);
+    steer = clamp(normAngle(desired - p.angle) * 2.4, -1, 1);
+    let targetSpeed = maxSpeed * curveFactor(p) * (p.stun > 0 ? 0.28 : 1) * (onRoad ? 1 : 0.44);
+    p.speed += (targetSpeed - p.speed) * clamp(dt * 2.7, 0, 1);
+  } else {
+    if (input.left) steer -= 1;
+    if (input.right) steer += 1;
+    let throttle = input.up ? 1 : 0;
+    if (input.brake) throttle = 0;
+    if (throttle) p.speed += p.accel * dt;
+    else p.speed -= p.speed * 0.45 * dt;
+    if (input.down || input.brake) p.speed -= 430 * dt;
+    if (p.stun > 0) p.speed *= (1 - 1.8 * dt);
+    p.speed = clamp(p.speed, 0, maxSpeed);
+  }
+
+  const turnRate = (1.9 + p.handling * 0.012) * clamp(0.3 + p.speed / 190, 0.28, 1.12) * (p.stun > 0 ? 0.34 : 1);
+  p.angle += steer * turnRate * dt;
+  p.x += Math.cos(p.angle) * p.speed * dt;
+  p.y += Math.sin(p.angle) * p.speed * dt;
+
+  const near = nearestTrackPoint(race.track, p.x, p.y);
+  p.offroad = near.dist > race.track.width * 0.55;
+  if (p.offroad) {
+    p.speed *= (1 - 1.75 * dt);
+    race.dustTimer -= dt;
+    if (race.dustTimer <= 0) {
+      race.dustTimer = 0.04;
+      spawnDust(p.x - Math.cos(p.angle) * 16, p.y - Math.sin(p.angle) * 16, race.world.theme.dirt, 1.2);
+    }
+  }
+  if (Math.abs(steer) > 0.6 && p.speed > 120 && Math.random() < 0.3) {
+    spawnDust(p.x - Math.cos(p.angle) * 17 + rand(-5, 5), p.y - Math.sin(p.angle) * 17 + rand(-5, 5), race.world.theme.edge, 0.65);
+  }
+  updateProgress(p, near);
+}
+
+function updateRival(car, dt) {
+  if (car.finished || car.ko) return;
+  tickCarTimers(car, dt);
+  const N = race.samples.length;
+  const look = Math.round(7 + car.speed / 68);
+  const base = race.samples[(car.pathIdx + look) % N];
+  const lane = car.lane + Math.sin(race.elapsed * 0.8 + car.pathIdx * 0.08) * 4;
+  const tx = base.x + base.nx * lane;
+  const ty = base.y + base.ny * lane;
+  const desired = Math.atan2(ty - car.y, tx - car.x);
+  const steer = clamp(normAngle(desired - car.angle) * 2.1, -1, 1);
+  const turnRate = (1.75 + car.handling * 0.011) * clamp(0.35 + car.speed / 195, 0.3, 1.08) * (car.stun > 0 ? 0.3 : 1);
+  car.angle += steer * turnRate * dt;
+
+  let targetSpeed = car.maxSpeed * car.skill * curveFactor(car) * (car.stun > 0 ? 0.3 : 1) * (car.offroad ? 0.56 : 1);
+  if (car.boost > 0) targetSpeed *= 1.18;
+  if (car.overcharge > 0) targetSpeed *= 1.12;
+  if (!car.isBoss) {
+    const diff = race.player.progress - car.progress;
+    if (diff > 0.035) targetSpeed *= 1.025;
+    else if (diff < -0.04) targetSpeed *= 0.985;
+  }
+  car.speed += (targetSpeed - car.speed) * clamp(dt * 1.9, 0, 1);
+  car.x += Math.cos(car.angle) * car.speed * dt;
+  car.y += Math.sin(car.angle) * car.speed * dt;
+  const near = nearestTrackPoint(race.track, car.x, car.y);
+  car.offroad = near.dist > race.track.width * 0.55;
+  if (car.offroad) car.speed *= (1 - 1.4 * dt);
+  if (car.spin > 0) car.angle += dt * 3.2;
+  if (Math.random() < 0.08 && car.speed > 110) spawnDust(car.x - Math.cos(car.angle) * 16, car.y - Math.sin(car.angle) * 16, race.world.theme.dirt, 0.45);
+  updateProgress(car, near);
+}
+
+function updateProgress(car, near) {
+  const N = race.samples.length;
+  const prevLap = car.lap;
+  if (car.prevIdx > N * 0.78 && near.i < N * 0.22) car.lap += 1;
+  else if (car.prevIdx < N * 0.22 && near.i > N * 0.78 && car.lap > 0) car.lap -= 1;
+  car.prevIdx = near.i;
+  car.pathIdx = near.i;
+  car.trackDist = car.lap * race.track.length + near.sample.s;
+  car.progress = clamp(car.trackDist / (race.track.length * race.laps), 0, 1);
+  if (car.isPlayer && car.lap > prevLap) {
+    const lapTime = race.elapsed - race.lapStart;
+    if (lapTime > 2) race.lapTimes.push(lapTime);
+    race.lapStart = race.elapsed;
+    spawnText(car.x, car.y - 30, "LAP " + Math.min(car.lap, race.laps), "#fbbf24", 0.9);
+  }
+  if (car.lap >= race.laps && !car.finished) finishCar(car);
+}
+
+function finishCar(car) {
+  if (car.finished || car.ko) return;
+  car.finished = true;
+  car.speed = 0;
+  if (!race.finishOrder.includes(car)) race.finishOrder.push(car);
+  if (car.isPlayer) {
+    race.shake = 8;
+    race.flash = 0.3;
+  }
+}
+
+function getPosition() {
+  const p = race.player;
+  const playerFinish = race.finishOrder.indexOf(p);
+  if (playerFinish >= 0) return playerFinish + 1;
+  let pos = 1;
+  race.rivals.forEach(r => {
+    if (!r.ko && (r.finished || r.trackDist > p.trackDist + 1)) pos++;
+  });
+  return pos;
+}
+
+function updateCollisions(dt) {
+  const cars = race.cars;
+  for (let i = 0; i < cars.length; i++) {
+    for (let j = i + 1; j < cars.length; j++) {
+      const a = cars[i], b = cars[j];
+      if (a.ko || b.ko || a.finished || b.finished) continue;
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const dist = Math.hypot(dx, dy);
+      const minDist = 22;
+      if (dist < minDist && dist > 0.01) {
+        const push = (minDist - dist) * 0.52;
+        const nx = dx / dist, ny = dy / dist;
+        a.x -= nx * push; a.y -= ny * push;
+        b.x += nx * push; b.y += ny * push;
+        const rel = Math.abs(a.speed - b.speed) + 25;
+        if (a.hitCd <= 0 && b.hitCd <= 0) {
+          a.hitCd = 0.9; b.hitCd = 0.9;
+          const dmg = 3.2 + rel * 0.022;
+          const aDmg = dmg * (b.isBoss ? 1.35 : 1);
+          const bDmg = dmg * (a.isBoss ? 1.35 : 1);
+          damageCar(a, aDmg, b);
+          damageCar(b, bDmg, a);
+          race.shake = Math.min(20, race.shake + 4.5);
+          spawnSparks((a.x + b.x) / 2, (a.y + b.y) / 2, 7);
+          if (race.state !== "running") return;
+        }
+      }
+    }
+  }
+}
+
+function damageCar(car, amount, source) {
+  if (!car || car.ko) return;
+  if (car.shield > 0) {
+    if (car.isPlayer) spawnText(car.x, car.y - 28, "BLOCKED", "#86efac", 0.7);
+    return;
+  }
+  car.hp = Math.max(0, car.hp - amount);
+  car.hitFlash = 0.26;
+  if (car.isPlayer) {
+    race.shake = Math.min(24, race.shake + 6);
+    race.flash = Math.max(race.flash, 0.12);
+    spawnText(car.x, car.y - 30, "-" + Math.round(amount) + " HP", "#fca5a5", 0.7);
+  }
+  if (car.hp <= 0) knockoutCar(car);
+}
+
+function knockoutCar(car) {
+  if (car.ko) return;
+  car.ko = true;
+  car.speed = 0;
+  car.hp = 0;
+  spawnSparks(car.x, car.y, 18);
+  spawnText(car.x, car.y - 30, "KO", "#f87171", 1.4);
+  if (car.isPlayer) {
+    race.flash = 0.8;
+    race.shake = 22;
+    endRace("ko");
+  }
+}
+
+function updateHazards(dt) {
+  race.hazards.forEach(h => h.life -= dt);
+  race.hazards = race.hazards.filter(h => h.life > 0);
+  race.rivals.forEach(r => {
+    if (r.ko || r.finished || r.spin > 0) return;
+    race.hazards.forEach(h => {
+      if (h.hit.has(r)) return;
+      const d = Math.hypot(r.x - h.x, r.y - h.y);
+      if (d < h.r + 12) {
+        h.hit.add(r);
+        r.spin = 1.4;
+        r.stun = 0.8;
+        r.speed *= 0.55;
+        damageCar(r, 12);
+        spawnText(r.x, r.y - 25, "SLICKED", "#cbd5e1", 0.8);
+      }
+    });
+  });
+}
+
+function spawnDust(x, y, color, size = 1) {
+  race.particles.push({ x, y, vx: rand(-18, 18), vy: rand(-18, 18), life: rand(0.4, 0.9), max: 0.9, color: color || "#6b5a4b", size: (3 + Math.random() * 6) * size, type: "dust" });
+}
+
+function spawnSparks(x, y, count) {
+  for (let i = 0; i < count; i++) {
+    const a = rand(0, Math.PI * 2), s = rand(40, 180);
+    race.particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rand(0.25, 0.6), max: 0.6, color: Math.random() < 0.5 ? "#fbbf24" : "#f8fafc", size: rand(1, 2.6), type: "spark" });
+  }
+}
+
+function spawnRing(x, y, color, radius = 80, life = 0.6) {
+  race.effects.push({ type: "ring", x, y, color, radius, life, maxLife: life });
+}
+function spawnText(x, y, text, color = "#f8fafc", life = 0.8) {
+  race.effects.push({ type: "text", x, y, text, color, life, maxLife: life });
+}
+
+function updateEffects(dt) {
+  race.effects.forEach(e => e.life -= dt);
+  race.effects = race.effects.filter(e => e.life > 0);
+  race.flash = Math.max(0, race.flash - dt * 2.5);
+  race.shake = Math.max(0, race.shake - dt * 34);
+}
+
+function updateParticles(dt) {
+  race.particles.forEach(p => {
+    p.life -= dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.vx *= (1 - 1.2 * dt);
+    p.vy *= (1 - 1.2 * dt);
+    if (p.type === "dust") p.size += dt * 5;
+  });
+  race.particles = race.particles.filter(p => p.life > 0);
+}
+
+function updateUltimate() {
+  if (!race || race.player.ko) return;
+  const charge = race.ultUsed ? 0 : clamp(race.player.progress * 200, 0, 100);
+  race.ultCharge = charge;
+  const ready = charge >= 99.5 && !race.ultUsed && race.state === "running";
+  if (ready && !race.ultReady) {
+    race.ultReady = true;
+    spawnText(race.player.x, race.player.y - 34, "ULTIMATE READY", "#fbbf24", 1.4);
+    spawnRing(race.player.x, race.player.y, "#f59e0b", 75, 0.8);
+  }
+  if (!ready) race.ultReady = false;
+}
+
+function useCard(index) {
+  if (!race || race.state !== "running") return;
+  const id = state.deck[index];
+  if (!id) return;
+  const def = getCard(id);
+  const cd = race.cooldowns[id] || 0;
+  if (cd > 0) return;
+  race.cooldowns[id] = def.cooldown;
+  const p = race.player;
+  const rivals = race.rivals.filter(r => !r.ko && !r.finished);
+  switch (id) {
+    case "nitro":
+      p.boost = 2.4;
+      p.speed += 78;
+      spawnRing(p.x, p.y, "#f59e0b", 55, 0.55);
+      spawnText(p.x, p.y - 30, "NITRO", "#fbbf24", 0.9);
+      break;
+    case "repair":
+      p.hp = Math.min(p.maxHp, p.hp + 30);
+      spawnRing(p.x, p.y, "#22c55e", 52, 0.65);
+      spawnText(p.x, p.y - 30, "+30 HP", "#86efac", 0.9);
+      break;
+    case "shield":
+      p.shield = 6;
+      spawnRing(p.x, p.y, "#38bdf8", 48, 0.7);
+      spawnText(p.x, p.y - 30, "AEGIS", "#7dd3fc", 0.9);
+      break;
+    case "emp":
+      rivals.forEach(r => {
+        r.stun = 2.4;
+        r.speed *= 0.55;
+        spawnRing(r.x, r.y, "#a855f7", 32, 0.65);
+      });
+      spawnRing(p.x, p.y, "#a855f7", 260, 0.8);
+      spawnText(p.x, p.y - 32, "EMP PULSE", "#d8b4fe", 1);
+      race.flash = 0.25;
+      break;
+    case "ram": {
+      let target = null, best = 260;
+      rivals.forEach(r => {
+        const d = Math.hypot(r.x - p.x, r.y - p.y);
+        if (d < best) { best = d; target = r; }
+      });
+      if (target) {
+        const a = Math.atan2(target.y - p.y, target.x - p.x);
+        target.speed *= 0.5;
+        target.stun = 0.8;
+        target.angle += rand(-0.3, 0.3);
+        damageCar(target, 28);
+        p.speed += 42;
+        spawnSparks(target.x, target.y, 16);
+        spawnRing(target.x, target.y, "#ef4444", 45, 0.55);
+        spawnText(target.x, target.y - 30, "RAMMED", "#fca5a5", 0.9);
+        race.shake = Math.min(24, race.shake + 8);
+      } else {
+        spawnText(p.x, p.y - 30, "NO TARGET", "#94a3b8", 0.7);
+      }
+      break;
+    }
+    case "slick": {
+      const x = p.x - Math.cos(p.angle) * 62;
+      const y = p.y - Math.sin(p.angle) * 62;
+      race.hazards.push({ x, y, r: 24, life: 15, hit: new Set() });
+      spawnText(p.x, p.y - 30, "SLICK", "#cbd5e1", 0.8);
+      break;
+    }
+    case "smoke":
+      rivals.forEach(r => {
+        if (Math.hypot(r.x - p.x, r.y - p.y) < 290) {
+          r.stun = Math.max(r.stun, 1.8);
+          r.speed *= 0.5;
+          spawnRing(r.x, r.y, "#94a3b8", 30, 0.5);
+        }
+      });
+      for (let i = 0; i < 6; i++) spawnDust(p.x + rand(-20, 20), p.y + rand(-20, 20), "#94a3b8", 2.2);
+      spawnText(p.x, p.y - 30, "SMOKE", "#e2e8f0", 0.8);
+      break;
+    case "surge":
+      p.overcharge = 4;
+      p.speed += 35;
+      spawnRing(p.x, p.y, "#67e8f9", 55, 0.6);
+      spawnText(p.x, p.y - 30, "OVERCHARGE", "#a5f3fc", 0.9);
+      break;
+  }
+  updateHUD();
+}
+
+function fireUltimate() {
+  if (!race || race.state !== "running" || !race.ultReady || race.ultUsed) return;
+  race.ultUsed = true;
+  race.ultReady = false;
+  race.ultCharge = 0;
+  const p = race.player;
+  p.boost = Math.max(p.boost, 1.2);
+  p.shield = Math.max(p.shield, 1.2);
+  race.flash = 0.7;
+  race.shake = 20;
+  spawnRing(p.x, p.y, "#fde68a", 330, 0.9);
+  spawnText(p.x, p.y - 36, "SOLAR LANCE", "#fde68a", 1.6);
+  race.rivals.forEach(r => {
+    if (r.ko || r.finished) return;
+    race.effects.push({ type: "lightning", target: r, life: 0.9, maxLife: 0.9, seed: Math.random() * 100 });
+    damageCar(r, 44, p);
+    r.stun = 2.5;
+    r.speed *= 0.32;
+    spawnRing(r.x, r.y, "#fbbf24", 42, 0.7);
+    spawnSparks(r.x, r.y, 12);
+  });
+  updateHUD();
+}
+
+function formatTime(seconds) {
+  const s = Math.max(0, Math.floor(seconds));
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+}
+
+function updateCountdownDOM(now) {
+  const el = document.getElementById("raceCountdown");
+  if (!el || !race) return;
+  let html = "";
+  if (race.state === "countdown") {
+    const remain = Math.max(1, Math.ceil((race.startAt - now) / 1000));
+    html = `<b>${remain}</b><span>HOLD THE LINE</span>`;
+  } else if (race.state === "running" && now < race.goUntil) {
+    html = `<b style="color:#86efac">GO</b><span>THROTTLE DOWN</span>`;
+  }
+  if (html) {
+    el.style.display = "flex";
+    if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; }
+  } else {
+    el.style.display = "none";
+  }
+}
+
+function updateHUD() {
+  if (!race) return;
+  const p = race.player;
+  const lapEl = document.getElementById("raceLap");
+  const posEl = document.getElementById("racePos");
+  const timeEl = document.getElementById("raceTime");
+  const hpFill = document.getElementById("raceHpFill");
+  const hpText = document.getElementById("raceHpText");
+  const speedEl = document.getElementById("raceSpeed");
+  const ultFill = document.getElementById("ultFill");
+  const ultPct = document.getElementById("ultPct");
+  const ultBtn = document.getElementById("ultBtn");
+  const ultState = document.getElementById("ultState");
+  if (lapEl) lapEl.textContent = Math.min(race.laps, p.lap + 1);
+  if (posEl) posEl.textContent = "P" + getPosition();
+  if (timeEl) timeEl.textContent = formatTime(race.elapsed);
+  if (hpFill) hpFill.style.width = clamp(p.hp / p.maxHp * 100, 0, 100) + "%";
+  if (hpText) hpText.textContent = Math.max(0, Math.round(p.hp)) + " / " + p.maxHp;
+  if (speedEl) speedEl.textContent = Math.round(p.speed * 0.54);
+  if (ultFill) ultFill.style.width = (race.ultCharge || 0) + "%";
+  if (ultPct) ultPct.textContent = race.ultUsed ? "USED" : Math.round(race.ultCharge || 0) + "%";
+  if (ultBtn) {
+    ultBtn.classList.toggle("ready", !!race.ultReady);
+    if (ultState) ultState.textContent = race.ultUsed ? "SPENT" : race.ultReady ? "READY" : "LOCKED";
+  }
+  const boostDot = document.getElementById("boostDot");
+  const shieldDot = document.getElementById("shieldDot");
+  if (boostDot) boostDot.classList.toggle("on", p.boost > 0 || p.overcharge > 0);
+  if (shieldDot) shieldDot.classList.toggle("shield", p.shield > 0);
+  document.querySelectorAll("#raceScreen .race-card").forEach((el, i) => {
+    const id = state.deck[i];
+    const cd = race.cooldowns[id] || 0;
+    el.classList.toggle("cooling", cd > 0.05);
+    el.dataset.cd = Math.ceil(cd);
+  });
+}
+
+function drawRace(now) {
+  const canvas = document.getElementById("raceCanvas");
+  if (!canvas || !race) return;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, 720, 960);
+  ctx.save();
+  // Portrait presentation: rotate the landscape circuit 90° so it fills a phone screen.
+  ctx.translate(360, 480);
+  ctx.rotate(-Math.PI / 2);
+  ctx.translate(-480, -360);
+  if (race.shake > 0.2) ctx.translate(rand(-race.shake, race.shake), rand(-race.shake, race.shake));
+  ctx.drawImage(race.background, 0, 0);
+
+  race.hazards.forEach(h => {
+    const g = ctx.createRadialGradient(h.x, h.y, 2, h.x, h.y, h.r + 12);
+    g.addColorStop(0, "rgba(5,8,12,.9)");
+    g.addColorStop(0.55, "rgba(15,23,42,.7)");
+    g.addColorStop(1, "rgba(15,23,42,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(h.x, h.y, h.r + 12, h.r * 0.72, 0.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(148,163,184,.15)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  race.cars.forEach(car => { if (!car.ko) drawHeadlights(ctx, car, car.isPlayer ? 1 : 0.16); });
+  drawParticles(ctx, "dust");
+  race.cars.filter(c => !c.isPlayer).forEach(car => drawRaceCar(ctx, car));
+  drawRaceCar(ctx, race.player);
+  drawEffects(ctx);
+  drawParticles(ctx, "spark");
+
+  const vignette = ctx.createRadialGradient(480, 360, 240, 480, 360, 620);
+  vignette.addColorStop(0, "rgba(0,0,0,0)");
+  vignette.addColorStop(0.72, "rgba(0,0,0,.08)");
+  vignette.addColorStop(1, "rgba(0,0,0,.5)");
+  ctx.fillStyle = vignette;
+  ctx.fillRect(0, 0, 960, 720);
+
+  if (race.flash > 0.01) {
+    ctx.fillStyle = `rgba(255,250,230,${race.flash * 0.42})`;
+    ctx.fillRect(0, 0, 960, 720);
+  }
+
+  if (race.state === "countdown") {
+    const pulse = 0.5 + Math.sin(now / 180) * 0.5;
+    ctx.strokeStyle = `rgba(245,158,11,${0.08 + pulse * 0.08})`;
+    ctx.lineWidth = 18;
+    ctx.strokeRect(9, 9, 942, 702);
+  }
+  ctx.restore();
+  drawScreenLabels(ctx);
+}
+
+function worldToScreen(x, y) {
+  return { x: y, y: 960 - x };
+}
+
+function drawScreenLabels(ctx) {
+  if (!race) return;
+  race.effects.forEach(e => {
+    if (e.type !== "text") return;
+    const a = clamp(e.life / e.maxLife, 0, 1);
+    const s = worldToScreen(e.x, e.y);
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, a * 2);
+    ctx.fillStyle = e.color;
+    ctx.font = "900 15px Arial";
+    ctx.textAlign = "center";
+    ctx.shadowColor = "rgba(0,0,0,.8)";
+    ctx.shadowBlur = 6;
+    ctx.fillText(e.text, s.x, s.y - (1 - a) * 26);
+    ctx.restore();
+  });
+  const p = race.player;
+  if (p && !p.ko) {
+    const s = worldToScreen(p.x, p.y);
+    ctx.save();
+    ctx.fillStyle = "#67e8f9";
+    ctx.font = "900 10px Arial";
+    ctx.textAlign = "center";
+    ctx.shadowColor = "rgba(0,0,0,.9)";
+    ctx.shadowBlur = 5;
+    ctx.fillText("YOU", s.x, s.y - 34);
+    ctx.beginPath();
+    ctx.moveTo(s.x, s.y - 29);
+    ctx.lineTo(s.x - 4, s.y - 23);
+    ctx.lineTo(s.x + 4, s.y - 23);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  race.cars.forEach(car => {
+    if (car.ko || (!car.isPlayer && !car.isBoss)) return;
+    const s = worldToScreen(car.x, car.y);
+    const w = car.isBoss ? 46 : 34;
+    const hp = clamp(car.hp / car.maxHp, 0, 1);
+    const y = car.isPlayer ? s.y - 18 : s.y - 26;
+    ctx.save();
+    ctx.fillStyle = "rgba(2,6,10,.72)";
+    ctx.fillRect(s.x - w / 2, y, w, 4);
+    ctx.fillStyle = hp > 0.55 ? "#22c55e" : hp > 0.25 ? "#f59e0b" : "#ef4444";
+    ctx.fillRect(s.x - w / 2, y, w * hp, 4);
+    if (car.isBoss) {
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "900 8px Arial";
+      ctx.textAlign = "center";
+      ctx.shadowColor = "rgba(0,0,0,.9)";
+      ctx.shadowBlur = 4;
+      ctx.fillText("BOSS", s.x, y - 4);
+    }
+    ctx.restore();
+  });
+}
+
+function drawHeadlights(ctx, car, alpha) {
+  const angle = car.angle;
+  const front = car.drawH * 0.43;
+  const fx = car.x + Math.cos(angle) * front;
+  const fy = car.y + Math.sin(angle) * front;
+  const len = 150 + car.speed * 0.22;
+  const spread = 0.21;
+  ctx.save();
+  ctx.globalCompositeOperation = "screen";
+  [-6.3, 6.3].forEach(off => {
+    const lx = fx + Math.cos(angle + Math.PI / 2) * off;
+    const ly = fy + Math.sin(angle + Math.PI / 2) * off;
+    const grad = ctx.createRadialGradient(lx, ly, 2, lx, ly, len);
+    grad.addColorStop(0, `rgba(255,239,196,${0.62 * alpha})`);
+    grad.addColorStop(0.18, `rgba(255,226,160,${0.3 * alpha})`);
+    grad.addColorStop(0.62, `rgba(255,205,110,${0.09 * alpha})`);
+    grad.addColorStop(1, "rgba(255,190,70,0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(lx, ly);
+    ctx.lineTo(lx + Math.cos(angle - spread) * len, ly + Math.sin(angle - spread) * len);
+    ctx.lineTo(lx + Math.cos(angle + spread) * len, ly + Math.sin(angle + spread) * len);
+    ctx.closePath();
+    ctx.fill();
+
+    const core = ctx.createRadialGradient(lx, ly, 0, lx, ly, len * 0.65);
+    core.addColorStop(0, `rgba(255,250,224,${0.34 * alpha})`);
+    core.addColorStop(0.35, `rgba(255,220,130,${0.11 * alpha})`);
+    core.addColorStop(1, "rgba(255,200,80,0)");
+    ctx.fillStyle = core;
+    ctx.beginPath();
+    ctx.moveTo(lx, ly);
+    ctx.lineTo(lx + Math.cos(angle - spread * 0.42) * len * 0.78, ly + Math.sin(angle - spread * 0.42) * len * 0.78);
+    ctx.lineTo(lx + Math.cos(angle + spread * 0.42) * len * 0.78, ly + Math.sin(angle + spread * 0.42) * len * 0.78);
+    ctx.closePath();
+    ctx.fill();
+  });
+  ctx.restore();
+}
+
+function drawRaceCar(ctx, car) {
+  if (!car) return;
+  const sprite = car.sprite;
+  ctx.save();
+  if (car.isBoss && !car.ko) {
+    const aura = ctx.createRadialGradient(car.x, car.y, 4, car.x, car.y, 40);
+    aura.addColorStop(0, rgba(car.def.accent || "#f59e0b", 0.2));
+    aura.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = aura;
+    ctx.beginPath(); ctx.arc(car.x, car.y, 40, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.translate(car.x, car.y);
+  ctx.rotate(car.angle + Math.PI / 2);
+  if (car.ko) ctx.globalAlpha = 0.24;
+  if (car.hitFlash > 0) ctx.globalAlpha = 0.6;
+  if (sprite && sprite.complete && sprite.naturalWidth) {
+    ctx.drawImage(sprite, -car.drawW / 2, -car.drawH / 2, car.drawW, car.drawH);
+  } else {
+    ctx.fillStyle = car.def.color || "#94a3b8";
+    ctx.beginPath();
+    ctx.roundRect(-car.drawW / 2, -car.drawH / 2, car.drawW, car.drawH, 7);
+    ctx.fill();
+    ctx.fillStyle = "#fef3c7";
+    ctx.fillRect(-car.drawW * 0.3, -car.drawH * 0.38, car.drawW * 0.18, 3);
+    ctx.fillRect(car.drawW * 0.12, -car.drawH * 0.38, car.drawW * 0.18, 3);
+  }
+  ctx.restore();
+
+  if (car.shield > 0 && !car.ko) {
+    ctx.save();
+    ctx.strokeStyle = `rgba(56,189,248,${0.55 + Math.sin(race.elapsed * 8) * 0.2})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(car.x, car.y, 26, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  if (!car.ko && car.speed > 15) {
+    const fx = car.x + Math.cos(car.angle) * car.drawH * 0.42;
+    const fy = car.y + Math.sin(car.angle) * car.drawH * 0.42;
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    [-5.4, 5.4].forEach(off => {
+      const lx = fx + Math.cos(car.angle + Math.PI / 2) * off;
+      const ly = fy + Math.sin(car.angle + Math.PI / 2) * off;
+      const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, 10);
+      g.addColorStop(0, "rgba(255,250,220,.85)");
+      g.addColorStop(0.4, "rgba(255,224,140,.25)");
+      g.addColorStop(1, "rgba(255,210,90,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(lx, ly, 10, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.restore();
+  }
+
+}
+
+function drawParticles(ctx, type) {
+  race.particles.forEach(p => {
+    if (p.type !== type) return;
+    const a = clamp(p.life / p.max, 0, 1);
+    if (type === "dust") {
+      ctx.fillStyle = rgba(hexFromColor(p.color), a * 0.18);
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = a;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  });
+}
+
+function hexFromColor(color) {
+  if (String(color).startsWith("#")) return color;
+  if (String(color).startsWith("rgb")) return "#6b5a4b";
+  return "#6b5a4b";
+}
+
+function drawEffects(ctx) {
+  race.effects.forEach(e => {
+    const a = clamp(e.life / e.maxLife, 0, 1);
+    if (e.type === "ring") {
+      const r = e.radius * (1 - a * 0.72) + 8;
+      ctx.save();
+      ctx.strokeStyle = e.color;
+      ctx.globalAlpha = a * 0.8;
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(e.x, e.y, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    } else if (e.type === "text") {
+      return;
+    } else if (e.type === "lightning") {
+      const t = e.target;
+      if (!t) return;
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = "#fef3c7";
+      ctx.lineWidth = 2.4;
+      ctx.shadowColor = "#f59e0b";
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      let x = t.x + Math.sin(e.seed + race.elapsed * 30) * 20;
+      let y = -20;
+      ctx.moveTo(x, y);
+      const steps = 7;
+      for (let i = 1; i <= steps; i++) {
+        const yy = -20 + (t.y + 20) * i / steps;
+        const xx = t.x + (i < steps ? Math.sin(e.seed + i * 2.7 + race.elapsed * 35) * 18 : 0);
+        ctx.lineTo(xx, yy);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.9)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+    }
+  });
+}
+
+function ordinal(n) {
+  if (n === 1) return "ST";
+  if (n === 2) return "ND";
+  if (n === 3) return "RD";
+  return "TH";
+}
+
+function endRace(reason) {
+  if (!race || race.state === "results") return;
+  const p = race.player;
+  if (race.raf) cancelAnimationFrame(race.raf);
+  race.raf = null;
+  race.state = "results";
+  const type = race.type;
+  const world = race.world;
+  let position = reason === "ko" ? 1 + race.rivals.filter(r => !r.ko).length : getPosition();
+  if (reason === "abandon") position = 0;
+  let cash = 0, batteries = 0;
+  let firstClear = false, nextWorld = null, secretStabilized = false;
+
+  if (reason !== "abandon") {
+    state.races += 1;
+    if (reason === "finish") {
+      if (position === 1) state.wins += 1;
+      const best = race.lapTimes.length ? Math.min(...race.lapTimes) : null;
+      if (best && (!state.bestLap || best < state.bestLap)) state.bestLap = best;
+    }
+    if (type === "quick") {
+      const table = [0, Math.round(world.reward * 1.05), Math.round(world.reward * 0.52), Math.round(world.reward * 0.27), Math.round(world.reward * 0.14)];
+      cash = reason === "ko" ? 70 : table[clamp(position, 0, 4)];
+      batteries = position === 1 ? 2 : 0;
+    } else if (type === "boss") {
+      if (position === 1 && reason === "finish") {
+        cash = world.reward;
+        batteries = world.batteries;
+        firstClear = !state.bossDefeated[world.id];
+        state.bossDefeated[world.id] = true;
+        const idx = WORLDS.findIndex(w => w.id === world.id);
+        if (idx + 1 < WORLDS.length) {
+          const before = state.unlockedWorlds;
+          state.unlockedWorlds = Math.max(state.unlockedWorlds, idx + 2);
+          if (state.unlockedWorlds > before) nextWorld = WORLDS[idx + 1];
+        }
+      } else {
+        cash = Math.round(world.reward * 0.24);
+      }
+    } else if (type === "secret") {
+      if (position === 1 && reason === "finish") {
+        cash = 650;
+        batteries = 5;
+        if (state.secretWins < 5) {
+          state.secretWins += 1;
+          if (state.secretWins === 5) secretStabilized = true;
+        }
+      } else {
+        cash = 150;
+      }
+    }
+  }
+
+  state.cash += cash;
+  state.batteries += batteries;
+  state.totalEarned += cash;
+  saveState();
+
+  const result = {
+    reason, position, cash, batteries, firstClear, nextWorld, secretStabilized,
+    title: reason === "abandon" ? "RUN ABANDONED" : reason === "ko" ? "KNOCKED OUT" : position === 1 ? "VICTORY" : "RACE COMPLETE",
+    subtitle: reason === "abandon" ? "No purse awarded." : reason === "ko" ? "0 HP // instant knockout. The chassis is done." : position === 1 ? "The night belongs to you." : "Finish P1 to take the full purse.",
+    place: reason === "abandon" ? "—" : reason === "ko" ? "KO" : position,
+    suffix: reason === "abandon" || reason === "ko" ? "" : ordinal(position)
+  };
+  race.result = result;
+  ui.lastRace = { config: { ...race.config }, returnTab: race.returnTab };
+  showResults(result);
+}
+
+function showResults(result) {
+  const world = race ? race.world : currentWorld();
+  let banner = "";
+  if (result.reason === "abandon") {
+    banner = `<div class="unlock-banner amber">The run was abandoned. No cash or batteries earned.</div>`;
+  } else if (result.reason === "ko") {
+    banner = `<div class="unlock-banner" style="border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.07);color:#fca5a5">Instant knockout at 0 HP. Try a repair card or shield next run.</div>`;
+  } else if (race && race.type === "boss") {
+    if (result.position === 1) {
+      banner = result.firstClear
+        ? `<div class="unlock-banner">${iconHTML("check", "icon")} Sector boss defeated. ${result.nextWorld ? result.nextWorld.name + " unlocked." : "Campaign complete."} Restoration available in Events.</div>`
+        : `<div class="unlock-banner">Sector defended. Boss restoration remains available in Events.</div>`;
+    } else {
+      banner = `<div class="unlock-banner amber">Boss escaped. Finish P1 to break the sector and unlock its car.</div>`;
+    }
+  } else if (race && race.type === "secret") {
+    if (result.position === 1) {
+      banner = result.secretStabilized
+        ? `<div class="unlock-banner" style="border-color:rgba(168,85,247,.35);background:rgba(168,85,247,.09);color:#e9d5ff">${iconHTML("spark", "icon")} Cosmic signal stabilized. Tame the COMMON anomaly in Events.</div>`
+        : `<div class="unlock-banner" style="border-color:rgba(168,85,247,.3);background:rgba(168,85,247,.07);color:#e9d5ff">Encounter ${state.secretWins}/5 survived. The signal grows stronger.</div>`;
+    } else {
+      banner = `<div class="unlock-banner amber">Signal lost. Encounter progress was not advanced.</div>`;
+    }
+  } else if (result.position === 1) {
+    banner = `<div class="unlock-banner">${iconHTML("check", "icon")} Quick race won. Purse and battery cells added.</div>`;
+  }
+
+  const placeHTML = result.reason === "abandon"
+    ? `<div class="result-place" style="font-size:48px">—</div>`
+    : result.reason === "ko"
+      ? `<div class="result-place" style="color:#ef4444;font-size:54px">KO</div>`
+      : `<div class="result-place">${result.place}<small>${result.suffix}</small></div>`;
+
+  openModal(`
+    <div class="modal-head"><div><div class="eyebrow ${result.reason === "ko" ? "purple" : ""}">${race ? race.type.toUpperCase() : "RACE"} // ${world.name}</div><h2>Race Report</h2></div><button class="modal-close" data-action="close-results">×</button></div>
+    <div class="modal-body">
+      <div class="result-hero">
+        ${placeHTML}
+        <div class="result-title">${result.title}</div>
+        <div class="result-sub">${result.subtitle}</div>
+      </div>
+      <div class="result-rewards">
+        <div class="reward"><b>${fmt(result.cash)}</b><span>Cash</span></div>
+        <div class="reward"><b>${result.batteries > 0 ? "+" + result.batteries : "0"}</b><span>Batteries</span></div>
+        <div class="reward"><b>${race && race.lapTimes.length ? Math.min(...race.lapTimes).toFixed(1) + "s" : "—"}</b><span>Best Lap</span></div>
+      </div>
+      ${banner}
+      <div class="modal-actions">
+        <button class="btn ghost" data-action="close-results">RETURN</button>
+        ${result.reason !== "abandon" ? `<button class="btn primary" data-action="race-again">RACE AGAIN</button>` : `<button class="btn primary" data-action="go-events">EVENTS</button>`}
+      </div>
+      ${(race && (race.type === "boss" || race.type === "secret")) ? `<button class="btn ghost wide" style="margin-top:7px" data-action="go-events">OPEN CAMPAIGN EVENTS</button>` : ""}
+    </div>`);
+  hydrateIcons(document.getElementById("modalRoot"));
+}
+
+function hideRace() {
+  if (race && race.raf) cancelAnimationFrame(race.raf);
+  race = null;
+  const el = document.getElementById("raceScreen");
+  if (el) {
+    el.classList.remove("active");
+    el.innerHTML = "";
+  }
+  document.body.style.overflow = "";
+}
+
+function renderPause(show) {
+  const wrap = document.querySelector(".race-canvas-wrap");
+  if (!wrap) return;
+  const existing = document.getElementById("pauseOverlay");
+  if (show) {
+    if (existing) return;
+    const overlay = document.createElement("div");
+    overlay.className = "pause-overlay";
+    overlay.id = "pauseOverlay";
+    overlay.innerHTML = `
+      <div class="eyebrow">Night Dirt Circuit</div>
+      <h2>PAUSED</h2>
+      <div class="sub">Take a breath. The pack can wait.</div>
+      <div class="row" style="gap:8px;margin-top:4px">
+        <button class="btn primary" data-action="resume-race">RESUME</button>
+        <button class="btn danger" data-action="exit-race">ABANDON</button>
+      </div>`;
+    wrap.appendChild(overlay);
+  } else if (existing) {
+    existing.remove();
+  }
+}
+
+/* ---------- Boot ---------- */
+hydrateIcons(document);
+updateHeader();
+render();
+
+</script>
+</body>
+</html>
