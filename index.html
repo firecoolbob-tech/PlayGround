@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070912" />
+    <meta name="description" content="NIGHT DUST — a mobile-first low-poly 3D night highway combat survival tour." />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070912'/%3E%3Cpath d='M8 44h48l-6 8H14z' fill='%232a3142'/%3E%3Cpath d='M14 26h28l8 14H10z' fill='%23ff2e78'/%3E%3Cpath d='M20 30h12l4 6H18z' fill='%2362f0ff'/%3E%3Ccircle cx='20' cy='46' r='5' fill='%230b0d12' stroke='%236b7280' stroke-width='2'/%3E%3Ccircle cx='44' cy='46' r='5' fill='%230b0d12' stroke='%236b7280' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <title>NIGHT DUST — Asphalt Tour</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Night highway game view"></canvas>
+
+      <div class="fx-grain"></div>
+      <div class="fx-vignette"></div>
+      <div id="damage-flash"></div>
+      <div id="speed-wash"></div>
+
+      <div id="hud" class="hidden">
+        <header class="hud-top">
+          <div class="hud-card armor-card">
+            <div class="hud-label"><span>ARMOR</span><b id="armor-val">100</b></div>
+            <div class="bar"><i id="armor-fill"></i></div>
+            <div class="hud-sub"><span id="armor-max">/100</span> · CARRIES BETWEEN LEGS</div>
+          </div>
+
+          <div class="hud-card leg-card">
+            <div class="leg-kicker">
+              <span id="leg-no">LEG 01</span>
+              <span id="stage-name">NIGHT DIRT</span>
+            </div>
+            <div class="dest-line">
+              <span>NEXT</span>
+              <b id="dest-name">NEON MESA</b>
+              <em id="dest-type">OUTPOST</em>
+            </div>
+            <div class="bar thin"><i id="leg-fill"></i></div>
+            <div class="leg-meta"><span id="leg-remain">0.8 KM</span><span id="loop-count">LOOP 01</span></div>
+          </div>
+
+          <div class="hud-right">
+            <div class="credit-chip"><span class="c-mark">¢</span><b id="credits">900</b></div>
+            <button id="pause-btn" class="icon-btn" aria-label="Pause game">
+              <i></i><i></i>
+            </button>
+          </div>
+        </header>
+
+        <div class="hud-mid">
+          <div class="readout">
+            <span class="readout-label">SPEED</span>
+            <b id="speed">0</b><span class="unit">KM/H</span>
+          </div>
+          <div class="traffic-chip"><span class="pulse-dot"></span>TRAFFIC <b id="traffic-count">25</b></div>
+        </div>
+
+        <div id="boss-hud" class="hidden">
+          <div class="boss-top"><span id="boss-tag">BOSS RAID</span><b id="boss-name">IRON JACKAL</b></div>
+          <div class="boss-bar"><i id="boss-fill"></i></div>
+        </div>
+
+        <div id="air-hud" class="hidden">
+          <b>AIRBORNE</b><span id="air-time">0.0s</span>
+        </div>
+
+        <footer class="hud-bottom">
+          <div class="lane-controls">
+            <button id="lane-left" class="ctrl lane" aria-label="Steer one lane left">◀</button>
+            <button id="lane-right" class="ctrl lane" aria-label="Steer one lane right">▶</button>
+          </div>
+
+          <div class="mid-controls">
+            <button id="auto-btn" class="auto-pill is-auto" aria-label="Toggle auto steering">
+              <span class="auto-state">AUTO</span>
+              <span class="auto-sub">STEER ASSIST</span>
+            </button>
+            <div class="control-hint" id="control-hint">TAP LANES TO WEAVE · HOLD FIRE</div>
+          </div>
+
+          <button id="fire-btn" class="ctrl fire" aria-label="Fire weapons">
+            <span class="fire-core">FIRE</span><span class="fire-sub">HOLD</span>
+          </button>
+        </footer>
+      </div>
+
+      <section id="title" class="screen">
+        <div class="title-shade"></div>
+        <div class="title-inner">
+          <div class="eyebrow"><span class="dot"></span> CROSS-COUNTRY SURVIVAL TOUR <span class="eyebrow-code">// NDA-01</span></div>
+          <h1 class="logo">NIGHT<br /><span>DUST</span></h1>
+          <div class="logo-rule"><i></i><span>DIRT → ASPHALT</span></div>
+          <p class="tagline">25 RIVALS. FOUR LANES. NO DAWN.</p>
+          <p class="title-copy">
+            Weave a four-lane night highway through a 25-car pack that rams, lasers and rockets.
+            Launch the ramps, land heavy, and survive the loop long enough to rebuild a boss.
+          </p>
+          <div class="chips">
+            <span>3D JUMPS</span><span>TWIN BEAMS</span><span>BOSS RAIDS</span><span>OUTPOSTS</span>
+          </div>
+          <div class="title-actions">
+            <button id="play-btn" class="play-btn">PLAY</button>
+            <button id="title-sound" class="ghost-btn" aria-label="Toggle sound">SOUND ON</button>
+          </div>
+          <div class="title-stats">
+            <div><span>BEST RUN</span><b id="best-dist">0.0 KM</b></div>
+            <div><span>BLUEPRINTS</span><b id="bp-count">0</b></div>
+            <div><span>BOSS BATTERIES</span><b id="bat-count">0 / 25</b></div>
+          </div>
+          <div class="title-foot">
+            <span>NIGHT DIRT</span><i>→</i><span>ASPHALT</span><i>·</i><span>OUTPOST SHOPS</span><i>·</i><span>SECRET COSMIC TAMING</span>
+          </div>
+        </div>
+        <div class="title-side">
+          <div class="vertical-copy">SURVIVE THE TOUR LOOP</div>
+          <div class="side-ticker"><span>LIVE TRAFFIC FEED</span><b>25 / 25</b></div>
+        </div>
+      </section>
+
+      <div id="overlay" class="hidden" aria-live="polite"></div>
+      <div id="toasts"></div>
+
+      <div id="loading">
+        <div class="loading-mark"><i></i><i></i><i></i></div>
+        <span>IGNITING HEADLIGHTS</span>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
